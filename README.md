@@ -35,7 +35,7 @@ Browse the looping VHS shelf or switch to cards. Each matching deck appears once
   <a href="https://github.com/0vas/slides/fork">Fork this library</a>
 </p>
 
-Use **Reduce motion** in the header to skip the VHS animation and go straight to the preview. Slides remembers this setting and respects your device’s motion preference.
+Use **Reduce motion** beside the shelf arrows to skip the VHS animation and go straight to the preview. Slides remembers this setting and respects your device’s motion preference.
 
 ## Quick start
 

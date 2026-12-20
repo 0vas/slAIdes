@@ -2439,6 +2439,228 @@ dialog.extracting {
   font: 700 4cqw/1.1 ui-monospace, monospace;
 }
 
+.shelf-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+#motion {
+  background: #ffffff0c;
+  border: 1px solid var(--line);
+}
+@media (min-width: 1200px) and (min-aspect-ratio: 1/1) {
+  .controls { grid-template-columns: minmax(300px,1fr) minmax(0,2.4fr) minmax(300px,1fr) }
+}
+@media (max-width: 420px) {
+  #ticks { display: none }
+  .shelf-actions { gap: 8px }
+}
+
+@media (max-width: 700px) and (orientation: landscape) {
+  .controls { grid-template-columns: 1fr auto; row-gap: 4px }
+  #caption { grid-column: 1 / -1; grid-row: 1; min-height: 3.7em }
+}
+
+/* Illustrate the current step in the visitor's own fork. */
+.fork-demo {
+  container-type: inline-size;
+  margin-top: 26px;
+  background: linear-gradient(145deg,#211928,#100f1a);
+  box-shadow: inset 0 1px #ffebf221, 0 26px 64px -24px #000a;
+  border: 1px solid #ffdfef36;
+  border-radius: 17px;
+  overflow: hidden;
+  user-select: none;
+}
+.window-bar, .repo-row, .demo-row, .deploy-track, .file-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+}
+.window-bar {
+  justify-content: start;
+  background: #ffffff07;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  padding: 3cqw 5cqw;
+  font-size: clamp(11px,2.7cqw,15px);
+}
+.window-bar i {
+  flex: none;
+  background: var(--accent);
+  width: 2cqw;
+  height: 2cqw;
+  border-radius: 50%;
+}
+.window-bar i + i { opacity: .45 }
+.window-bar span,.repo-row span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.window-bar span { margin-left: 3cqw }
+.fork-scene {
+  padding: 5cqw 6cqw 7cqw;
+  font-size: clamp(12px,3.1cqw,17px);
+  display: grid;
+  grid-template-rows: 6cqw 16cqw 11cqw;
+  align-items: center;
+}
+.fork-scene strong {
+  font-size: clamp(14px,4cqw,23px);
+}
+.repo-row span,.demo-target,.deploy-track span {
+  background: #ffffff08;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 2cqw 2.8cqw;
+}
+.repo-row b { color: var(--accent) }
+.demo-target {
+  background: #196539;
+  color: white;
+  position: relative;
+  font-weight: 550;
+}
+.demo-target::after {
+  content: '';
+  position: absolute;
+  width: 5cqw;
+  height: 6.2cqw;
+  right: 3%;
+  top: 64%;
+  clip-path: polygon(0 0,100% 57%,63% 64%,82% 94%,62% 100%,43% 70%,14% 93%);
+  background: white;
+}
+.deploy-track { color: #81ecc1 }
+.deploy-track i { flex: 1; height: 2px; background: currentColor; transform-origin: left }
+.file-preview { grid-row: 2 / span 2; color: var(--accent) }
+.file-preview span {
+  width: 46%;
+  aspect-ratio: 16/9;
+  background: radial-gradient(ellipse at 85% 22%, #ff7eac, #a80947 40%, #420427);
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 4.5cqw;
+  font-weight: 720;
+}
+@media (max-width:850px) {
+  .fork-demo { margin: 16px 0 0; }
+}
+
+/* Interactive, illustrative slides. */
+#sample-player {
+  container-type: inline-size;
+  margin: 0 0 18px;
+  --light: #ff799e;
+  --mid: #a41354;
+  --base: #34052f;
+}
+#sample-player[data-example="workshop"] { --light: #a1f9ff; --mid: #286ba8; --base: #10163c }
+#sample-player[data-example="proposal"] { --light: #f8adff; --mid: #7933d3; --base: #22113e }
+.sample-frame {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 92% 24%,var(--mid),var(--base) 73%);
+  border: 1px solid #ffffff38;
+  border-radius: 16px;
+  box-shadow: 0 16px 40px -16px #0009;
+}
+.sample-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3cqw;
+  padding: 6cqw;
+  font-size: 3.25cqw;
+  color: white;
+}
+.sample-tag {
+  font: 600 2.8cqw ui-monospace, monospace;
+  color: #ffeffd;
+}
+.sample-page strong {
+  font-size: 5.8cqw;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.sample-page .sample-title { font-size: 7cqw; width: 60% }
+.sample-orbit {
+  position: absolute;
+  right: -4%;
+  width: 46%;
+  aspect-ratio: 1;
+  transform: rotate(-28deg);
+}
+.sample-orbit i {
+  position: absolute;
+  inset: 2%;
+  border-radius: 50%;
+  border: 1.7cqw solid var(--light);
+  box-shadow: inset 0 1cqw 3cqw var(--mid),0 .6cqw 1.4cqw #1a001f99;
+}
+.sample-orbit i:nth-child(2) { inset: 10% 8% 10% 12% }
+.sample-orbit i:nth-child(3) { inset: 18% 14% 18% 22% }
+.sample-orbit i:nth-child(4) { inset: 26% 20% 26% 32% }
+.sample-orbit i:nth-child(5) { inset: 34% 26% 34% 42%; background: var(--light) }
+[data-example="proposal"] .sample-orbit i { border-radius: 16% }
+[data-example="workshop"] .sample-orbit { transform: skewY(-22deg) rotate(34deg) }
+.sample-process {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  background: linear-gradient(var(--light),var(--light)) center / 100% 1px no-repeat;
+  margin-top: 2cqw;
+}
+.sample-process span {
+  display: grid;
+  place-items: center;
+  width: 29%;
+  height: 16cqw;
+  align-content: center;
+  gap: 1cqw;
+  border-radius: 2cqw;
+  border: 1px solid var(--light);
+  background: var(--base);
+  font-size: 3cqw;
+}
+.sample-process svg {
+  width: 6cqw;
+  fill: none;
+  stroke: var(--light);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.sample-page img { width: 9cqw }
+.sample-page a { font-weight: 620; text-decoration: underline; text-underline-offset: 3px }
+.sample-nav {
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  font-size: clamp(11px,3cqw,14px);
+}
+.sample-nav span { margin-right: auto }
+.sample-nav button { width: 44px; height: 44px; font-size: 20px; color: var(--accent) }
+.sample-nav button:hover { color: white }
+@media (prefers-reduced-motion: no-preference) {
+  .arrived .fork-scene, .arrived .sample-page { animation: appear .48s var(--ease) backwards }
+  .arrived .demo-target::after { animation: point .8s .25s var(--ease) backwards }
+  .arrived .demo-target { animation: highlight .65s .7s ease-out }
+  .arrived .deploy-track i { animation: build-path .65s .6s backwards }
+  .arrived .sample-orbit i { animation: unwind .85s var(--ease) backwards }
+  .arrived .sample-process span { animation: appear .45s var(--ease) backwards }
+  .arrived .sample-orbit i:nth-child(2), .arrived .sample-process span:nth-child(2) { animation-delay: .12s }
+  .arrived .sample-orbit i:nth-child(3), .arrived .sample-process span:nth-child(3) { animation-delay: .24s }
+  @keyframes point { from { opacity: 0; transform: translate(6cqw,6cqw) } }
+  @keyframes highlight { 50% { box-shadow: 0 0 0 5px #75fab868 } }
+  @keyframes build-path { from { transform: scaleX(0) } }
+  @keyframes unwind { from { opacity: 0; transform: rotate(-65deg) translateX(28%) scale(.8) } }
+}
+
 #motion {
   display: inline-flex;
   align-items: center;

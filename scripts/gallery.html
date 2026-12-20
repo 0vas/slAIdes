@@ -25,13 +25,6 @@
       <a href="#guia" data-en="Guide">Guía</a>
     </nav>
     <div class="site-actions">
-      <button id="motion" type="button" aria-pressed="false" aria-label="Reducir movimiento" data-en-aria-label="Reduce motion" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 8h4M1 12h6M3 16h4M11 5l11 7-11 7z"/>
-          <path class="slash" d="M4 3l16 18"/>
-        </svg>
-        <span data-en="Reduce motion">Reducir movimiento</span>
-      </button>
       <button id="language" type="button" aria-label="Switch to English" title="Switch to English" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
         <span>EN</span>
@@ -93,9 +86,18 @@
       <div class="controls" hidden>
         <div class="meter"><span id="number"></span> / <span id="total">{{count}}</span><div id="ticks"></div></div>
         <button id="caption" aria-live="polite"></button>
-        <div class="arrows">
-          <button aria-label="Anterior" data-en-aria-label="Previous deck" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
-          <button aria-label="Siguiente" data-en-aria-label="Next deck" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+        <div class="shelf-actions">
+          <button id="motion" type="button" aria-pressed="false" aria-label="Reducir movimiento" data-en-aria-label="Reduce motion" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 8h4M1 12h6M3 16h4M11 5l11 7-11 7z"/>
+              <path class="slash" d="M4 3l16 18"/>
+            </svg>
+            <span data-en="Reduce motion">Reducir movimiento</span>
+          </button>
+          <div class="arrows">
+            <button aria-label="Anterior" data-en-aria-label="Previous deck" id="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+            <button aria-label="Siguiente" data-en-aria-label="Next deck" id="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+          </div>
         </div>
       </div>
 
@@ -158,9 +160,31 @@
             <a class="text-link" href="#agentes" data-en="Create with AI ↓">Crear con IA ↓</a>
             <a class="text-link" href="https://github.com/0vas/slides#readme" data-en="Read the docs ↗">Ver documentación ↗</a>
           </div>
+          <div class="fork-demo" aria-hidden="true">
+            <div class="window-bar"><i></i><i></i><i></i><span>github.com / <b id="demo-repo">0vas/slides</b></span></div>
+            <div class="fork-scene">
+              <strong>Create a new fork</strong>
+              <div class="repo-row"><span>0vas / slides</span><b>→</b><span class="repo-name">octocat / slides</span></div>
+              <div class="demo-row"><span>✓ &nbsp; main</span><b class="demo-target">Create fork</b></div>
+            </div>
+            <div class="fork-scene" hidden>
+              <strong>Settings &nbsp; / &nbsp; Pages</strong>
+              <div class="demo-row">Build and deployment</div>
+              <div class="demo-row">Source <b class="demo-target">GitHub Actions ⌄</b></div>
+            </div>
+            <div class="fork-scene" hidden>
+              <strong>Actions &nbsp; / &nbsp; Deploy Slides</strong>
+              <div class="demo-row"><span>main &nbsp; · &nbsp; all</span><b class="demo-target">Run workflow</b></div>
+              <div class="deploy-track"><span>✓ build</span><i></i><span>✓ deploy</span></div>
+            </div>
+            <div class="fork-scene" hidden>
+              <strong>decks / mi-deck / slides.md</strong>
+              <div class="file-preview"><code>---<br>theme: default<br>---<br><b data-en="# First deck"># Mi deck</b></code><span data-en="First deck">Mi deck</span></div>
+            </div>
+          </div>
         </div>
         <div class="guide-steps">
-          <details open>
+          <details name="fork-guide" open>
             <summary><b>01</b><span data-en="Create your fork">Crea tu copia</span></summary>
             <div>
               <p data-en="Sign in to GitHub, open the fork link and choose an owner and repository name. Select Create fork.">Inicia sesión en GitHub, abre el enlace para crear el fork y elige la cuenta y el nombre del repositorio. Pulsa Create fork.</p>
@@ -171,20 +195,20 @@
               </div>
             </div>
           </details>
-          <details>
+          <details name="fork-guide">
             <summary><b>02</b><span data-en="Enable GitHub Pages">Activa GitHub Pages</span></summary>
             <div>
               <p><span data-en="In your fork, open">En tu fork, abre</span> <a id="fork-actions" target="_blank" rel="noopener noreferrer">Actions</a> <span data-en="and enable workflows if prompted. Then go to">y habilita los flujos si GitHub te lo pide. Después ve a</span> <a id="fork-pages" target="_blank" rel="noopener noreferrer">Settings → Pages</a> <span data-en="and set Source to GitHub Actions.">y elige GitHub Actions en Source.</span></p>
             </div>
           </details>
-          <details>
+          <details name="fork-guide">
             <summary><b>03</b><span data-en="Publish the library">Publica la biblioteca</span></summary>
             <div>
               <p><span data-en="Go to">Entra en</span> <a id="fork-deploy" target="_blank" rel="noopener noreferrer">Actions → Deploy Slides</a><span data-en=". Select Run workflow, choose main and all, then run it. Open the link in the deploy job when it finishes.">. Pulsa Run workflow, selecciona main y all, y confirma la ejecución. Al terminar, abre el enlace del trabajo deploy.</span></p>
               <p data-en="Each push to main updates the entire library at the same address.">Cada push a main actualiza toda la biblioteca en la misma dirección.</p>
             </div>
           </details>
-          <details>
+          <details name="fork-guide">
             <summary><b>04</b><span data-en="Create a deck by hand">Crea un deck manualmente</span></summary>
             <div>
               <p data-en="Use a terminal with Git, Node.js 22 and Make. Check your fork’s path and choose a free port in place of 4100 if needed.">Usa una terminal con Git, Node.js 22 y Make. Revisa la ruta de tu fork y cambia el puerto 4100 si está ocupado.</p>
@@ -214,6 +238,41 @@ git push origin main</code></pre>
             <button type="button" aria-controls="prepare" aria-pressed="true"><b>01</b><span data-en="Set up">Prepara</span></button>
             <button type="button" aria-controls="create" aria-pressed="false"><b>02</b><span data-en="Create">Crea</span></button>
             <button type="button" aria-controls="review" aria-pressed="false"><b>03</b><span data-en="Review">Revisa</span></button>
+          </div>
+          <div class="prompt-kinds" role="group" aria-label="Ejemplos de prompts" data-en-aria-label="Sample prompts" hidden>
+            <button data-kind="talk" aria-pressed="true" data-en="Talk">Charla</button>
+            <button data-kind="workshop" aria-pressed="false" data-en="Workshop">Taller</button>
+            <button data-kind="proposal" aria-pressed="false" data-en="Proposal">Propuesta</button>
+          </div>
+          <div id="sample-player" role="group" aria-label="Ejemplo ilustrativo del deck" data-en-aria-label="Illustrative deck example" data-example="talk">
+            <div class="sample-frame" aria-live="polite">
+              <div class="sample-page">
+                <div class="sample-orbit" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+                <span class="sample-tag"></span>
+                <strong class="sample-title"></strong>
+              </div>
+              <div class="sample-page" hidden>
+                <span class="sample-tag"></span>
+                <strong class="sample-question"></strong>
+                <div class="sample-process">
+                  <span><svg viewBox="0 0 32 32"><circle cx="16" cy="17" r="11"/><path d="M13 2h6m-3 15 6-6M16 6V2"/></svg><b></b></span>
+                  <span><svg viewBox="0 0 32 32"><path d="M4 26h24M7 21V11m9 10V4m9 17v-6"/></svg><b></b></span>
+                  <span><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="m10 16 4 4 8-9"/></svg><b></b></span>
+                </div>
+              </div>
+              <div class="sample-page" hidden>
+                <img src="./_shelf/logo.svg" alt="">
+                <strong class="sample-takeaway"></strong>
+                <span data-en="Create your own decks and give the repo a star.">Crea tus decks y regálale una estrella al repo.</span>
+                <a href="https://github.com/0vas/slides" target="_blank" rel="noopener noreferrer">★ github.com/0vas/slides ↗</a>
+              </div>
+            </div>
+            <div class="sample-nav">
+              <span data-en="Sample deck">Deck de ejemplo</span>
+              <button type="button" id="sample-prev" aria-label="Anterior del ejemplo" data-en-aria-label="Previous sample slide">←</button>
+              <output id="sample-count">01 / 03</output>
+              <button type="button" id="sample-next" aria-label="Siguiente del ejemplo" data-en-aria-label="Next sample slide">→</button>
+            </div>
           </div>
           <div class="agent-notes">
             <div id="prepare">
@@ -269,11 +328,6 @@ git push origin main</code></pre>
             </svg>
           </div>
           <div class="prompt-body">
-            <div class="prompt-kinds" role="group" aria-label="Ejemplos de prompts" data-en-aria-label="Sample prompts" hidden>
-              <button data-kind="talk" aria-pressed="true" data-en="Talk">Charla</button>
-              <button data-kind="workshop" aria-pressed="false" data-en="Workshop">Taller</button>
-              <button data-kind="proposal" aria-pressed="false" data-en="Proposal">Propuesta</button>
-            </div>
             <div class="prompt-label">
               <strong data-en="Editable prompt">Prompt editable</strong>
               <button id="prompt-reset" data-en="Reset" hidden>Restaurar</button>

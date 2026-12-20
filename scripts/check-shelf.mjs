@@ -168,6 +168,7 @@ try {
     [320, 568],
     [390, 844],
     [768, 1024],
+    [568, 320],
     [812, 375],
     [1440, 900],
   ]) {
@@ -178,6 +179,12 @@ try {
     )
     await verifyShelf()
     assert.ok(await motion.isVisible())
+    const toggle = await motion.boundingBox()
+    assert.ok(toggle.x >= 0 && toggle.x + toggle.width <= width)
+    if (links.length > 1) {
+      const prev = await page.locator('#prev').boundingBox()
+      assert.ok(toggle.x + toggle.width < prev.x && Math.abs(toggle.y - prev.y) < 4)
+    }
     assert.equal(await motion.getAttribute('aria-pressed'), 'true')
     const mobile = await page.isVisible('#menu')
     if (mobile) await page.click('#menu')
@@ -305,9 +312,11 @@ try {
   assert.equal(await page.getAttribute('#fork-pages', 'href'), null)
   assert.doesNotMatch(await page.textContent('#guia pre'), /exit/)
   await repo.fill('octocat/slides-demo')
-  for (const step of await page.locator('#guia details').all()) {
+  const forkSteps = await page.locator('#guia details').all()
+  for (const [i, step] of forkSteps.entries()) {
     if (!(await step.evaluate((el) => el.open))) await step.locator('summary').click()
     assert.ok(await step.locator('p').first().isVisible())
+    await page.locator('.fork-scene').nth(i).waitFor({ state: 'visible' })
   }
   await page.click('#guia a[href="#agentes"]')
   const editor = page.locator('#agentes textarea:visible')
@@ -329,9 +338,17 @@ try {
     await next.click()
     for (const kind of ['talk', 'workshop', 'proposal']) {
       await page.click('[data-kind="' + kind + '"]')
+      assert.equal(await page.getAttribute('#sample-player', 'data-example'), kind)
+      assert.ok(await page.locator('.sample-process').isVisible())
       await verifyPrompt(kind, lang)
     }
     await next.click()
+    assert.equal(await page.getAttribute('.sample-page a', 'href'), 'https://github.com/0vas/slides')
+    assert.ok(await page.locator('.sample-page a').isVisible())
+    await page.click('#sample-next')
+    assert.ok(await page.locator('.sample-title').isVisible())
+    await page.click('#sample-prev')
+    assert.ok(await page.locator('.sample-page a').isVisible())
     await verifyPrompt('review', lang)
     await next.click()
   }
@@ -434,7 +451,7 @@ try {
   console.log(
     'Verified',
     links.length,
-    'decks in ES/EN, unique looping VHS cases, fork guide, editable AI prompts and clipboard fallback, VHS extraction, motion preferences, shareable filters, clipboard and fallback, cards, interactive cover, case selection, preview navigation and shelf at five sizes',
+    'decks in ES/EN, unique looping VHS cases, fork guide, editable AI prompts and clipboard fallback, VHS extraction, motion preferences, shareable filters, clipboard and fallback, cards, interactive cover, case selection, preview navigation and illustrated walkthrough and shelf at six sizes',
   )
 } finally {
   server.close()

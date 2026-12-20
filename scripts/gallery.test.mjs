@@ -93,10 +93,12 @@ test('the library offers a bilingual GitHub invitation and English metadata with
   assert.match(html, /data-topic="IA"/)
 })
 
-test('motion can be reduced from the bilingual header without opening a menu', () => {
+test('motion control sits beside the VHS arrows and outside the header', () => {
   const html = renderGallery([{ slug: 'demo', title: 'Demo' }])
   const header = html.match(/<header>[\s\S]*?<\/header>/)[0]
-  const button = header.match(/<button id="motion"[\s\S]*?<\/button>/)?.[0] ?? ''
+  assert.doesNotMatch(header, /id="motion"/)
+  const controls = html.match(/<div class="shelf-actions">[\s\S]*?id="prev"/)?.[0] ?? ''
+  const button = controls.match(/<button id="motion"[\s\S]*?<\/button>/)?.[0] ?? ''
   assert.match(button, /aria-pressed="false"/)
   assert.match(button, /Reducir movimiento/)
   assert.match(button, /Reduce motion/)
@@ -109,6 +111,7 @@ test('the bilingual fork guide is reachable from the library and covers publicat
   const guide = html.match(/<section id="guia"[\s\S]*?<\/section>/)?.[0]
   assert.ok(guide)
   assert.match(guide, /href="https:\/\/github.com\/0vas\/slides\/fork"/)
+  assert.equal(guide.match(/class="fork-scene"/g)?.length, 4)
   assert.match(guide, /GitHub Actions/)
   assert.match(guide, /Deploy Slides/)
   assert.match(guide, /cp -R decks\/_template decks\/mi-deck/)
@@ -118,6 +121,7 @@ test('the bilingual fork guide is reachable from the library and covers publicat
 test('the AI walkthrough ships editable bilingual prompts that follow the repository contract', () => {
   const html = renderGallery([{ slug: 'demo', title: 'Demo' }])
   assert.match(html, /href="#agentes"/)
+  assert.match(html, /id="sample-player"/)
   assert.match(html, /id="copy-prompt"/)
   const prompts = [...html.matchAll(/<textarea data-prompt="(\w+)" lang="(es|en)"[^>]*>([\s\S]*?)<\/textarea>/g)]
   assert.equal(prompts.length, 10)

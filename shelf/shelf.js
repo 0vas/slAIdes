@@ -855,6 +855,8 @@ function updateForkGuide() {
     if (valid) $(selector).href = base + suffix
     else $(selector).removeAttribute('href')
   }
+  $('#demo-repo').textContent = valid ? path : '0vas/slides'
+  $('.repo-name').textContent = valid ? path : forkPath.placeholder
   $('#fork-repo').textContent = valid ? path : forkPath.placeholder
   forkPath.setAttribute('aria-invalid', !!path && !valid)
   $('#fork-hint').textContent = !path ? '' : valid
@@ -863,6 +865,54 @@ function updateForkGuide() {
 }
 $('#fork-personalize').hidden = false
 forkPath.addEventListener('input', updateForkGuide)
+
+const forkSteps = [...document.querySelectorAll('.guide-steps details')]
+const forkDemo = $('.fork-demo')
+const narrowGuide = matchMedia('(max-width:850px)')
+function illustrateFork() {
+  const currentStep = forkSteps.findIndex((step) => step.open)
+  forkDemo.hidden = currentStep < 0
+  if (forkDemo.hidden) return
+  const host = narrowGuide.matches ? forkSteps[currentStep].querySelector('div') : $('#guia .story > div')
+  if (forkDemo.parentNode !== host) host.append(forkDemo)
+  forkDemo.querySelectorAll('.fork-scene').forEach((scene, i) => (scene.hidden = i !== currentStep))
+}
+forkSteps.forEach((step) => step.addEventListener('toggle', illustrateFork))
+narrowGuide.addEventListener('change', illustrateFork)
+illustrateFork()
+
+// A short example for each scenario, independent of the visitor's prompt edits.
+const examplesByKind = {
+  talk: {
+    es: ['DevOps · 20 min', '¿Qué automatizar primero?', 'Busca la tarea más repetida', 'Medir', 'Comparar', 'Elegir', 'Empieza con un flujo pequeño.'],
+    en: ['DevOps · 20 min', 'What to automate first?', 'Find the most repeated task', 'Measure', 'Compare', 'Choose', 'Start with one small workflow.'],
+  },
+  workshop: {
+    es: ['Observabilidad · 45 min', 'El servicio se cayó', '¿Qué cambió antes del fallo?', 'Despliegue', 'Errores', 'Alerta', 'Reconstruye la secuencia.'],
+    en: ['Observability · 45 min', 'The service is down', 'What changed before the outage?', 'Deploy', 'Errors', 'Alert', 'Reconstruct the timeline.'],
+  },
+  proposal: {
+    es: ['Propuesta · 10 min', 'IA para soporte', '¿Cómo evaluamos el piloto?', 'Coste', 'Calidad', 'Decisión', 'Prueba con una cola de soporte.'],
+    en: ['Proposal · 10 min', 'AI for support', 'How will we evaluate the pilot?', 'Cost', 'Quality', 'Decision', 'Pilot one support queue.'],
+  },
+}
+let sampleIndex = 0
+const samplePages = [...document.querySelectorAll('.sample-page')]
+function showSample(index) {
+  sampleIndex = mod(index, samplePages.length)
+  const kind = kinds[kindIndex].dataset.kind
+  $('#sample-player').dataset.example = kind
+  const [tag, title, question, ...points] = examplesByKind[kind][language]
+  document.querySelectorAll('.sample-tag').forEach(el => (el.textContent = tag))
+  $('.sample-title').textContent = title
+  $('.sample-question').textContent = question
+  $('.sample-takeaway').textContent = points.pop()
+  document.querySelectorAll('.sample-process b').forEach((el, i) => (el.textContent = points[i]))
+  samplePages.forEach((page, i) => (page.hidden = i !== sampleIndex))
+  $('#sample-count').textContent = number(sampleIndex) + ' / 03'
+}
+$('#sample-prev').onclick = () => showSample(sampleIndex - 1)
+$('#sample-next').onclick = () => showSample(sampleIndex + 1)
 
 // Each example and language owns a textarea, so switching keeps local edits.
 const steps = [...document.querySelectorAll('.agent-steps button')]
@@ -902,6 +952,7 @@ function showPrompt() {
   nextPrompt.textContent = stage === 'review'
     ? local('Volver al inicio ↑', 'Start over ↑')
     : local('Siguiente →', 'Next →')
+  showSample(sampleIndex)
   resetFeedback()
 }
 
@@ -921,7 +972,10 @@ function bindChoices(buttons, change) {
     }
   })
 }
-bindChoices(steps, (i) => (stepIndex = i))
+bindChoices(steps, (i) => {
+  stepIndex = i
+  sampleIndex = i
+})
 bindChoices(kinds, (i) => (kindIndex = i))
 $('.agent-steps').hidden = $('.prompt-actions').hidden = resetPrompt.hidden = false
 for (const field of prompts) field.addEventListener('input', resetFeedback)
