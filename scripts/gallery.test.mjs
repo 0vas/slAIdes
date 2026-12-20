@@ -86,8 +86,9 @@ test('the library offers a bilingual GitHub invitation and English metadata with
     { slug: 'devex-metricas-era-ia', title: 'DevEx en la era de la IA', description: 'Prueba' },
   ])
   assert.match(html, /id="language"/)
-  assert.match(html, /Apoya el proyecto, es gratis/)
-  assert.match(html, /Support the project for free/)
+  const header = html.split('</header>')[0]
+  assert.ok(header.includes('href="https://github.com/0vas/slAIdes#:~:text=Star"'))
+  assert.match(header, /data-en="Star on GitHub">Dale una estrella en GitHub</)
   assert.match(html, /data-en="DevEx in the Age of AI"/)
   assert.match(html, /href="\.\/devex-metricas-era-ia\/"/)
   assert.match(html, /data-topic="IA"/)

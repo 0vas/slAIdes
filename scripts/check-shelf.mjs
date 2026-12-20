@@ -453,8 +453,8 @@ try {
   assert.equal(await page.getAttribute('#fork-actions', 'href'), 'https://github.com/octocat/slides-demo/actions')
 
   assert.equal(await page.inputValue('#demo-title'), 'A custom cover')
-  assert.equal(await page.getAttribute('header .star', 'href'), 'https://github.com/0vas/slAIdes')
-  assert.equal(await page.innerText('header .star .full'), 'Support the project for free')
+  assert.equal(await page.getAttribute('header .star', 'href'), 'https://github.com/0vas/slAIdes#:~:text=Star')
+  assert.equal(await page.innerText('header .star .full'), 'Star on GitHub')
   assert.equal(await page.inputValue('#topic :checked'), topic)
   assert.equal(await page.inputValue('#format :checked'), format)
   assert.deepEqual(
@@ -485,7 +485,7 @@ try {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   await page.click('#language')
   await verifyLocale('es')
-  assert.equal(await page.innerText('header .star .short'), 'Apoya gratis')
+  assert.equal(await page.innerText('header .star .short'), 'Dar estrella')
   assert.deepEqual(errors, [])
   console.log(
     'Verified',
