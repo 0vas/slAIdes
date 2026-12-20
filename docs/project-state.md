@@ -21,6 +21,10 @@ packaging, and GitHub Pages deployment.
   motion enabled and reduced. A single result stays fixed.
   The bilingual fork guide at `#guia` uses an optional owner/repository pair
   to personalize GitHub links and example commands entirely in the browser.
+  The agent walkthrough at `#agentes` renders Spanish and English prompts from
+  `scripts/agent-prompts.mjs`. Keep each creation example usable in a fresh
+  session and aligned with `AGENTS.md`. Test the edited clipboard text, manual
+  selection fallback, per-language drafts, reset and reduced motion.
   Use labeled radio groups for topic and format so the selection stays visible
   on desktop and mobile.
   Clearing filters preserves the search query. Test arrow keys and Escape in the panel

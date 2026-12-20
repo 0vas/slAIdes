@@ -56,7 +56,11 @@ Open [localhost:4100](http://localhost:4100). Use `make list` to find another de
 
 ### Start with a brief
 
-Point your coding agent to [AGENTS.md](AGENTS.md) and describe the talk. Here’s a prompt you can adapt.
+[Open the interactive AI guide](https://slides.0vas.com/?lang=en#agentes) · [Guía en español](https://slides.0vas.com/?lang=es#agentes)
+
+Open your fork in a coding agent and point it to [AGENTS.md](AGENTS.md). The guide includes editable prompts for setup, a talk, a workshop, a proposal and visual review. Copy your version into the agent. Edits stay in the page until you reload.
+
+Here’s a shorter prompt you can adapt.
 
 > Build a 20-minute talk in Spanish for intermediate DevOps engineers. Help them choose their first workflow to automate. Compare two real tasks, diagram the current process and close with a decision checklist. Use a practical tone, a light theme and local assets. Build the deck and inspect every slide and reveal.
 

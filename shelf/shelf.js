@@ -83,6 +83,7 @@ function applyLanguage(next) {
   syncMotion()
   searchLabel()
   updateForkGuide()
+  showPrompt()
   if (!titleEdited) titleField.value = local('Mi primer deck', 'My first deck')
   updateDemo()
 }
@@ -540,7 +541,7 @@ document.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowRight') showPage(pageIndex + 1)
     return
   }
-  if (shelf.hidden || event.target.closest('input, .filters') || shelf.getBoundingClientRect().bottom < 0)
+  if (shelf.hidden || event.target.closest('input, textarea, .filters') || shelf.getBoundingClientRect().bottom < 0)
     return
   if (event.key === 'ArrowLeft') step(-1)
   if (event.key === 'ArrowRight') step(1)
@@ -863,6 +864,97 @@ function updateForkGuide() {
 $('#fork-personalize').hidden = false
 forkPath.addEventListener('input', updateForkGuide)
 
+// Each example and language owns a textarea, so switching keeps local edits.
+const steps = [...document.querySelectorAll('.agent-steps button')]
+const kinds = [...document.querySelectorAll('.prompt-kinds button')]
+const prompts = [...document.querySelectorAll('[data-prompt]')]
+const copyPrompt = $('#copy-prompt')
+const resetPrompt = $('#prompt-reset')
+const nextPrompt = $('#prompt-next')
+let stepIndex = 0
+let kindIndex = 0
+let promptField, feedbackTimer
+
+function resetFeedback() {
+  clearTimeout(feedbackTimer)
+  $('#copy-help').hidden = true
+  copyPrompt.querySelector('span').textContent = local('Copiar prompt', 'Copy prompt')
+  copyPrompt.disabled = !promptField.value.trim()
+  resetPrompt.disabled = promptField.value === promptField.defaultValue
+}
+
+function showPrompt() {
+  const stage = steps[stepIndex].getAttribute('aria-controls')
+  steps.forEach((button, i) => {
+    button.setAttribute('aria-pressed', i === stepIndex)
+    document.getElementById(button.getAttribute('aria-controls')).hidden = i !== stepIndex
+  })
+  $('.prompt-kinds').hidden = stage !== 'create'
+  kinds.forEach((button, i) => button.setAttribute('aria-pressed', i === kindIndex))
+  const key = stage === 'create' ? kinds[kindIndex].dataset.kind : stage
+  for (const art of document.querySelectorAll('.slide-art')) {
+    art.classList.toggle('selected', art.dataset.art === key)
+  }
+  for (const field of prompts) {
+    field.hidden = field.dataset.prompt !== key || field.lang !== language
+    if (!field.hidden) promptField = field
+  }
+  nextPrompt.textContent = stage === 'review'
+    ? local('Volver al inicio ↑', 'Start over ↑')
+    : local('Siguiente →', 'Next →')
+  resetFeedback()
+}
+
+function bindChoices(buttons, change) {
+  buttons.forEach((button, i) => {
+    button.onclick = () => {
+      change(i)
+      showPrompt()
+    }
+    button.onkeydown = (event) => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return
+      event.preventDefault()
+      event.stopPropagation()
+      const next = buttons[mod(i + (event.key === 'ArrowRight' ? 1 : -1), buttons.length)]
+      next.focus()
+      next.click()
+    }
+  })
+}
+bindChoices(steps, (i) => (stepIndex = i))
+bindChoices(kinds, (i) => (kindIndex = i))
+$('.agent-steps').hidden = $('.prompt-actions').hidden = resetPrompt.hidden = false
+for (const field of prompts) field.addEventListener('input', resetFeedback)
+resetPrompt.onclick = () => {
+  promptField.value = promptField.defaultValue
+  promptField.scrollTop = 0
+  promptField.focus({ preventScroll: true })
+  resetFeedback()
+}
+nextPrompt.onclick = () => {
+  const next = steps[(stepIndex + 1) % steps.length]
+  next.click()
+  next.focus({ preventScroll: true })
+  if ($('.agent-steps').getBoundingClientRect().top < $('header').offsetHeight)
+    $('.agent-steps').scrollIntoView({ block: 'start' })
+}
+copyPrompt.onclick = async () => {
+  const field = promptField
+  const text = field.value
+  try {
+    await navigator.clipboard.writeText(text)
+    if (field !== promptField || field.value !== text) return
+    copyPrompt.querySelector('span').textContent = local('Copiado', 'Copied')
+    clearTimeout(feedbackTimer)
+    feedbackTimer = setTimeout(resetFeedback, 2200)
+  } catch {
+    if (field !== promptField || field.value !== text) return
+    field.focus({ preventScroll: true })
+    field.select()
+    $('#copy-help').hidden = false
+  }
+}
+
 // The editor reflects plain text only. No user-authored HTML is evaluated.
 let titleEdited = false
 const titleField = $('#demo-title')
@@ -931,4 +1023,4 @@ const reveal = new IntersectionObserver(
   },
   { threshold: 0.12 },
 )
-document.querySelectorAll('.story, .casebook, .entry').forEach((item) => reveal.observe(item))
+document.querySelectorAll('.story, .casebook, .entry, .agent-layout').forEach((item) => reveal.observe(item))

@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import { agentPrompts } from './agent-prompts.mjs'
 import { deckCopy, topicNames } from './gallery-locales.mjs'
 
 function translation(value) {
@@ -119,7 +120,14 @@ export function renderGallery(entries) {
       <div class="case-copy"><h3${translation(en.title)}>${title}</h3><p${translation(en.description)}>${description}</p><span${translation(deck ? 'Preview deck ↗' : 'View source ↗')}>${deck ? 'Ver presentación' : 'Ver código'} ↗</span></div>
     </a>`
   })
+  const prompts = Object.entries(agentPrompts).flatMap(([key, texts]) =>
+    Object.entries(texts).map(([lang, prompt]) => {
+      const label = lang === 'es' ? 'Prompt editable' : 'Editable prompt'
+      return `<textarea data-prompt="${key}" lang="${lang}" aria-label="${label}" rows="9" spellcheck="false">${escapeHtml(prompt)}</textarea>`
+    }),
+  )
   const sections = {
+    prompts: prompts.join('\n'),
     links: links.join('\n'),
     tabs: tabs.join(''),
     examples: cases.join('\n'),

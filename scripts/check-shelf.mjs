@@ -309,6 +309,61 @@ try {
     if (!(await step.evaluate((el) => el.open))) await step.locator('summary').click()
     assert.ok(await step.locator('p').first().isVisible())
   }
+  await page.click('#guia a[href="#agentes"]')
+  const editor = page.locator('#agentes textarea:visible')
+  const copy = page.locator('#copy-prompt')
+  const next = page.locator('#prompt-next')
+  async function verifyPrompt(key, lang) {
+    assert.equal(await editor.count(), 1)
+    assert.equal(await editor.getAttribute('data-prompt'), key)
+    assert.equal(await editor.getAttribute('lang'), lang)
+    const text = await editor.inputValue()
+    await copy.click()
+    await page.waitForFunction((label) => document.querySelector('#copy-prompt').innerText === label,
+      lang === 'es' ? 'Copiado' : 'Copied')
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), text)
+  }
+  for (const lang of ['es', 'en']) {
+    if (lang === 'en') await page.click('#language')
+    await verifyPrompt('prepare', lang)
+    await next.click()
+    for (const kind of ['talk', 'workshop', 'proposal']) {
+      await page.click('[data-kind="' + kind + '"]')
+      await verifyPrompt(kind, lang)
+    }
+    await next.click()
+    await verifyPrompt('review', lang)
+    await next.click()
+  }
+  await page.click('#language')
+  await page.click('[aria-controls="create"]')
+  await page.click('[data-kind="talk"]')
+  const original = await editor.inputValue()
+  await editor.fill('')
+  assert.ok(await copy.isDisabled())
+  await editor.fill('Mi charla <prueba> & IA')
+  await verifyPrompt('talk', 'es')
+  await page.focus('[data-kind="talk"]')
+  await page.keyboard.press('ArrowRight')
+  assert.equal(await editor.getAttribute('data-prompt'), 'workshop')
+  await page.keyboard.press('ArrowLeft')
+  await page.click('#language')
+  assert.notEqual(await editor.inputValue(), 'Mi charla <prueba> & IA')
+  await page.click('#language')
+  assert.equal(await editor.inputValue(), 'Mi charla <prueba> & IA')
+  await page.click('#prompt-reset')
+  assert.equal(await editor.inputValue(), original)
+  assert.equal(await page.locator('#agentes').evaluate((el) => el.getAnimations({ subtree: true }).length), 0)
+  const mobileGuide = await browser.newPage({ viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' })
+  await mobileGuide.goto(url + '/?lang=es#agentes')
+  await mobileGuide.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }))
+  await mobileGuide.click('[aria-controls="create"]')
+  await mobileGuide.click('#copy-prompt')
+  assert.ok(await mobileGuide.isVisible('#copy-help'))
+  assert.ok(await mobileGuide.locator('textarea:visible').evaluate((el) =>
+    el.selectionStart === 0 && el.selectionEnd === el.value.length))
+  assert.ok(await mobileGuide.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  await mobileGuide.close()
   await page.click('#nav a[href="#casos"]')
   assert.equal(await page.locator('.example').count(), 3)
   await page.locator('.case-tabs button').first().focus()
@@ -379,7 +434,7 @@ try {
   console.log(
     'Verified',
     links.length,
-    'decks in ES/EN, unique looping VHS cases, fork guide, VHS extraction, motion preferences, shareable filters, clipboard and fallback, cards, interactive cover, case selection, preview navigation and shelf at five sizes',
+    'decks in ES/EN, unique looping VHS cases, fork guide, editable AI prompts and clipboard fallback, VHS extraction, motion preferences, shareable filters, clipboard and fallback, cards, interactive cover, case selection, preview navigation and shelf at five sizes',
   )
 } finally {
   server.close()

@@ -114,3 +114,26 @@ test('the bilingual fork guide is reachable from the library and covers publicat
   assert.match(guide, /cp -R decks\/_template decks\/mi-deck/)
   assert.match(guide, /make check DECK=mi-deck/)
 })
+
+test('the AI walkthrough ships editable bilingual prompts that follow the repository contract', () => {
+  const html = renderGallery([{ slug: 'demo', title: 'Demo' }])
+  assert.match(html, /href="#agentes"/)
+  assert.match(html, /id="copy-prompt"/)
+  const prompts = [...html.matchAll(/<textarea data-prompt="(\w+)" lang="(es|en)"[^>]*>([\s\S]*?)<\/textarea>/g)]
+  assert.equal(prompts.length, 10)
+  for (const lang of ['es', 'en']) {
+    const texts = Object.fromEntries(prompts.filter(([, , l]) => l === lang).map(([, key, , text]) => [key, text]))
+    assert.match(texts.prepare, /AGENTS\.md/)
+    assert.match(texts.prepare, /\.agents\/skills\//)
+    for (const key of ['talk', 'workshop', 'proposal']) {
+      const prompt = texts[key]
+      for (const term of ['AGENTS.md', 'slide-spec-triage', 'slide-deck-generator', 'deck.brief.md', 'slide-visual-qa', 'github.com/0vas/slides']) {
+        assert.ok(prompt.includes(term), key + ' needs ' + term)
+      }
+      assert.match(prompt, lang === 'es' ? /estrella/ : /star/)
+    }
+    for (const term of ['make check DECK=', 'npm run check:closing --', '1440×900']) {
+      assert.ok(texts.review.includes(term))
+    }
+  }
+})
