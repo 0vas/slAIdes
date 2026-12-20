@@ -93,6 +93,10 @@ Acceptance:
 - When it is reviewed
 - Then it includes a title/cover slide, a data-driven speaker profile slide,
   and a final close/Q&A slide
+- On arrival, that final slide invites the audience in the talk’s language
+  to create their own decks with the repository and give it a GitHub star.
+  The visible address `github.com/0vas/slides` links to `https://github.com/0vas/slides`.
+- Closing copy in the talk’s language (see [examples](slide-guidelines.md#repository-invitation)) — <text>
 
 ### Visual Quality
 
@@ -146,6 +150,7 @@ component only when the catalog does not already support the slide's job.
 ## Validation Plan
 
 - `make check DECK=<slug>`
+- `npm run check:closing -- <slug>` and keyboard activation of the final link
 - Full-deck screenshot review at 1440x900 for every slide and visible
   click/state on new decks or substantial visual changes
 - Changed-slide plus adjacent/risky screenshot review at 1440x900 for small
@@ -161,6 +166,7 @@ component only when the catalog does not already support the slide's job.
 
 ## Handoff Notes
 
+- Final slide number, invitation visibility and link result:
 - Commands run:
 - Files changed:
 - Known limitations:

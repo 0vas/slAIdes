@@ -13,7 +13,8 @@
     "test:contrast": "node --test scripts/theme-contrast.test.mjs",
     "export:pdf": "node scripts/deck.mjs export-pdf",
     "export:pptx": "node scripts/deck.mjs export-pptx",
-    "check:agent": "node scripts/validate-agent-assets.mjs",
+    "check:agent": "node scripts/validate-agent-assets.mjs && node --test scripts/check-closing.test.mjs",
+    "check:closing": "node scripts/check-closing.mjs",
     "release:prepare": "node scripts/release.mjs prepare",
     "release:check": "node scripts/release.mjs check",
     "package": "node scripts/release.mjs package"
@@ -29,6 +30,8 @@
     "vue": "^3.5.16"
   },
   "devDependencies": {
+    "@slidev/parser": "^52.15.2",
+    "htmlparser2": "^12.0.0",
     "playwright-chromium": "^1.65.1",
     "vite": "^8.1.5"
   }

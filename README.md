@@ -1,414 +1,242 @@
-# Slides
+<p align="center">
+  <a href="https://slides.0vas.com/"><img src="docs/slides.png" width="100%" alt="Slides — Organize your decks. Present from anywhere."></a>
+</p>
 
-[![Deploy Slides](https://github.com/ovas04/slides/actions/workflows/deploy.yml/badge.svg)](https://github.com/ovas04/slides/actions/workflows/deploy.yml)
-[![Release Package](https://github.com/ovas04/slides/actions/workflows/release.yml/badge.svg)](https://github.com/ovas04/slides/actions/workflows/release.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](docs/release-workflow.md)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Slidev](https://img.shields.io/badge/Slidev-52.15.2-2B90B6.svg)](https://sli.dev)
+<p align="center">
+  <a href="https://github.com/0vas/slides/actions/workflows/deploy.yml"><img alt="Deploy Slides" src="https://github.com/0vas/slides/actions/workflows/deploy.yml/badge.svg"></a>
+  <a href="https://github.com/0vas/slides/actions/workflows/release.yml"><img alt="Release Package" src="https://github.com/0vas/slides/actions/workflows/release.yml/badge.svg"></a>
+  <a href="LICENSE"><img height="19" alt="License MIT" src="https://img.shields.io/badge/License-MIT-D89A29.svg"></a>
+  <a href="docs/release-workflow.md"><img height="19" alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-AD235D.svg"></a>
+  <a href="CONTRIBUTING.md"><img height="19" alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-268662.svg"></a>
+  <a href="https://sli.dev/"><img height="19" alt="Slidev 52.15.2" src="https://img.shields.io/badge/Slidev-52.15.2-2B90B6.svg"></a>
+</p>
 
-Agent-ready Slidev workspace for building, validating, versioning, and
-publishing reusable presentation decks.
+<p align="center">
+  <strong><a href="https://slides.0vas.com/?lang=en">Open the library ↗</a></strong> &nbsp; · &nbsp;
+  <a href="https://slides.0vas.com/?lang=es">Ver en español</a> &nbsp; · &nbsp;
+  <a href="#quick-start">Quick&nbsp;start</a> &nbsp; · &nbsp;
+  <a href="#create-a-deck">Create&nbsp;a&nbsp;deck</a> &nbsp; · &nbsp;
+  <a href="#reference">Reference</a>
+</p>
 
-This repository is designed for an agent role called `slides-builder`.
-`slides-builder` turns a user prompt into a clean deck: it asks for missing
-critical context, writes a local brief, reuses the component catalog, searches
-for appropriate image assets when a slide needs them, validates the result, and
-leaves the deck ready to build, export, deploy, or release.
-When a defect is found and fixed, the agent records the reusable lesson in the
-narrowest durable spec, skill, doc, template, or validator so future decks do
-not repeat it.
+**Slides** turns a Git repository into a searchable library of Slidev and HTML presentations. Each deck has its own link and a three-slide preview. Present from any browser with an internet connection.
 
-## Who This Is For
+Browse the VHS shelf or switch to cards. Filter by topic or format and copy the URL to share your selection. Switch between English and Spanish without changing the language of the talk.
 
-- Speakers who want presentations as code.
-- AI agents that need clear rules instead of ad-hoc slide generation.
-- Teams that want reusable components, styles, speaker data, and publishing
-  workflows across decks.
+<p align="center">
+  <a href="https://slides.0vas.com/innersource-summit-2026/"><img width="32%" src="previews/innersource-summit-2026/1.jpg" alt="GitOps in InnerSource · English"></a>
+  <a href="https://slides.0vas.com/devex-metricas-era-ia/"><img width="32%" src="previews/devex-metricas-era-ia/1.jpg" alt="DevEx en la era de la IA · Español"></a>
+  <a href="https://slides.0vas.com/knowledge-management-docs-as-code/"><img width="32%" src="previews/knowledge-management-docs-as-code/1.jpg" alt="Docs as Code · Español"></a>
+</p>
 
-Human entry point: this README.
-Agent entry point: [AGENTS.md](AGENTS.md) and
-[.agents/skills/](.agents/skills/).
+<p align="center">
+  <a href="https://slides.0vas.com/component-showcase/">Explore the components</a> &nbsp; · &nbsp;
+  <a href="docs/style-catalog.md">Choose a palette</a> &nbsp; · &nbsp;
+  <a href="https://github.com/0vas/slides/fork">Fork this library</a>
+</p>
 
-Pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the
-quality gates and PR flow.
+## Quick start
 
-## Repository Structure
-
-```text
-decks/
-  github-enterprise-platform/
-    slides.md
-    components/
-    public/
-      media/
-  _template/
-    slides.md
-    components/
-    data/
-    public/
-      media/
-data/
-  speaker/
-    README.md
-    speaker.json
-    person.js
-    linkedin-qr.svg
-  person.js              # compatibility re-export
-docs/
-  adr/
-  component-catalog.md
-  deck-brief-template.md
-  deck-generation-workflow.md
-  new-deck-agent-guide.md
-  release-workflow.md
-  slide-guidelines.md
-  style-catalog.md
-shared/
-  components/
-  styles/
-    palettes.css
-    theme.css
-scripts/
-  deck.mjs
-  release.mjs
-```
-
-- `decks/<slug>/slides.md`: main deck entry point.
-- `decks/<slug>/public/media/`: images, videos, GIFs, screenshots, logos, and
-  deck-owned assets.
-- `decks/<slug>/components/`: deck-owned Vue components and wrappers.
-- `data/speaker/`: global speaker data and shared personal assets.
-- `shared/components/`: reusable data-driven Vue components.
-- `shared/styles/theme.css`: shared visual system.
-- `shared/styles/palettes.css`: reusable deck palettes.
-- `shared/public/favicon.svg`: canonical project favicon copied into every
-  generated home and deck.
-- `docs/`: human and agent documentation.
-- `.agents/skills/`: open-standard, vendor-neutral reusable workflows for
-  agents.
-- `.github/agents/slides-builder.agent.md`: Copilot-compatible adapter for the
-  canonical `slides-builder` role.
-
-## Available Decks
-
-| Deck | Purpose | Command |
-| --- | --- | --- |
-| `abstraccion-o-friccion-f13` | Original standalone HTML talk, Abstracción o fricción · F13 2026. | `make dev DECK=abstraccion-o-friccion-f13` |
-| `innersource-summit-2026` | Original HTML talk: GitOps in InnerSource · InnerSource Summit 2026. | `make dev DECK=innersource-summit-2026` |
-| `github-enterprise-platform` | Main talk about GitHub as an enterprise platform. | `make dev DECK=github-enterprise-platform` |
-| `intro-devops-es` | Spanish introduction to DevOps, DevSecOps, Platform Engineering, and learning path. | `make dev DECK=intro-devops-es` |
-| `platform-engineering-that-teams-actually-adopt` | Internal platform engineering adoption and operating-model talk. | `make dev DECK=platform-engineering-that-teams-actually-adopt` |
-| `component-showcase` | Reference deck for the current component and style catalog. | `make dev DECK=component-showcase` |
-
-`decks/_template/` is not a finished talk. It is a clean starting point with
-lorem ipsum, local wrappers, and minimal examples.
-
-Existing standalone HTML presentations can live in `decks/<slug>/index.html`
-with gallery `title`, `description`, and optional `preview` in `deck.json`.
-The build copies the HTML byte for byte and copies `public/` beside it, without
-injecting Slidev, styles or a favicon. `make list`, `make dev`, `make build`,
-`make check` and `make build-all` support both formats. Capture an actual cover
-into `public/media/cover.png` and set `preview` to `media/cover.png` for the home.
-Slidev PDF/PPTX export requires a `slides.md` source.
-
-## Work With Slides-builder
-
-Give `slides-builder` the talk objective, audience, duration, tone,
-constraints, required points, available assets, and desired visual direction.
-If critical information is missing, the agent must ask all known clarification
-questions before execution starts, during triage/plan.
-
-Recommended flow:
-
-```text
-Triage -> Questions -> Intake -> Brief -> Plan -> Tasks -> Implement -> Validate -> Learn -> Handoff
-```
-
-All known clarification questions belong in `Triage`, `Questions`, or `Plan`
-before execution starts. After implementation begins, the agent should proceed
-from documented assumptions instead of pausing for new preference questions,
-unless a genuinely new blocker appears.
-
-### Example Prompt
-
-When the prompt is executed from this repository, `AGENTS.md` and the project
-skills already define how the agent must work. The user prompt should focus on
-the presentation itself. Copy and adapt this example:
-
-```text
-Create a presentation titled "Platform Engineering That Teams Actually Adopt".
-
-Audience: engineering managers, platform engineers, and senior developers.
-Audience level: intermediate.
-Duration: 30 minutes.
-Event context: an internal engineering conference where teams are evaluating
-whether to invest in a platform organization.
-
-Goal: attendees should leave with a practical operating model for building,
-adopting, and measuring an internal developer platform.
-
-Core message: a platform succeeds when teams choose to use it, not merely when
-the organization deploys more tools.
-
-The presentation must cover:
-- the difference between a platform and a collection of tools,
-- product thinking and developer experience,
-- golden paths and self-service workflows,
-- governance and security without unnecessary friction,
-- adoption and outcome metrics,
-- a phased implementation roadmap.
-
-Tone: practical, candid, and executive-friendly. Use concrete examples and
-delivery trade-offs. Avoid marketing language and beginner-level definitions.
-
-Presentation constraints:
-- reserve the final 5 minutes for questions,
-- do not depend on a live demo,
-- keep product references vendor-neutral,
-- include a concise closing takeaway and recommended next steps.
-
-Available material: I do not have images or diagrams yet. I can provide the
-event logo later if needed.
-
-Visual preference: a light, modern, editorial style with restrained motion.
-Favor diagrams, one clear data visualization, and a few strong images over
-dense text or dashboard-like slides.
-```
-
-Every new deck must have `decks/<slug>/deck.brief.md` created from
-[docs/deck-brief-template.md](docs/deck-brief-template.md). The brief is the
-source of truth for requirements, assumptions, asset plan, visual mode, and
-validation.
-
-## Agent Discovery
-
-- `.agents/skills/` is the canonical project skill location and is discovered
-  directly by Agent Skills-compatible tools, including GitHub Copilot.
-- `.github/agents/slides-builder.agent.md` exposes the `slides-builder` custom
-  agent to GitHub Copilot CLI and supported Copilot surfaces.
-- `.github/copilot-instructions.md` is a thin Copilot entry point;
-  `AGENTS.md` remains the canonical repository specification.
-- Run `npm run check:agent` to validate all discovery assets.
-- Restart Copilot CLI after pulling changes so it reloads project agents and
-  skills, then select `slides-builder` with `/agent` or `--agent slides-builder`.
-
-## Required Prompt Inputs
-
-A useful prompt should include:
-
-- topic or title,
-- audience and audience level,
-- duration,
-- desired outcome,
-- required points,
-- tone and context,
-- constraints,
-- available assets,
-- visual background mode: light, dark, or black/keynote.
-
-If only non-critical details are missing, such as slug, palette, or suggested
-assets, the agent may infer them and record the assumption in the brief.
-
-Every deck must include a title/cover slide, a data-driven speaker profile
-slide, and a final close/Q&A slide.
-
-For new decks or substantial visual changes, visual validation must inspect
-every slide and visible click/state at 1440x900. Small isolated edits must
-inspect every changed slide plus adjacent or risky slides.
-
-## Install
+With Node.js 22, npm and Make installed, run the component showcase locally.
 
 ```bash
-npm install
+git clone https://github.com/0vas/slides.git
+cd slides
+npm ci
+make dev DECK=component-showcase PORT=4100
 ```
 
-Or:
+Open [localhost:4100](http://localhost:4100). Use `make list` to find another deck. Choose an unused port because `make dev` stops the process listening on that port.
+
+## Create a deck
+
+### Start with a brief
+
+Point your coding agent to [AGENTS.md](AGENTS.md) and describe the talk. Here’s a prompt you can adapt.
+
+> Build a 20-minute talk in Spanish for intermediate DevOps engineers. Help them choose their first workflow to automate. Compare two real tasks, diagram the current process and close with a decision checklist. Use a practical tone, a light theme and local assets. Build the deck and inspect every slide and reveal.
+
+The agent saves a [brief](docs/deck-brief-template.md) in the deck folder, selects components and checks the result. See a [completed brief](decks/platform-engineering-that-teams-actually-adopt/deck.brief.md) alongside its [finished presentation](https://slides.0vas.com/platform-engineering-that-teams-actually-adopt/).
+
+<details>
+<summary><strong>What to include in your prompt</strong></summary>
+
+- **Audience and outcome** — Who will attend? What should they be able to do afterward?
+- **Story** — Give the title, duration, level, key points and time for questions.
+- **Setting** — Describe the venue, language, tone and constraints such as offline access.
+- **Visuals** — Choose light, dark or keynote mode. Share any logos, photos or diagrams you want included.
+
+[Copy the full prompt](docs/new-deck-agent-guide.md#base-prompt) · [Explore the five agent skills](.agents/skills/) · [Set up Copilot](.github/agents/slides-builder.agent.md)
+
+</details>
+
+### Start from source
+
+**Slidev** · Copy [the template](decks/_template/), edit the title and description in `slides.md`, then [customize the speaker profile](data/speaker/) and QR code.
 
 ```bash
-make install
+cp -R decks/_template decks/my-talk
+cp docs/deck-brief-template.md decks/my-talk/deck.brief.md
+make dev DECK=my-talk PORT=4100
 ```
 
-## Daily Commands
+**Standalone HTML** · Put `index.html` and a `deck.json` containing `title` and `description` in a new deck folder. The build preserves your HTML and copies the contents of `public/` alongside it. [See an example](decks/abstraccion-o-friccion-f13/).
 
-```bash
-make list
-make dev DECK=github-enterprise-platform
-make build DECK=github-enterprise-platform
-make check DECK=github-enterprise-platform
-make build-all
-make pdf DECK=github-enterprise-platform
-make pptx DECK=github-enterprise-platform
-npm run check:agent
-```
+## Design your slides
 
-Equivalent npm commands:
+Choose from [32 reusable components](docs/component-catalog.md) and [eight palettes](docs/style-catalog.md). Select a preview to open the live example.
 
-```bash
-npm run list
-npm run dev -- github-enterprise-platform
-npm run build -- github-enterprise-platform
-npm run build:all
-npm run export:pdf -- github-enterprise-platform
-npm run export:pptx -- github-enterprise-platform
-```
+<p align="center">
+  <a href="https://slides.0vas.com/component-showcase/#/16"><img width="32%" src="docs/readme/sankey.jpg" alt="Show how work flows with a Sankey chart"></a>
+  <a href="https://slides.0vas.com/component-showcase/#/36"><img width="32%" src="docs/readme/browser.jpg" alt="Walk through a product with BrowserMockup"></a>
+  <a href="https://slides.0vas.com/component-showcase/#/50"><img width="32%" src="docs/readme/stage.jpg" alt="Explore a 3D model with Shape3DStage"></a>
+</p>
 
-`make dev` validates the requested deck, accepts an unambiguous close typo, and
-frees the requested `PORT` if another process is listening there.
-
-PPTX export is a static delivery format. Slidev exports PPTX slides as images,
-so native PowerPoint click animations are not preserved. For live click-driven
-motion, use the hosted Slidev web deck. For PPTX handoff, model click steps as
-separate Slidev click states or explicit slides. See
-[docs/pptx-export-limits.md](docs/pptx-export-limits.md).
-
-## Versioning And Release
-
-The workspace uses SemVer. Version `1.0.0` is the first stable release of the
-`slides-builder` workspace.
-
-Prepare a release:
-
-```bash
-npm run release:prepare -- 1.0.0
-make release-check VERSION=1.0.0
-make build-all
-```
-
-After committing and pushing the version change, run the **Release Package**
-workflow with `version = 1.0.0`. The workflow validates the repo, creates the
-annotated tag `v1.0.0`, creates `slides-builder-1.0.0.tgz`, and publishes a
-GitHub Release.
-
-Details:
-
-- [docs/release-workflow.md](docs/release-workflow.md)
-- [docs/adr/0002-slides-builder-release-workflow.md](docs/adr/0002-slides-builder-release-workflow.md)
-
-## Deployment
-
-The **Deploy Slides** workflow publishes GitHub Pages:
-
-- `target = all`: publish every deck under `dist/<deck>/`.
-- `target = <slug>`: publish one deck.
-- `target = custom`: provide a deck slug manually.
-
-Before the first deployment, enable GitHub Pages in **Settings > Pages** and set
-the source to **GitHub Actions**. The workflow does not try to create the Pages
-site because some repository or organization policies block that call for
-`GITHUB_TOKEN`.
-
-The generated home at `dist/index.html` renders deck cards with preview, title,
-and description from each deck frontmatter.
-
-The production workflow targets the custom domain
-`https://slides.0vas.com/`. It builds the site index at `/`, each deck at
-`/<deck>/`. The domain itself remains configured in **Settings > Pages**;
-GitHub ignores `CNAME` files when Pages uses a custom Actions workflow. Local
-builds keep the GitHub project-site prefix `/slides/` by default. To reproduce
-the custom-domain build locally, run:
-
-```bash
-SITE_BASE_PATH=/ npm run build:all
-```
-
-`BASE_PATH` remains available as an exact per-deck override for exceptional
-builds.
-
-## Media And Data Rules
-
-- Deck-owned media lives in `decks/<slug>/public/media/`.
-- Reference public assets as `media/<file>` from Markdown or props.
-- From Vue components, build public asset paths with `import.meta.env.BASE_URL`.
-- Stable speaker data and shared personal assets live in `data/speaker/`.
-- Deck-specific speaker overrides live in `decks/<slug>/data/speaker.js`.
-- When a slide needs an image, search SVG Repo, Pexels, Unsplash, Pixabay, or
-  similar reputable free-media sources as part of the slide implementation.
-  Download assets locally, choose distinct images for distinct slide roles, and
-  record source/license notes.
-
-## Components
-
-Reusable components live in `shared/components/`. Slidev auto-imports only
-deck-local components, so use a thin wrapper under `decks/<slug>/components/`
-when a deck needs a shared component.
-
-Current shared components include:
-
-| Component | Primary Use |
+| When you want to… | Try |
 | --- | --- |
-| `SpeakerProfile` | Data-driven speaker intro with QR and public profiles. |
-| `TypingTitle` | Clean title reveal for covers and section breaks. |
-| `PlatformMap` | Stages, domains, or transformation maps. |
-| `EnterpriseTopology` | Compact enterprise dependency map. |
-| `GovernanceGrid` | 2x2 governance or operating model grid. |
-| `SecurityRadar` | Capability, risk, or posture radar. |
-| `MaturityCurve` | Maturity stages and decisions. |
-| `GraphDiagram` | SVG graph of relationships. |
-| `SequenceDiagram` | Actor/message sequence view. |
-| `MermaidDiagram` | Styled Mermaid wrapper for curated syntax. |
-| `MermaidSyntaxCatalog` | Mermaid syntax decision map. |
-| `MermaidJourney` | Mermaid user journey preset. |
-| `MermaidRoadmap` | Mermaid timeline preset. |
-| `MermaidQuadrant` | Mermaid quadrant chart preset. |
-| `EChart` | Animated ECharts wrapper for charts and dynamic diagrams. |
-| `MediaFrame` | Image, video, GIF, or media placeholder frame. |
-| `StylePalette` | Visual palette reference. |
-| `BrowserMockup` | Generic product or dashboard mockup. |
-| `MetricStrip` | Large KPI row. |
-| `ComparisonTable` | Visual comparison table. |
-| `DecisionMatrix` | 2x2 decision matrix. |
-| `HierarchyTree` | Root and branch hierarchy. |
-| `IconGrid` | Compact icon/concept grid. |
-| `ShapeSystem` | Reusable 2D shape language. |
-| `TimelineFlow` | Horizontal milestone timeline. |
-| `SwimlaneFlow` | Role or system swimlanes. |
-| `PyramidDiagram` | Layered pyramid. |
-| `VennDiagram` | Three-domain intersection. |
-| `CalloutStack` | Stack of insights, risks, or decisions. |
-| `QuoteFrame` | Editorial quote or insight. |
-| `ArchitectureLayers` | Horizontal architecture layers. |
-| `Shape3DStage` | Three.js 3D stage. |
+| Explain where work goes | [Sankey chart](https://slides.0vas.com/component-showcase/#/16) or [swimlanes](https://slides.0vas.com/component-showcase/#/44) |
+| Compare trade-offs | [Comparison table](https://slides.0vas.com/component-showcase/#/38) or [decision matrix](https://slides.0vas.com/component-showcase/#/39) |
+| Walk through a product | [Browser mockup](https://slides.0vas.com/component-showcase/#/36) or [media frame](https://slides.0vas.com/component-showcase/#/35) |
+| Explain a system | [Architecture layers](https://slides.0vas.com/component-showcase/#/49) or [3D stage](https://slides.0vas.com/component-showcase/#/50) |
 
-See [docs/component-catalog.md](docs/component-catalog.md) for usage rules.
+<details>
+<summary><strong>Apply a palette and add local assets</strong></summary>
 
-Shared panels pair palette-based backgrounds with palette-based text, including
-topology, radar, graph, sequence, metric and hierarchy components. Mermaid and
-ECharts retain light inner canvases to match their renderer text colors. Run
-`npm run test:contrast` to check representative panel copy across all eight
-palettes in Chromium (`npx playwright install chromium` if needed).
+Start with `palette-crystal` for a light room. Apply the palette to the cover and the default slides, then repeat it on slides with a custom class.
 
-## Styles And Palettes
-
-Decks choose a palette through `class` and `defaults.class`:
-
-```md
----
-class: my-deck palette-crystal
+```yaml
+class: my-talk palette-crystal
 defaults:
-  class: my-deck palette-crystal
----
+  class: my-talk palette-crystal
 ```
 
-`palette-crystal` is the recommended default for new decks, templates, and the
-showcase. Dark and black/keynote modes must be deliberate and recorded in the
-deck brief.
+Keep images and video in `decks/my-talk/public/media/`. Reference them as `media/file` in Markdown or use `import.meta.env.BASE_URL` in Vue. Record source and license information in the brief.
 
-See [docs/style-catalog.md](docs/style-catalog.md).
+Import [shared components](shared/components/) through a local wrapper in `decks/my-talk/components/`. Keep talk-specific visuals there too.
 
-## Operational Documentation
+</details>
 
-- [Project state](docs/project-state.md)
-- [New deck agent guide](docs/new-deck-agent-guide.md)
-- [Deck generation workflow](docs/deck-generation-workflow.md)
-- [Deck brief template](docs/deck-brief-template.md)
-- [Component catalog](docs/component-catalog.md)
-- [Style catalog](docs/style-catalog.md)
-- [Slide guidelines](docs/slide-guidelines.md)
-- [PPTX export limits](docs/pptx-export-limits.md)
-- [Release workflow](docs/release-workflow.md)
-- [Reusable agent skills](.agents/skills/)
+### Before you present
 
-Maintenance rule: when a component, palette, workflow, or public contract
-changes, update the matching README, docs, showcase, and validation commands in
-the same commit.
+- [ ] Introduce the topic and speaker, then close with a takeaway or Q&A.
+- [ ] Include the [repository invitation](docs/slide-guidelines.md#repository-invitation) in the talk’s language. Check the link and keep the address readable in exports.
+- [ ] Inspect each slide and reveal at 1440 × 900. Check contrast, navigation and QR codes.
+- [ ] Run the deck and closing checks below.
+
+```bash
+make check DECK=my-talk
+npm run check:closing -- my-talk
+```
+
+## Publish your library
+
+### Preview the site locally
+
+```bash
+SITE_BASE_PATH=/ make build-all
+node scripts/check-shelf.mjs
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
+
+Open [localhost:8080](http://localhost:8080). Try both views, open a deck and copy its link. Share the **published URL** for access from another device.
+
+<details>
+<summary><strong>Customize the shelf and refresh previews</strong></summary>
+
+[![Slides library with search, filters and a shelf of decks](docs/shelf.jpg)](https://slides.0vas.com/)
+
+Edit the [sleeves](scripts/gallery.mjs) to change a spine, icon or color. Update the [translations](scripts/gallery-locales.mjs) for both languages. A `topic` in Slidev frontmatter or `deck.json` overrides the default category.
+
+After editing the first three slides, rebuild the deck and capture fresh previews.
+
+```bash
+SITE_BASE_PATH=/ make build DECK=intro-devops-es
+node scripts/capture-previews.mjs intro-devops-es
+SITE_BASE_PATH=/ make build-all
+```
+
+Review the images in [previews/](previews/) and commit them with the deck. Omit the slug to capture every deck in the built catalog.
+
+</details>
+
+### Deploy to GitHub Pages
+
+1. Select **GitHub Actions** in **Settings → Pages**.
+2. Check `SITE_BASE_PATH` in [deploy.yml](.github/workflows/deploy.yml). Use `/` for a custom domain or `/your-repo/` for a project site.
+3. Push to `main` to publish the full library, or run [Deploy Slides](https://github.com/0vas/slides/actions/workflows/deploy.yml) manually.
+
+> [!IMPORTANT]
+> A single-deck deployment replaces the published catalog. Select **all** to publish the whole library again.
+
+### Share a file
+
+Slidev can export a PDF for reading or a PowerPoint file for a venue that requires it. PowerPoint uses [static slide images](docs/pptx-export-limits.md). Share the web link for animations and interaction.
+
+```bash
+make pdf DECK=intro-devops-es
+make pptx DECK=intro-devops-es
+```
+
+## Reference
+
+| I want to… | Start here |
+| --- | --- |
+| Plan a talk | [Agent guide](docs/new-deck-agent-guide.md) · [Brief template](docs/deck-brief-template.md) · [Workflow](docs/deck-generation-workflow.md) |
+| Refine a slide | [Components](docs/component-catalog.md) · [Palettes](docs/style-catalog.md) · [Visual guidelines](docs/slide-guidelines.md) |
+| Maintain the project | [Project state](docs/project-state.md) · [Status checks](https://github.com/0vas/slides/actions/workflows/status-check.yml) · [Release guide](docs/release-workflow.md) |
+
+<details>
+<summary><strong>Command reference</strong></summary>
+
+| Task | Command |
+| --- | --- |
+| List available decks | `make list` |
+| Run a local deck | `make dev DECK=my-talk PORT=4100` |
+| Build one deck | `make build DECK=my-talk` |
+| Build every deck | `make build-all` |
+| Check agent setup and catalog closings | `npm run check:agent` |
+| Test the shared palettes | `npm run test:contrast` |
+
+The [package scripts](package.json) also support npm directly. For example, `npm run build -- my-talk` builds a single deck.
+
+</details>
+
+<details>
+<summary><strong>Repository map</strong></summary>
+
+| Location | Contents |
+| --- | --- |
+| [decks/](decks/) | Slidev and HTML sources, briefs and local media |
+| [shared/](shared/) | Reusable Vue components, palettes and theme |
+| [data/speaker/](data/speaker/) | Speaker identity, profile links and QR code |
+| [shelf/](shelf/) | Library interface, fonts, icons and artwork |
+| [scripts/](scripts/) | Build, export, preview and validation tools |
+| [.agents/skills/](.agents/skills/) | Workflows for planning, generation and review |
+
+</details>
+
+<details>
+<summary><strong>Release a version of the workspace</strong></summary>
+
+Choose the next [semantic version](docs/release-workflow.md) and run these checks. The example assumes a patch release after 1.0.0.
+
+```bash
+npm run release:prepare -- 1.0.1
+make release-check VERSION=1.0.1
+make build-all
+```
+
+Update the version shield alongside the package metadata. Commit and push the changes, then run [Release Package](https://github.com/0vas/slides/actions/workflows/release.yml) with the same version. The workflow creates the tag, source archive and GitHub Release. [How releases work](docs/adr/0002-slides-builder-release-workflow.md)
+
+</details>
+
+---
+
+[![Enjoyed Slides? Star the project on GitHub. It’s free.](docs/readme/star.svg)](https://github.com/0vas/slides)
+
+<p align="center">
+  <a href="CONTRIBUTING.md">Contributing</a> &nbsp; · &nbsp;
+  <a href="LICENSE">MIT license</a> &nbsp; · &nbsp;
+  <a href="https://github.com/0vas/slides/releases">Releases</a> &nbsp; · &nbsp;
+  <a href="#quick-start">Back to quick start ↑</a>
+</p>

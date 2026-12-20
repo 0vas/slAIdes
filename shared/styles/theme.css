@@ -3323,3 +3323,35 @@ body:not(.print) nav.flex.flex-col [class*="z-menu"] [hover\:bg-active] {
     width: 220px;
   }
 }
+
+/* A readable repository address survives static exports. */
+.slidev-layout a.deck-invite {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  margin-top: 1.6rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--deck-line);
+  border-bottom: 0;
+  color: var(--deck-ink);
+  font-size: 1rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.slidev-layout a.deck-invite b {
+  margin-left: auto;
+  color: color-mix(in srgb, var(--deck-blue) 64%, var(--deck-ink));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.slidev-layout a.deck-invite b::before {
+  content: "★ ";
+  color: var(--deck-amber);
+}
+
+.slidev-layout a.deck-invite:focus-visible {
+  outline: 2px solid var(--deck-blue);
+  outline-offset: 4px;
+}

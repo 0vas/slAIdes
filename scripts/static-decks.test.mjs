@@ -6,9 +6,11 @@ import test from 'node:test'
 import { createHash } from 'node:crypto'
 import { staticDeckMeta, buildStaticDeck } from './static-decks.mjs'
 
-test('preserves the original F13 HTML supplied for publication', () => {
-  const source = readFileSync(new URL('../decks/abstraccion-o-friccion-f13/index.html', import.meta.url))
-  assert.equal(createHash('sha256').update(source).digest('hex'), '5389906f33215038a0769202f05871f39b49cf810503e9cdbf306f33524977ef')
+test('F13 retains every byte of the supplied HTML outside its added closing link', () => {
+  const source = readFileSync(new URL('../decks/abstraccion-o-friccion-f13/index.html', import.meta.url), 'utf8')
+  const original = source.replace(/<!-- deck-invite:start --><a class="deck-invite" [^>]*>[\s\S]*?<\/a><!-- deck-invite:end -->/, '')
+  assert.notEqual(original, source)
+  assert.equal(createHash('sha256').update(original).digest('hex'), '5389906f33215038a0769202f05871f39b49cf810503e9cdbf306f33524977ef')
 })
 
 test('publishes standalone HTML and assets byte for byte, without publishing metadata', (t) => {

@@ -145,6 +145,7 @@ GitHub, GHAS, Copilot, or a specific CTA:
 - `BranchProtectionFlow`
 - `CopilotFlow`
 - `TrialCard`
+- `DevSecOpsSpaceInvite` keeps the community QR beside the closing copy and accepts the repository invitation in its default slot.
 
 Do not move product-specific components into the showcase unless they are first
 generalized into brand-neutral components.
@@ -168,6 +169,7 @@ Reusable classes live in `shared/styles/theme.css`:
 - `.ops-board`
 - `.lesson-stack`
 - `.final-frame`
+- `a.deck-invite` for the [closing invitation](slide-guidelines.md#repository-invitation) with a visible address and keyboard focus.
 - `.media-showcase-grid`
 - `.browser-mockup`
 - `.metric-strip`

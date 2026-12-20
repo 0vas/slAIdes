@@ -512,3 +512,5 @@ transition: fade
 <p class="lead">Where does your organization currently transfer the most delivery friction to product teams?</p>
 
 <div class="qa-prompts"><span>Investment</span><span>Operating model</span><span>Golden paths</span><span>Metrics</span></div>
+
+<a class="deck-invite" href="https://github.com/0vas/slides" target="_blank" rel="noopener noreferrer"><strong>Build your own deck with this repo.</strong> Give it a star if it helps. <b>github.com/0vas/slides</b></a>

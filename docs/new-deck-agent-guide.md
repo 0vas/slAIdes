@@ -88,7 +88,9 @@ Non-critical fields that may be inferred and documented:
 11. Choose a palette from `docs/style-catalog.md` and apply it in `class` and
    `defaults.class`.
 12. Include the required structural slides: title/cover, data-driven speaker
-    profile, and final close/Q&A.
+    profile, and final close/Q&A. Use the [closing example](slide-guidelines.md#repository-invitation)
+    in the talk’s language to invite people to create their own decks with
+    the repo and give it a GitHub star.
 13. Create `decks/<slug>/data/speaker.js` for talk-specific speaker roles or
     tags, importing `person` from `data/speaker/person.js`.
 14. Reuse `shared/components/` before creating new components.
@@ -107,7 +109,7 @@ Non-critical fields that may be inferred and documented:
     `decks/<slug>/public/media/` and record source/license notes.
 19. Use `TypingTitle` only on covers or key section breaks.
 20. Aim for 24-32 slides for a 30-minute talk unless the brief says otherwise.
-21. Validate with `make check DECK=<slug>`.
+21. Run `make check DECK=<slug>` and `npm run check:closing -- <slug>`.
 22. Inspect screenshots of every slide and visible click/state at 1440x900.
     Confirm at least the cover, speaker profile, section breaks, dense slides,
     media/mockup/chart slides, closing, Q&A, and navigation have no overlap,
@@ -209,6 +211,8 @@ A new deck is ready when:
 - it passes `make check DECK=<slug>`;
 - it includes title/cover, data-driven speaker profile, and final close/Q&A
   slides;
+- both requests and the repository address are visible on arrival at the
+  final slide and the link works;
 - it uses catalog components or documented patterns;
 - it has no clipped text at 1440x900;
 - essential rendering works offline;

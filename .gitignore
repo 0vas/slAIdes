@@ -8,6 +8,7 @@ decks/*/.slidev-dist/
 *.pdf
 *.pptx
 *.png
+!docs/slides.png
 !decks/*/public/media/**/*.png
 !decks/*/public/media/**/*.jpg
 !decks/*/public/media/**/*.jpeg

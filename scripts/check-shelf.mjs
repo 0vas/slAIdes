@@ -1,0 +1,292 @@
+// Run after SITE_BASE_PATH=/ make build-all, or a single-deck build.
+import assert from 'node:assert/strict'
+import { once } from 'node:events'
+import { chromium } from 'playwright-chromium'
+import { serveStaticDeck } from './static-decks.mjs'
+
+const browser = await chromium.launch()
+const server = serveStaticDeck('dist', 0)
+await once(server, 'listening')
+const url = 'http://127.0.0.1:' + server.address().port
+const errors = []
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } })
+  page.on('pageerror', (error) => errors.push(error.message))
+  page.on('response', (response) => {
+    if (response.status() >= 400) errors.push(response.url())
+  })
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin: url })
+  await page.goto(url)
+  await page.click('#intro button')
+  await page.reload()
+  assert.equal(await page.locator('#intro').count(), 0)
+  const links = await page.locator('.entry').evaluateAll((items) => items.map((item) => item.href))
+  assert.ok(links.length)
+  for (const mark of await page
+    .locator('.entry')
+    .evaluateAll((items) => items.map((item) => item.dataset.logo))) {
+    const path = mark === 'slides' ? 'logo.svg' : 'marks/' + mark + '.svg'
+    const response = await page.request.get(url + '/_shelf/' + path)
+    assert.equal(response.headers()['content-type'], 'image/svg+xml')
+  }
+  for (const href of links) assert.equal((await page.request.get(href)).status(), 200)
+  async function verifyPreview(index) {
+    const entry = page.locator('.entry').nth(index)
+    const paths = (await entry.getAttribute('data-previews')).split(' ').filter(Boolean)
+    if (!paths.length) {
+      assert.equal(await page.locator('#screen iframe').getAttribute('src'), links[index])
+      return
+    }
+    for (let i = 0; i < paths.length; i++) {
+      if (i === 1) await page.keyboard.press('ArrowRight')
+      if (i > 1) await page.click('#forward')
+      const img = page.locator('#screen img')
+      assert.equal(await img.getAttribute('src'), paths[i])
+      await img.evaluate((el) => el.decode())
+      assert.ok(await img.evaluate((el) => el.naturalWidth > 0 && el.getBoundingClientRect().width > 0))
+    }
+    if (paths.length > 1) {
+      await page.click('#forward')
+      assert.equal(await page.locator('#screen img').getAttribute('src'), paths[0])
+    }
+  }
+  async function openCover() {
+    const rect = await page.locator('#shelf').boundingBox()
+    await page.mouse.click(rect.x + rect.width / 2, rect.y + rect.height / 2)
+    await page.waitForSelector('dialog[open]')
+    const index = Number(await page.locator('#number').innerText()) - 1
+    assert.equal(await page.locator('.details a').evaluate((el) => el.href), links[index])
+    assert.equal(
+      await page.locator('#title').innerText(),
+      await page.locator('.entry strong').nth(index).innerText(),
+    )
+    await verifyPreview(index)
+    await page.keyboard.press('Escape')
+    await page.locator('dialog').waitFor({ state: 'hidden' })
+  }
+  await openCover()
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.reload()
+  assert.equal(await page.locator('#terrain').evaluate((el) => el.getAnimations({ subtree: true }).length), 0)
+  const first = await page.locator('#number').innerText()
+  for (let i = 0; i < links.length && links.length > 1; i++) {
+    await page.keyboard.press('ArrowRight')
+    await page.waitForFunction(
+      (expected) => Number(document.querySelector('#number').textContent) === expected,
+      ((Number(first) + i) % links.length) + 1,
+    )
+  }
+  assert.equal(await page.locator('#number').innerText(), first)
+  if (links.length > 1) {
+    const shelf = await page.locator('#shelf').boundingBox()
+    const y = shelf.y + shelf.height / 2
+    await page.mouse.move(720, y)
+    await page.mouse.wheel(0, 160)
+    await page.waitForFunction(() => scrollY > 0)
+    assert.equal(await page.innerText('#number'), first)
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await page.waitForFunction(() => scrollY === 0)
+    await page.mouse.down()
+    await page.mouse.move(720 - shelf.height * 0.2, y, { steps: 8 })
+    await page.mouse.up()
+    await page.waitForFunction((n) => document.querySelector('#number').textContent !== n, first)
+    assert.equal(await page.locator('dialog').isVisible(), false)
+    await page.click('#prev')
+    await page.waitForFunction((n) => document.querySelector('#number').textContent === n, first)
+  }
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [768, 1024],
+    [812, 375],
+    [1440, 900],
+  ]) {
+    await page.setViewportSize({ width, height })
+    assert.ok(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      'Overflow at ' + width,
+    )
+    const mobile = await page.isVisible('#menu')
+    if (mobile) await page.click('#menu')
+    await page.locator('nav a[href="#proyecto"]').click({ trial: true })
+    if (mobile) await page.click('#menu')
+    await page.locator('header .star').click({ trial: true })
+    await page.click('#filter')
+    assert.equal(await page.locator('#options input:checked').count(), 2)
+    const panel = await page.locator('#options').boundingBox()
+    assert.ok(panel.x >= 0 && panel.x + panel.width <= width && panel.y + panel.height <= height)
+    await page.keyboard.press('ArrowRight')
+    assert.notEqual(await page.inputValue('#topic :checked'), '')
+    await page.keyboard.press('Escape')
+    assert.equal(await page.isVisible('#options'), false)
+    assert.ok(await page.locator('#filter').evaluate((el) => document.activeElement === el))
+    await page.click('#filter')
+    await page.click('#reset')
+    assert.equal(await page.inputValue('#topic :checked'), '')
+    assert.equal(await page.inputValue('#format :checked'), '')
+    assert.equal(Number(await page.innerText('#total')), links.length)
+    await openCover()
+  }
+  await page.click('#grid')
+  assert.equal(await page.locator('.entry:visible').count(), links.length)
+  async function chooseFilter(group, value) {
+    const radios = page.locator('#' + group + ' input')
+    const index = await radios.evaluateAll(
+      (nodes, key) => nodes.findIndex((node) => node.value === key),
+      value,
+    )
+    assert.ok(index >= 0)
+    await radios.nth(index).check()
+  }
+  const topic = await page.locator('.entry').first().getAttribute('data-topic')
+  const format = await page.locator('.entry').first().getAttribute('data-format')
+  await page.click('#filter')
+  await chooseFilter('topic', topic)
+  await chooseFilter('format', format)
+  await page.click('#done')
+  const expected = await page
+    .locator('.entry')
+    .evaluateAll(
+      (els, [topic, format]) =>
+        els.filter((el) => el.dataset.topic === topic && el.dataset.format === format).map((el) => el.href),
+      [topic, format],
+    )
+  assert.deepEqual(
+    await page.locator('.entry:visible').evaluateAll((els) => els.map((el) => el.href)),
+    expected,
+  )
+  const shared = await browser.newPage()
+  await shared.goto(page.url())
+  assert.equal(await shared.getAttribute('#grid', 'aria-pressed'), 'true')
+  assert.deepEqual(
+    await shared.locator('.entry:visible').evaluateAll((els) => els.map((el) => el.href)),
+    expected,
+  )
+  await shared.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }))
+  await shared.locator('.entry:visible').first().click()
+  await shared.click('#copy-link')
+  assert.equal(await shared.inputValue('#manual-link'), expected[0])
+  assert.ok(await shared.isVisible('#manual-link'))
+  await shared.close()
+  await page.click('#vhs')
+  assert.equal(Number(await page.innerText('#total')), expected.length)
+  await page.click('#caption')
+  assert.ok(expected.includes(await page.locator('.details a').evaluate((el) => el.href)))
+  await page.click('#copy-link')
+  await page.waitForSelector('#copy-link span:text("Enlace copiado")')
+  assert.equal(
+    await page.evaluate(() => navigator.clipboard.readText()),
+    await page.locator('.details a').evaluate((el) => el.href),
+  )
+  await page.click('#close')
+  await page.fill('#query', 'no-such-deck-in-this-collection')
+  assert.ok(await page.isVisible('#empty'))
+  await page.click('#clear')
+  assert.equal(Number(await page.innerText('#total')), links.length)
+  await page.click('#grid')
+  if (links.some((link) => link.endsWith('/intro-devops-es/'))) {
+    await page.fill('#query', 'introduccion devops')
+    await page.click('#filter')
+    await chooseFilter('topic', 'DevOps')
+    await page.click('#reset')
+    assert.equal(await page.inputValue('#query'), 'introduccion devops')
+    assert.ok(await page.isVisible('.entry[href="./intro-devops-es/"]'))
+    await page.fill('#query', '')
+  }
+  for (let i = 0; i < links.length; i++) {
+    await page.locator('.entry img').nth(i).scrollIntoViewIfNeeded()
+    await page
+      .locator('.entry img')
+      .nth(i)
+      .evaluate((el) => el.decode())
+    await page.locator('.entry').nth(i).click()
+    await page.waitForSelector('dialog[open]')
+    assert.equal(await page.locator('.details a').evaluate((el) => el.href), links[i])
+    await verifyPreview(i)
+    await page.click('#close')
+  }
+  await page.click('#nav a[href="#proyecto"]')
+  const sampleTitle = 'Pruebas de CI <sin HTML>'
+  await page.fill('#demo-title', sampleTitle)
+  assert.equal(await page.textContent('#demo-output'), sampleTitle)
+  assert.equal(await page.getAttribute('.sample-slide', 'data-tone'), 'wine')
+  for (const value of ['violet', 'purple', 'wine']) {
+    await page.click('.tones [data-tone=' + value + ']')
+    assert.equal(await page.getAttribute('.sample-slide', 'data-tone'), value)
+    assert.equal(await page.locator('.tones [aria-pressed=true]').count(), 1)
+  }
+  await page.fill('#demo-title', 'W'.repeat(38))
+  assert.ok(await page.locator('#demo-output').evaluate((el) => el.scrollHeight <= el.clientHeight))
+  await page.fill('#demo-title', '')
+  assert.ok(await page.textContent('#demo-output'))
+  await page.click('#nav a[href="#casos"]')
+  assert.equal(await page.locator('.example').count(), 3)
+  await page.locator('.case-tabs button').first().focus()
+  await page.keyboard.press('ArrowRight')
+  assert.ok(await page.isVisible('#case-1'))
+  for (const tab of await page.locator('.case-tabs button').all()) {
+    await tab.click()
+    const example = page.locator('#' + (await tab.getAttribute('aria-controls')))
+    assert.ok(await example.isVisible())
+    assert.equal(await page.locator('.example:visible').count(), 1)
+    for (const img of await example.locator('img').all()) await img.evaluate((el) => el.decode())
+    if (!(await example.getAttribute('href')).startsWith('./')) continue
+    await example.click()
+    assert.equal(
+      await page.locator('.details a').evaluate((el) => el.href),
+      await example.evaluate((el) => el.href),
+    )
+    await page.click('#close')
+  }
+  // Switching locales preserves selection, custom text, shared filters and canonical deck links.
+  await page.fill('#demo-title', 'A custom cover')
+  await page.click('.brand')
+  await page.click('#filter')
+  await chooseFilter('topic', topic)
+  await chooseFilter('format', format)
+  await page.click('#done')
+  await page.click('#language')
+  assert.equal(await page.getAttribute('html', 'lang'), 'en')
+  assert.equal(await page.inputValue('#demo-title'), 'A custom cover')
+  assert.equal(await page.getAttribute('header .star', 'href'), 'https://github.com/0vas/slides')
+  assert.equal(await page.innerText('header .star .full'), 'Support the project for free')
+  assert.equal(await page.inputValue('#topic :checked'), topic)
+  assert.equal(await page.inputValue('#format :checked'), format)
+  assert.deepEqual(
+    await page.locator('.entry:visible').evaluateAll((els) => els.map((el) => el.href)),
+    expected,
+  )
+  const englishURL = page.url()
+  assert.equal(new URL(englishURL).searchParams.get('lang'), 'en')
+  await page.goto(url)
+  assert.equal(await page.getAttribute('html', 'lang'), 'en')
+  await page.click('#grid')
+  for (const entry of await page.locator('.entry').all()) {
+    await entry.click()
+    assert.equal(await page.textContent('#title'), await entry.locator('strong').textContent())
+    assert.equal(await page.innerText('#copy-link'), 'Copy link')
+    assert.equal(
+      await page.locator('.details a').evaluate((el) => el.href),
+      await entry.evaluate((el) => el.href),
+    )
+    await page.click('#close')
+  }
+  await page.click('#language')
+  assert.equal(await page.getAttribute('html', 'lang'), 'es')
+  await page.goto(englishURL)
+  assert.equal(await page.getAttribute('html', 'lang'), 'en')
+  assert.equal(await page.locator('.entry:visible').count(), expected.length)
+  await page.setViewportSize({ width: 320, height: 568 })
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+  await page.click('#language')
+  assert.equal(await page.innerText('header .star .short'), 'Apoya gratis')
+  assert.deepEqual(errors, [])
+  console.log(
+    'Verified',
+    links.length,
+    'decks in ES/EN, shareable filters, clipboard and fallback, cards, interactive cover, case selection, preview navigation and shelf at five sizes',
+  )
+} finally {
+  server.close()
+  await browser.close()
+}

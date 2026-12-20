@@ -1,0 +1,94 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { renderGallery } from './gallery.mjs'
+
+test('a single-deck deployment has one direct link and a usable default sleeve', () => {
+  const html = renderGallery([{ slug: 'new-talk', title: 'A & B', description: '<script>unsafe()</script>' }])
+  assert.equal(html.match(/class="entry"/g).length, 1)
+  assert.match(html, /href="\.\/new-talk\/"/)
+  assert.match(html, /A &amp; B/)
+  assert.match(html, /&lt;script&gt;/)
+  assert.doesNotMatch(html, /<script>unsafe|undefined|<iframe/)
+  assert.match(html, /https:\/\/github.com\/0vas\/slides"/)
+})
+
+test('publishes both deck types under a relative base without running them', () => {
+  const html = renderGallery([
+    { slug: 'intro-devops-es', title: 'Introducción', description: 'Intro', format: 'Slidev' },
+    { slug: 'demo', title: 'Demo', description: 'Other', format: 'HTML' },
+  ])
+  assert.match(html, /href="\.\/intro-devops-es\/"/)
+  assert.match(html, /href="\.\/demo\/"/)
+  assert.match(html, /data-format="Slidev"/)
+  assert.match(html, /data-format="HTML"/)
+})
+
+test('the shelf names technology covers and points at actual local slide previews', () => {
+  const html = renderGallery([
+    {
+      slug: 'github-enterprise-platform',
+      title: 'GitHub',
+      description: 'Intro',
+      format: 'Slidev',
+      previews: ['preview/1.jpg', 'preview/2.jpg'],
+    },
+    { slug: 'example', title: 'Other', description: 'Demo', format: 'HTML', previews: ['media/cover.png'] },
+  ])
+  assert.match(html, /data-logo="github"/)
+  assert.match(html, /data-previews="preview\/1.jpg preview\/2.jpg"/)
+  assert.match(html, /data-previews="media\/cover.png"/)
+  assert.match(html, /id="preview"/)
+})
+
+test('the catalog renders a card and filter options from the deployed metadata', () => {
+  const html = renderGallery([
+    {
+      slug: 'intro-devops-es',
+      title: 'DevOps',
+      description: 'Example',
+      format: 'Slidev',
+      previews: ['./cover.jpg'],
+    },
+    { slug: 'test', title: 'New', description: 'Other', format: 'HTML', topic: 'Datos & IA' },
+  ])
+  assert.match(html, /data-topic="DevOps"/)
+  assert.doesNotMatch(html, /<select|<option/)
+  assert.match(html, /type="radio" name="tema" value="Datos &amp; IA"/)
+  assert.match(html, /type="radio" name="formato" value="Slidev"/)
+  assert.equal(html.match(/type="radio" name="(?:tema|formato)" value="" checked/g).length, 2)
+  assert.match(html, /<img [^>]*src=".\/cover.jpg"/)
+  assert.match(html, /id="cards"/)
+  assert.doesNotMatch(html, /href="\.\/devex-metricas-era-ia\//)
+})
+
+test('project demo and examples work with partial deployments and direct source links', () => {
+  const html = renderGallery([{ slug: 'intro-devops-es', title: 'DevOps', previews: ['./demo.jpg'] }])
+  assert.match(html, /id="demo-title"/)
+  assert.match(html, /id="demo-output"/)
+  assert.match(html, /class="example" href=".\/intro-devops-es\/"/)
+  assert.match(
+    html,
+    /class="example" href="https:\/\/github.com\/0vas\/slides\/tree\/main\/decks\/devex-metricas-era-ia"/,
+  )
+  assert.doesNotMatch(html, /project.jpg|undefined/)
+})
+
+test('the library presents published decks with a direct link and the burgundy cover', () => {
+  const html = renderGallery([{ slug: 'demo', title: 'Demo' }])
+  assert.match(html, /Organiza tus decks/)
+  assert.match(html, /id="copy-link"/)
+  assert.match(html, /aria-pressed="true" data-tone="wine"/)
+  assert.doesNotMatch(html, /mis charlas/i)
+})
+
+test('the library offers a bilingual GitHub invitation and English metadata without changing deck URLs', () => {
+  const html = renderGallery([
+    { slug: 'devex-metricas-era-ia', title: 'DevEx en la era de la IA', description: 'Prueba' },
+  ])
+  assert.match(html, /id="language"/)
+  assert.match(html, /Apoya el proyecto, es gratis/)
+  assert.match(html, /Support the project for free/)
+  assert.match(html, /data-en="DevEx in the Age of AI"/)
+  assert.match(html, /href="\.\/devex-metricas-era-ia\/"/)
+  assert.match(html, /data-topic="IA"/)
+})

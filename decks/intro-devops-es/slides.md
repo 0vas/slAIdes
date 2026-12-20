@@ -903,6 +903,8 @@ transition: fade
   <div class="question-mark">?</div>
 </div>
 
+<a class="deck-invite" href="https://github.com/0vas/slides" target="_blank" rel="noopener noreferrer"><strong>Crea tu propio deck con este repo.</strong> Si te sirve, regálale una estrella. <b>github.com/0vas/slides</b></a>
+
 <!--
 Notas: Reservar aquí 10 a 15 minutos para preguntas. Si no aparecen preguntas de inmediato, usar las cuatro preguntas en pantalla para iniciar conversación.
 -->

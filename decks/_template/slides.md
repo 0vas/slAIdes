@@ -246,16 +246,14 @@ transition: slide-up
 transition: fade
 ---
 
-<span class="kicker">Cierre</span>
+<span class="kicker">Preguntas</span>
 
-## Una decision accionable
+## ¿Qué idea vas a probar primero?
 
-<div class="final-frame">
-  <strong>Lorem ipsum</strong>
-  <span>+</span>
-  <strong>Consectetur</strong>
-  <span>+</span>
-  <strong>Operacion</strong>
-</div>
+<p class="lead">Elige un caso de tu equipo y comparte el primer paso.</p>
 
-<p class="closing">Donec ullamcorper nulla non metus auctor fringilla.</p>
+<a class="deck-invite" href="https://github.com/0vas/slides" target="_blank" rel="noopener noreferrer">
+  <strong>Crea tu propio deck con este repositorio.</strong>
+  <span>Si te sirve, regálale una estrella en GitHub.</span>
+  <b>github.com/0vas/slides</b>
+</a>

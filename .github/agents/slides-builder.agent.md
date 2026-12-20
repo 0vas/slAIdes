@@ -26,4 +26,5 @@ Before changing files:
 Reuse the template, shared components, style catalog, and local media
 conventions. Keep generic visuals brand-neutral. For visual changes, run the
 deck check and inspect every slide/click-state for new decks or major visual
-changes at 1440x900 before handoff.
+changes at 1440x900 before handoff. Apply the Repository Invitation section
+of `AGENTS.md` when planning, writing and verifying the last slide.

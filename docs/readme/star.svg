@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 148" role="img" aria-labelledby="title">
+  <title id="title">Enjoyed Slides? Star the project on GitHub</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".45">
+      <stop stop-color="#120d20"/>
+      <stop offset=".55" stop-color="#310d27"/>
+      <stop offset="1" stop-color="#5a1032"/>
+    </linearGradient>
+    <linearGradient id="line" x2="1" y2="0">
+      <stop stop-color="#ed599b" stop-opacity=".1"/>
+      <stop offset=".65" stop-color="#ed599b" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#ffa9c6"/>
+    </linearGradient>
+    <linearGradient id="pink" x2="0" y2="1">
+      <stop stop-color="#ffa9c6"/><stop offset="1" stop-color="#e23b7e"/>
+    </linearGradient>
+    <clipPath id="box"><rect width="960" height="148" rx="18"/></clipPath>
+    <path id="arc" d="M382 167C540 22 622 223 813 88S996 34 1044 36"/>
+  </defs>
+  <g clip-path="url(#box)">
+    <rect width="960" height="148" fill="url(#bg)"/>
+    <g fill="none" stroke="url(#line)" stroke-width="1.2">
+      <use href="#arc" y="-19"/><use href="#arc" y="-14"/><use href="#arc" y="-9"/>
+      <use href="#arc" y="-4"/><use href="#arc" y="1"/><use href="#arc" y="6"/>
+      <use href="#arc" y="11"/><use href="#arc" y="16"/><use href="#arc" y="21"/>
+      <use href="#arc" y="26"/><use href="#arc" y="31"/><use href="#arc" y="36"/>
+      <use href="#arc" y="41"/><use href="#arc" y="46"/><use href="#arc" y="51"/>
+    </g>
+    <path fill="url(#pink)" d="m80 35 12 24 27 4-20 19 5 27-24-13-24 13 5-27-20-19 27-4Z"/>
+    <g font-family="Inter, Helvetica, Arial, sans-serif">
+      <text x="150" y="65" font-weight="700" font-size="34" fill="#fff8fa">Enjoyed Slides?</text>
+      <text x="150" y="103" font-size="26" fill="#ffd8e6">Star the project on GitHub. It’s free.</text>
+    </g>
+    <g transform="translate(877 74)">
+      <circle r="34" fill="#330f25" stroke="#ffa9c6" stroke-width="2"/>
+      <path d="M-11 11 11-11M-9-11h20V9" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+  </g>
+</svg>

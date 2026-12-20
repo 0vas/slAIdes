@@ -537,6 +537,14 @@ dialog form { position: absolute; right: 20px; top: 20px; }
   *, *::before, *::after { animation: none !important; transition: none !important; print-color-adjust: exact; }
 }
 </style>
+
+<style>
+.finish a.deck-invite b{display:block;margin-top:7px}
+section a.deck-invite{position:absolute;left:86px;top:681px;width:760px;z-index:3;display:block;border-top:1px solid #192f8770;padding-top:16px;color:#141936;font:inherit;font-size:23px;line-height:1.35;text-decoration:none}
+section a.deck-invite b{color:#192f87;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+section a.deck-invite b::before{content:"★ ";}
+section a.deck-invite:focus-visible{outline:3px solid #192f87;outline-offset:5px}
+</style>
 </head>
 <body>
   <main id="stage" tabindex="-1" aria-label="Presentación DevEx">
@@ -789,6 +797,8 @@ dialog form { position: absolute; right: 20px; top: 20px; }
 <div class="body"><p class="caption">Un cambio real, una señal y un contrapeso.</p><div class="hero-art finish-rail" aria-hidden="true"><div class="track-art"><div class="lane lane-a"></div><div class="lane lane-b"></div><div class="lane lane-c"></div><div class="switch-box"></div><div class="port"></div><div class="carrier loop"><span class="ticket"><b>↗</b><i></i><i></i></span></div></div></div></div>
 
 <footer class="folio">29 / 29</footer>
+<a class="deck-invite" href="https://github.com/0vas/slides" target="_blank" rel="noopener noreferrer"><strong>Crea tu propio deck con este repo.</strong> Si te sirve, regálale una estrella. <b>github.com/0vas/slides</b></a>
+
 </section>
   </main>
   <nav id="controls" aria-label="Controles de presentación">

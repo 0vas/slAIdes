@@ -952,6 +952,14 @@ dialog form { position: absolute; right: 20px; top: 20px; }
 }
 .review-footer b { color: var(--accent); }
 </style>
+
+<style>
+.closing a.deck-invite b{display:block;margin-top:6px}
+section a.deck-invite{position:absolute;left:90px;top:705px;width:850px;z-index:3;display:block;border-top:1px solid #ff76b470;padding-top:16px;color:#fff1d8;font:inherit;font-size:22px;line-height:1.35;text-decoration:none}
+section a.deck-invite b{color:#ff76b4;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+section a.deck-invite b::before{content:"★ ";}
+section a.deck-invite:focus-visible{outline:3px solid #ff76b4;outline-offset:5px}
+</style>
 </head>
 <body>
   <main id="stage" tabindex="-1" aria-label="SSDLC, seguridad de extremo a extremo">
@@ -1629,6 +1637,8 @@ dialog form { position: absolute; right: 20px; top: 20px; }
   </svg></figure><div class="cover-copy"><p>Elige un servicio y reconstruye su historia: qué debía proteger, qué se comprobó y quién responde cuando cambia el riesgo.</p><span class="label">Oscar Lobaton Salas</span></div></div>
 <p class="source"><a href="https://csrc.nist.gov/pubs/sp/800/218/final" target="_blank" rel="noopener">NIST SP 800-218 · SSDF ↗</a><span>·</span><a href="https://kubernetes.io/docs/concepts/security/security-checklist/" target="_blank" rel="noopener">Kubernetes · Security Checklist ↗</a><span>·</span><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener">NIST AI RMF · GenAI Profile ↗</a></p>
 <footer class="folio">32 / 32</footer>
+<a class="deck-invite" href="https://github.com/0vas/slides" target="_blank" rel="noopener noreferrer"><strong>Crea tu propio deck con este repo.</strong> Si te sirve, regálale una estrella. <b>github.com/0vas/slides</b></a>
+
 </section>
   </main>
   <nav id="controls" aria-label="Controles de presentación">

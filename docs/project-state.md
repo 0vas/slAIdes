@@ -1,7 +1,5 @@
 # Project State
 
-Last updated: 2026-06-19
-
 ## Purpose
 
 This repository builds, validates, versions, and publishes presentation decks as
@@ -12,14 +10,33 @@ packaging, and GitHub Pages deployment.
 
 ## Current State
 
-- Engine: Slidev.
-- Authoring: Markdown with Vue components.
-- Decks: `github-enterprise-platform` and `component-showcase`.
+- Authoring supports Slidev (Markdown with Vue components) and standalone HTML.
+- Run `make list` for the current deck inventory.
 - Default visual language: light enterprise-tech, subtle grid, gradients,
   product-like surfaces, and intentional motion.
-- Home page: `scripts/deck.mjs` generates `dist/index.html` as a deck gallery
-  with preview, title, and description from frontmatter.
-- Deployment: manual GitHub Actions workflow with `all`, known deck slugs, and
+- Home page: `scripts/gallery.mjs` renders a linked catalog from frontmatter or
+  `deck.json`. The optional 3D shelf uses local assets from `shelf/`.
+  The VHS shelf and card grid share a searchable catalog. Use labeled radio groups
+  for topic and format so the selection stays visible on desktop and mobile.
+  Clearing filters preserves the search query. Test arrow keys and Escape in the panel
+  independently of the shelf navigation.
+  The UI defaults to Spanish. The header toggle remembers the language on this browser.
+  Explicit `?lang=en` or `?lang=es` links override that preference. Localize static text and
+  accessibility labels together in `scripts/gallery.html`, with deck translations and original
+  languages in `scripts/gallery-locales.mjs`. Keep original deck URLs and preview captures.
+  Library URLs retain search (`q`), topic (`tema`), format (`formato`) and card view
+  (`vista=tarjetas`). Each preview can copy the direct deck URL from the current deployment.
+  Test shared selections in a fresh browser context and check direct links on the deployed base path.
+  The project section has a local title and color demo. It renders text directly, without
+  compiling user input or writing to a deck. Case selectors use the same previews as the catalog.
+  Keep vertical scrolling available over the shelf so the project and examples are reachable.
+  Use horizontal scrolling, dragging, or arrow keys to navigate the tapes. Test both the
+  regular and reduced-motion paths, including the controls below the fold.
+  Detail views use captures of the first three slides under `previews/<slug>/`. Refresh them
+  with `node scripts/capture-previews.mjs <slug>` after a domain-root build.
+  Rebuild and run `node scripts/check-shelf.mjs` to verify the marks, previews,
+  navigation and destination links in Chromium.
+- Deployment: pushes to main or manual GitHub Actions workflow with `all`, known deck slugs, and
   `custom`.
 - Release: manual GitHub Actions workflow with SemVer, annotated tags, and
   `slides-builder-<version>.tgz` source packages.

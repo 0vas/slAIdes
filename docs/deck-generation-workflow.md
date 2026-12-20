@@ -72,7 +72,9 @@ normal deck creation. A local `deck.brief.md` is enough for this use case.
    triage/plan.
 
 8. **Validate**
-   Run `make check DECK=<slug>`. For new decks or substantial visual changes,
+   Run `make check DECK=<slug>` and `npm run check:closing -- <slug>`.
+   Verify the [repository invitation](slide-guidelines.md#repository-invitation)
+   on the rendered last slide. For new decks or substantial visual changes,
    inspect every slide and visible click/state at 1440x900. For small isolated
    visual edits, inspect every changed slide plus adjacent/risky slides.
 
@@ -123,6 +125,8 @@ A generated deck satisfies this workflow when:
   calls for them and does not explicitly ban images;
 - it includes enough frontmatter for the home page;
 - it includes title/cover, speaker profile, and final close/Q&A slides;
+- the final slide invites people to build their own decks with the linked
+  repository and give it a star on GitHub;
 - it passes `make check DECK=<slug>`;
 - new decks have every slide and visible click/state inspected at 1440x900;
 - essential rendering does not depend on the internet;

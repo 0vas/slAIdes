@@ -1,0 +1,1 @@
+These monochrome SVGs come from [Simple Icons 14.15.0](https://github.com/simple-icons/simple-icons/tree/14.15.0/icons) ([CC0](https://github.com/simple-icons/simple-icons/blob/14.15.0/LICENSE.md)). Filenames match the upstream slugs. Marks identify technologies and communities associated with a topic. They belong to their respective owners and do not imply endorsement.

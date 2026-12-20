@@ -929,7 +929,14 @@ body.print-mode svg.dia .ln.live { animation: none; }
 .slide.content.dark .speaker-badge[data-speaker="JUAN DAVID"]{background:var(--yellow);border-color:var(--yellow);color:var(--teal-900)}
 /* presentation-final: just after H the presenter counter shows for a moment, to confirm the key */
 body.detour-flash #counter{opacity:1}
-</style></head>
+</style>
+<style>
+section a.deck-invite{position:absolute;left:76px;right:76px;bottom:33px;z-index:3;display:flex;align-items:center;gap:7px;border-top:1px solid #ffcc6570;padding-top:10px;color:#d4eeeb;font:inherit;font-size:19px;line-height:1.35;text-decoration:none}
+section a.deck-invite b{margin-left:auto;color:#ffcc65;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+section a.deck-invite b::before{content:"★ ";}
+section a.deck-invite:focus-visible{outline:3px solid #ffcc65;outline-offset:5px}
+</style>
+</head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -4000,7 +4007,7 @@ body.detour-flash #counter{opacity:1}
 .social-close .close-heading{position:absolute;left:72px;top:152px;margin:0;font:900 82px/1.02 var(--font-display);letter-spacing:-3px;color:var(--white)}
 .social-close .close-heading em{font-style:normal;color:var(--yellow)}
 .social-close .close-sub{position:absolute;left:76px;top:257px;margin:0;font-size:24px;color:var(--teal-100)}
-.social-close .close-profiles{position:absolute;left:76px;right:76px;top:316px;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.social-close .close-profiles{position:absolute;left:76px;right:76px;top:298px;display:grid;grid-template-columns:1fr 1fr;gap:56px}
 .social-close .close-profile{position:relative;min-height:278px;border-top:1px solid var(--teal-600);padding-top:28px}
 .social-close .close-person{display:flex;align-items:center;gap:18px;padding-right:248px;min-height:142px}
 .social-close .close-photo{width:88px;height:88px;border-radius:50%;object-fit:cover;object-position:center 35%;border:2px solid var(--teal-200);flex-shrink:0}
@@ -4012,7 +4019,7 @@ body.detour-flash #counter{opacity:1}
 .social-close .close-qr{position:absolute;right:0;top:24px;width:224px;height:224px;background:white;border:2px solid var(--yellow);border-radius:22px;padding:10px;box-sizing:border-box;box-shadow:0 0 0 6px #bad8d510,0 16px 38px #0005}
 .social-close .close-qr img{display:block;width:200px;height:200px;border-radius:7px}
 .social-close .close-scan{position:absolute;right:0;top:260px;width:224px;text-align:center;color:var(--teal-100);font-size:14px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.social-close .close-bottom{position:absolute;left:76px;right:76px;bottom:47px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--teal-600);padding-top:19px;color:var(--teal-100);font-size:19px}
+.social-close .close-bottom{position:absolute;left:76px;right:76px;bottom:91px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--teal-600);padding-top:10px;color:var(--teal-100);font-size:19px}
 .social-close .close-bottom strong{color:var(--yellow);font-size:23px}
 .social-close .close-ambient{position:absolute;right:82px;top:153px;width:200px;height:122px;opacity:.65}
 .social-close .close-ambient path{fill:none;stroke:var(--teal-200);stroke-width:1.8}
@@ -4037,6 +4044,8 @@ body.detour-flash #counter{opacity:1}
 </article>
 </div>
 <div class="close-bottom" data-step="0" data-effect="fade" data-delay="900"><span>InnerSource collaboration. GitOps orchestration.</span><strong>Questions &amp; conversation ↗</strong></div>
+
+<a class="deck-invite" href="https://github.com/0vas/slides" target="_blank" rel="noopener noreferrer"><strong>Build your own deck with this repo.</strong> Give it a star if it helps. <b>github.com/0vas/slides</b></a>
 <aside class="notes"><p class="t">0:30 · Oscar + Juan · Closing</p><p>Thank you for joining us. We started with shared components and explored a shared platform foundation: contributed through InnerSource and orchestrated through GitOps. We would love to hear where you are taking this in your organization. Scan either code or follow our LinkedIn links to keep the conversation going. What questions do you have?</p></aside>
 </section>
 <!-- END FINAL SOCIAL CLOSING -->

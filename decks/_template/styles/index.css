@@ -1,1 +1,46 @@
 @import "../../../shared/styles/theme.css";
+
+.slidev-layout a.deck-invite {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 4px 16px;
+  width: fit-content;
+  margin-top: 4rem;
+  padding: 18px 24px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: linear-gradient(var(--deck-panel), var(--deck-panel)) padding-box,
+    var(--border-gradient) border-box;
+  color: var(--deck-ink);
+  font-size: 1.05rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.slidev-layout a.deck-invite::before {
+  content: "★";
+  grid-row: 1 / 4;
+  color: var(--deck-amber);
+  font-size: 2.1rem;
+}
+
+.slidev-layout a.deck-invite strong {
+  font-size: 1.25rem;
+}
+
+.slidev-layout a.deck-invite b {
+  margin-left: 0;
+  color: color-mix(in srgb, var(--deck-blue) 70%, var(--deck-ink));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.slidev-layout a.deck-invite:is(:hover, :focus-visible) {
+  outline: 2px solid var(--deck-blue);
+  outline-offset: 4px;
+}
+
+.slidev-layout a.deck-invite b::before {
+  content: none;
+}

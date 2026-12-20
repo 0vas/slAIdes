@@ -470,6 +470,14 @@ html[data-theme="light"] .key-cover .period{color:var(--violet)}
 @media(hover:hover) and (pointer:fine){.controls button:hover{background:#ffffff14}}
 @media(max-width:640px){.help{display:none}.index-grid{grid-template-columns:1fr}}
 </style>
+
+<style>
+
+section a.deck-invite{position:absolute;left:96px;right:96px;top:694px;z-index:3;display:flex;align-items:center;gap:7px;border-top:1px solid var(--line);padding-top:16px;color:var(--fg);font:inherit;font-size:23px;line-height:1.35;text-decoration:none}
+section a.deck-invite b{margin-left:auto;color:var(--violet);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+section a.deck-invite b::before{content:"★ ";}
+section a.deck-invite:focus-visible{outline:3px solid var(--violet);outline-offset:5px}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1474,6 +1482,8 @@ Estas son las tres marcas del mapa del inicio, ahora como acuerdos. Pide un nomb
   <div class="beat" data-beat="1"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h8"/></svg>LECTURAS</b>
     <ol><li><a href="https://dora.dev/capabilities/platform-engineering/" target="_blank" rel="noopener">DORA · Platform engineering</a></li><li><a href="https://queue.acm.org/detail.cfm?id=3454124" target="_blank" rel="noopener">Forsgren et al. · The SPACE of Developer Productivity</a></li><li><a href="https://learn.microsoft.com/en-us/platform-engineering/what-is-platform-engineering" target="_blank" rel="noopener">Microsoft Learn · What is platform engineering?</a></li></ol></div>
 </div>
+
+<a class="deck-invite" href="https://github.com/0vas/slides" target="_blank" rel="noopener noreferrer"><strong>Crea tu propio deck con este repo.</strong> Si te sirve, regálale una estrella. <b>github.com/0vas/slides</b></a>
 <div class="foot"><span>OSCAR LOBATON · ASESORÍA IA</span><span class="num"></span></div>
 <aside class="notes">No se lee en voz alta. Material para preparar la siguiente sesión de trabajo.</aside>
 </section>

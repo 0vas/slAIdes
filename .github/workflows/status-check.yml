@@ -43,6 +43,9 @@ jobs:
       - name: Test deployment paths
         run: npm run test:deployment
 
+      - name: Test shelf markup
+        run: node --test scripts/gallery.test.mjs
+
       - name: Validate agent assets
         run: npm run check:agent
 

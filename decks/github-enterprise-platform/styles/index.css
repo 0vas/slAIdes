@@ -95,3 +95,13 @@
     max-height: 108px;
   }
 }
+
+.devsecops-copy a.deck-invite {
+  display: block;
+  line-height: 1.5;
+}
+
+.devsecops-copy a.deck-invite b {
+  display: block;
+  margin-top: 0.35rem;
+}

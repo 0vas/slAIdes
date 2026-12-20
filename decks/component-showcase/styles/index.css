@@ -628,7 +628,7 @@
     var(--border-gradient) border-box;
   border: 1px solid transparent;
   border-radius: 8px;
-  padding: 1.05rem;
+  padding: 0.75rem 1.05rem;
 }
 
 .component-showcase .showcase-usage span {
@@ -962,4 +962,8 @@
   .component-showcase .asset-photo {
     min-height: 300px;
   }
+}
+
+.component-showcase .showcase-usage + .deck-invite {
+  margin-top: 1rem;
 }

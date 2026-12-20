@@ -35,3 +35,9 @@ in the existing home, then push to the personal fork for GitHub Pages deployment
 - Local evidence: `tmp/import-qa/` (ignored); portal at `http://127.0.0.1:4173/`.
 - Initial handoff: GitHub push awaited authentication; the user subsequently
   authenticated and authorized publication together with the showcase contrast fix.
+
+## Closing update
+
+The requested catalog-wide invitation adds a single marked link to slide 26.
+The integrity test removes just that link before comparing the original
+SHA-256 above. The publisher still copies the current source byte for byte.

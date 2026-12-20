@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="url(#brand)">
+  <defs><linearGradient id="brand" x2=".45" y2="1"><stop stop-color="#ff98bb"/><stop offset="1" stop-color="#d72b6c"/></linearGradient></defs>
+  <title>Slides</title>
+  <path d="M3 41V11a6 6 0 0 1 6-6h39v6H10a1 1 0 0 0-1 1v29z"/>
+  <path fill-rule="evenodd" d="M14 22a6 6 0 0 1 6-6h36a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6zM38 20Q36 35 21 37Q36 39 38 54Q40 39 55 37Q40 35 38 20"/>
+</svg>

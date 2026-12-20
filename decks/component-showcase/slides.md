@@ -1168,3 +1168,5 @@ transition: fade
     <small>Review the cover, dense slide, visual component, and navigation.</small>
   </div>
 </div>
+
+<a class="deck-invite" href="https://github.com/0vas/slides" target="_blank" rel="noopener noreferrer"><strong>Build your own deck with this repo.</strong> Give it a star if it helps. <b>github.com/0vas/slides</b></a>

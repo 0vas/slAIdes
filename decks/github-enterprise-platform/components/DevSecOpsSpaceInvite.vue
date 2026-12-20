@@ -8,7 +8,8 @@
     >
       <span class="kicker">Comunidad</span>
       <h1>DevSecOps Space</h1>
-      <p>Un espacio para seguir compartiendo practicas, aprendizajes y comunidad.</p>
+      <p>Un espacio para seguir compartiendo prácticas, aprendizajes y comunidad.</p>
+      <slot />
     </div>
 
     <figure
@@ -71,7 +72,7 @@ const resolvedImageSrc = computed(() => {
 }
 
 .devsecops-copy p {
-  color: rgba(226, 232, 240, 0.74);
+  color: var(--deck-ink);
   font-size: 1.18rem;
   line-height: 1.36;
   margin: 0;
@@ -87,7 +88,9 @@ const resolvedImageSrc = computed(() => {
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.34);
   display: grid;
   margin: 0;
-  min-height: 460px;
+  height: 460px;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
 }
 
