@@ -7,6 +7,7 @@
   <title data-en="Slides — Deck library">Slides — Biblioteca de presentaciones</title>
   <meta name="description" data-en-content="Organize decks by topic and format, share a link and present from any browser with an internet connection." content="Organiza tus decks por tema y formato, comparte un enlace y presenta desde cualquier navegador con acceso a internet.">
   <link rel="icon" href="./favicon.svg">
+  <link rel="preload" href="./_shelf/cassette.svg" as="image" media="(prefers-reduced-motion: no-preference)">
   <link rel="preload" href="./_shelf/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./_shelf/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./_shelf/style.css">
@@ -23,6 +24,13 @@
       <a href="#casos" data-en="Use cases">Casos de uso</a>
     </nav>
     <div class="site-actions">
+      <button id="motion" type="button" aria-pressed="false" aria-label="Reducir movimiento" data-en-aria-label="Reduce motion" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 8h4M1 12h6M3 16h4M11 5l11 7-11 7z"/>
+          <path class="slash" d="M4 3l16 18"/>
+        </svg>
+        <span data-en="Reduce motion">Reducir movimiento</span>
+      </button>
       <button id="language" type="button" aria-label="Switch to English" title="Switch to English" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
         <span>EN</span>

@@ -50,10 +50,15 @@ try {
       assert.equal(await page.locator('#screen img').getAttribute('src'), paths[0])
     }
   }
-  async function openCover() {
+  async function openCover(animated = false) {
     const rect = await page.locator('#shelf').boundingBox()
     await page.mouse.click(rect.x + rect.width / 2, rect.y + rect.height / 2)
     await page.waitForSelector('dialog[open]')
+    assert.equal(await page.locator('.extraction').count(), Number(animated))
+    if (animated) {
+      await page.waitForSelector('.extraction', { state: 'detached' })
+      assert.equal(await page.locator('.empty-slot').count(), 0)
+    }
     const index = Number(await page.locator('#number').innerText()) - 1
     assert.equal(await page.locator('.details a').evaluate((el) => el.href), links[index])
     assert.equal(
@@ -64,7 +69,35 @@ try {
     await page.keyboard.press('Escape')
     await page.locator('dialog').waitFor({ state: 'hidden' })
   }
+  await openCover(true)
+  const motion = page.locator('#motion')
+  await motion.click()
+  assert.equal(await motion.getAttribute('aria-pressed'), 'true')
+  await page.reload()
+  assert.equal(await motion.getAttribute('aria-pressed'), 'true')
   await openCover()
+  await motion.click()
+  await page.click('#grid')
+  await page.locator('.entry:visible').first().click()
+  await page.waitForSelector('dialog[open]')
+  assert.equal(await page.locator('.extraction').count(), 0)
+  await page.keyboard.press('Escape')
+  await page.locator('dialog').waitFor({ state: 'hidden' })
+  await page.click('#vhs')
+  await page.click('#play')
+  await page.waitForSelector('.cassette')
+  await page.keyboard.press('Escape')
+  await page.locator('dialog').waitFor({ state: 'hidden' })
+  assert.equal(await page.locator('.extraction, .empty-slot').count(), 0)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.click('#play')
+  await page.waitForSelector('.cassette')
+  await page.setViewportSize({ width: 844, height: 390 })
+  await page.waitForSelector('.extraction', { state: 'detached' })
+  assert.ok(await page.isVisible('#screen'))
+  await page.keyboard.press('Escape')
+  await page.locator('dialog').waitFor({ state: 'hidden' })
+  await page.setViewportSize({ width: 1440, height: 900 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.reload()
   assert.equal(await page.locator('#terrain').evaluate((el) => el.getAnimations({ subtree: true }).length), 0)
@@ -106,6 +139,8 @@ try {
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       'Overflow at ' + width,
     )
+    assert.ok(await motion.isVisible())
+    assert.equal(await motion.getAttribute('aria-pressed'), 'true')
     const mobile = await page.isVisible('#menu')
     if (mobile) await page.click('#menu')
     await page.locator('nav a[href="#proyecto"]').click({ trial: true })
@@ -247,6 +282,7 @@ try {
   await page.click('#done')
   await page.click('#language')
   assert.equal(await page.getAttribute('html', 'lang'), 'en')
+  assert.equal(await motion.getAttribute('aria-label'), 'Reduce motion')
   assert.equal(await page.inputValue('#demo-title'), 'A custom cover')
   assert.equal(await page.getAttribute('header .star', 'href'), 'https://github.com/0vas/slides')
   assert.equal(await page.innerText('header .star .full'), 'Support the project for free')
@@ -284,7 +320,7 @@ try {
   console.log(
     'Verified',
     links.length,
-    'decks in ES/EN, shareable filters, clipboard and fallback, cards, interactive cover, case selection, preview navigation and shelf at five sizes',
+    'decks in ES/EN, VHS extraction, motion preferences, shareable filters, clipboard and fallback, cards, interactive cover, case selection, preview navigation and shelf at five sizes',
   )
 } finally {
   server.close()

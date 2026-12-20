@@ -152,7 +152,8 @@ h1 text {
   text-transform: uppercase;
 }
 
-.tape {
+.tape,
+.extraction {
   --stock: #eeeae2;
   --ink: #19212c;
   --foil: #ea5d37;
@@ -445,7 +446,8 @@ dialog {
   height: 100%;
   max-width: none;
   max-height: none;
-  background: radial-gradient(ellipse at 78% 40%, #f8dee8, #fff9fb 68%);
+  --preview-paper: radial-gradient(ellipse at 78% 40%, #f8dee8, #fff9fb 68%);
+  background: var(--preview-paper);
   color: var(--bg);
 }
 dialog::backdrop {
@@ -630,6 +632,7 @@ header {
   z-index: 6;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
   height: var(--bar);
   background: rgb(12 8 21 / 82%);
   backdrop-filter: saturate(140%) blur(24px);
@@ -2013,4 +2016,186 @@ footer {
     gap: 0;
     font-size: 13px;
   }
+}
+
+/* The open case and cassette share the same center until the tape slides free. */
+dialog.extracting {
+  background: transparent;
+  overflow: hidden;
+}
+.extracting article {
+  opacity: 0;
+  background: var(--preview-paper);
+}
+.empty-slot,
+#shelf:has(.empty-slot) #play {
+  opacity: 0;
+}
+.extracting #close:not(:hover) {
+  background: #fff9fb;
+}
+.extraction {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #180c22aa, #080611ed);
+  --h: var(--length);
+  --d: calc(var(--length) * 0.55);
+}
+.extraction .front,
+.cassette {
+  position: absolute;
+  inset: 0 auto auto 0;
+  box-shadow: 0 14px 36px #06021188;
+}
+.cassette {
+  width: var(--length);
+  aspect-ratio: 16 / 9;
+  background: url(cassette.svg) center / contain no-repeat;
+  border-radius: 2% / 4%;
+  color: #251e29;
+  container-type: inline-size;
+}
+.cassette .art {
+  position: absolute;
+  width: 8.5%;
+  top: 38%;
+  left: 45.75%;
+}
+.tape-number {
+  position: absolute;
+  right: 38%;
+  top: 59%;
+  font: 700 4cqw/1.1 ui-monospace, monospace;
+}
+
+#motion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  gap: 7px;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 550;
+  white-space: nowrap;
+  color: #efeaf6;
+}
+#motion svg {
+  width: 21px;
+  height: 21px;
+}
+#motion .slash {
+  display: none;
+}
+#motion:hover,
+#motion[aria-pressed="true"] {
+  color: var(--accent);
+  background: #ff95ba1c;
+}
+#motion[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px #ff95ba57;
+}
+#motion[aria-pressed="true"] .slash {
+  display: block;
+}
+#motion[aria-disabled="true"] {
+  cursor: default;
+}
+@media (max-width: 1199px) {
+  #motion span {
+    display: none;
+  }
+  #motion {
+    padding: 0;
+  }
+  #motion[aria-pressed="false"]:not(:hover) {
+    background: #ffffff0a;
+  }
+}
+@media (max-width: 600px) {
+  header {
+    gap: 4px;
+  }
+  .site-actions {
+    gap: 3px;
+  }
+  header .star {
+    padding-inline: 11px;
+  }
+}
+@media (max-width: 540px) {
+  .brand span {
+    display: none;
+  }
+}
+@media (max-width: 410px) {
+  #language svg {
+    display: none;
+  }
+  .brand {
+    font-size: 16px;
+    gap: 4px;
+  }
+  .brand img {
+    width: 31px;
+    margin: 0;
+  }
+  .site-actions {
+    gap: 0;
+  }
+}
+@media (max-width: 378px) {
+  .brand {
+    font-size: 0;
+    gap: 0;
+    min-height: 44px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #close {
+    top: 10px;
+    padding-block: 7px;
+  }
+  article {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 3vw;
+    padding: 56px 4vw 12px;
+  }
+  .details h2 {
+    font-size: 24px;
+    margin-block: 10px;
+  }
+  .details p {
+    margin-block: 10px;
+    font-size: 14px;
+  }
+  #preview {
+    grid-row: auto;
+  }
+  .preview-nav {
+    margin-top: 8px;
+    font-size: 11px;
+    gap: 8px;
+  }
+  .deck-actions .star,
+  #copy-link {
+    font-size: 14px;
+    padding-inline: 10px;
+  }
+}
+html[data-reduce-motion] {
+  scroll-behavior: auto;
+}
+html[data-reduce-motion] *,
+html[data-reduce-motion] *::before,
+html[data-reduce-motion] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-reduce-motion] .entry,
+html[data-reduce-motion] .example:hover .folio img {
+  transform: none !important;
 }

@@ -6,7 +6,15 @@ const stage = $('#stage')
 const dialog = $('dialog')
 const caption = $('#caption')
 const play = $('#play')
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const systemMotion = matchMedia('(prefers-reduced-motion: reduce)')
+const motionButton = $('#motion')
+let motionOff = false
+try {
+  motionOff = localStorage.getItem('slides-reduce-motion') === 'true'
+} catch {
+  // The toggle still works for this page when storage is blocked.
+}
+let reduced = systemMotion.matches || motionOff
 const fine = matchMedia('(pointer:fine)')
 let count = entries.length
 let language = 'es'
@@ -36,6 +44,32 @@ function preferredLanguage() {
   }
 }
 
+function syncMotion() {
+  reduced = systemMotion.matches || motionOff
+  document.documentElement.toggleAttribute('data-reduce-motion', reduced)
+  motionButton.hidden = false
+  motionButton.setAttribute('aria-pressed', reduced)
+  motionButton.setAttribute('aria-disabled', systemMotion.matches)
+  motionButton.title = systemMotion.matches
+    ? local('Movimiento reducido por el sistema', 'Motion reduced by your system')
+    : motionButton.getAttribute('aria-label')
+  if (reduced) {
+    finishExtraction?.()
+    clearHover()
+  }
+}
+motionButton.onclick = () => {
+  if (systemMotion.matches) return
+  motionOff = !motionOff
+  try {
+    localStorage.setItem('slides-reduce-motion', String(motionOff))
+  } catch {
+    // Keep the in-memory preference.
+  }
+  syncMotion()
+}
+systemMotion.addEventListener('change', syncMotion)
+
 function applyLanguage(next) {
   language = next
   document.documentElement.lang = language
@@ -46,6 +80,7 @@ function applyLanguage(next) {
   languageButton.lang = other
   languageButton.querySelector('span').textContent = other.toUpperCase()
   languageButton.hidden = false
+  syncMotion()
   searchLabel()
   if (!titleEdited) titleField.value = local('Mi primer deck', 'My first deck')
   updateDemo()
@@ -123,6 +158,7 @@ function resize() {
   if (shelf.hidden) return
   shelfWidth = shelf.offsetWidth
   height = shelf.offsetHeight
+  if (!height || !shelfWidth) return
   width = height * 0.169
   depth = height * 0.55
   pitch = width + height * 0.03
@@ -141,7 +177,7 @@ function select(index, direction) {
   const next = make('span', '', entries[index].querySelector('strong').textContent)
   const old = caption.lastElementChild
   caption.append(next)
-  if (old && !reduced.matches) {
+  if (old && !reduced) {
     const timing = { duration: 320, easing: ease }
     next.animate([{ transform: `translateY(${105 * direction}%)` }, { transform: 'none' }], timing)
     for (const animation of old.getAnimations()) {
@@ -169,7 +205,7 @@ function draw(dt) {
   }
   // Exact critically damped spring. Retarget without losing momentum.
   const before = position
-  if (reduced.matches || drag?.moved) {
+  if (reduced || drag?.moved) {
     position = target
     velocity = 0
   } else {
@@ -193,7 +229,7 @@ function draw(dt) {
   const index = mod(Math.round(position), count)
   if (current !== index) select(index, direction)
 
-  const follow = reduced.matches ? 1 : 1 - Math.exp(-dt * 16)
+  const follow = reduced ? 1 : 1 - Math.exp(-dt * 16)
   tiltX += (aimX - tiltX) * follow
   tiltY += (aimY - tiltY) * follow
   let moving = Math.abs(aimX - tiltX) + Math.abs(aimY - tiltY) > 0.04
@@ -298,7 +334,7 @@ function showPage(index) {
     if (img.isConnected) livePreview()
   }
   screenBox.replaceChildren(img)
-  if (direction && total > 1 && !reduced.matches)
+  if (direction && total > 1 && !reduced)
     img.animate(
       [
         { transform: 'translateX(' + Math.sign(direction) * 4 + '%)', opacity: 0.65 },
@@ -342,8 +378,87 @@ copyButton.onclick = async () => {
   }
 }
 
-function openDetail(entry = entries[current]) {
+// Keep the jacket in front of the cassette until the two edges clear.
+// Only animate transforms and opacity, with geometry measured once per opening.
+let finishExtraction
+function extractTape() {
+  const origin = active.front.getBoundingClientRect()
+  const destination = screenBox.getBoundingClientRect()
+  const x = origin.left + origin.width / 2
+  const y = origin.top + origin.height / 2
+  // The projected bounds include the 3° lean of the active sleeve.
+  const length = origin.height / 1.028
+  const size = Math.min(length * 1.12, innerHeight * 0.445, innerWidth * 0.78)
+  const center = innerHeight / 2
+  const endX = destination.left + destination.width / 2
+  const endY = destination.top + destination.height / 2
+  const slot = active.box
+  const layer = make('div', 'extraction')
+  layer.setAttribute('aria-hidden', 'true')
+  const cassette = make('div', 'cassette')
+  const jacket = active.front.cloneNode(true)
+  layer.dataset.stock = slot.dataset.stock
+  layer.style.setProperty('--mark', slot.style.getPropertyValue('--mark'))
+  layer.style.setProperty('--length', size + 'px')
+  cassette.append(make('span', 'art'), make('span', 'tape-number', number(current)))
+  layer.append(cassette, jacket)
+  const article = dialog.querySelector('article')
+  dialog.append(layer)
+  dialog.classList.add('extracting')
+  slot.classList.add('empty-slot')
+
+  const animations = []
+  function run(element, frames) {
+    const animation = element.animate(frames, { duration: 980, fill: 'both' })
+    animations.push(animation)
+    return animation
+  }
+  const pose = (left, top, angle, scale = 1) =>
+    `translate3d(${left}px,${top}px,0) translate(-50%,-50%) rotate(${angle}deg) scale(${scale})`
+  const lift = 'cubic-bezier(.25,.65,.32,1)'
+  const pull = 'cubic-bezier(.55,0,.25,1)'
+  const start = length / size
+  const landing = pose(endX, endY, 0, destination.width / size)
+  run(jacket, [
+    { transform: pose(x, y, -3, start), easing: lift },
+    { offset: 0.2, transform: pose(x, center, -5), easing: pull },
+    { offset: 0.56, transform: pose(x + size * 0.045, center + size * 0.53, -5), opacity: 1, easing: 'ease-in' },
+    { offset: 0.82, transform: pose(x + size * 0.18, innerHeight + size * 0.5, -12), opacity: 0 },
+    { opacity: 0 },
+  ])
+  run(cassette, [
+    { transform: pose(x, y, -93, start * 0.94), easing: lift },
+    { offset: 0.2, transform: pose(x, center, -95, 0.94), easing: pull },
+    {
+      offset: 0.56,
+      transform: pose(x - size * 0.045, center - size * 0.51, -95, 0.94),
+      easing: 'cubic-bezier(.44,0,.16,1)',
+    },
+    { offset: 0.86, transform: landing, opacity: 1 },
+    { transform: landing, opacity: 0 },
+  ])
+  run(layer, [{ opacity: 1, offset: 0.84 }, { opacity: 0 }])
+  run($('#close'), [{ opacity: 0 }, { opacity: 1, offset: 0.24 }])
+  const reveal = run(article, [{ opacity: 0, offset: 0.74, easing: ease }, { opacity: 1 }])
+  finishExtraction = () => {
+    reveal.onfinish = null
+    for (const animation of animations) animation.cancel()
+    slot.classList.remove('empty-slot')
+    layer.remove()
+    dialog.classList.remove('extracting')
+    window.removeEventListener('resize', finishExtraction)
+    finishExtraction = null
+  }
+  window.addEventListener('resize', finishExtraction)
+  reveal.onfinish = finishExtraction
+}
+dialog.addEventListener('pointerdown', () => finishExtraction?.())
+dialog.addEventListener('keydown', () => finishExtraction?.())
+
+function openDetail(entry) {
   if (dialog.open) return
+  const fromShelf = !entry
+  entry ??= entries[current]
   selected = entry
   clearTimeout(copyTimer)
   copyStatus.textContent = local('Copiar enlace', 'Copy link')
@@ -371,7 +486,8 @@ function openDetail(entry = entries[current]) {
   showPage(0)
   dialog.showModal()
   dialog.scrollTop = 0
-  if (reduced.matches) return
+  if (reduced) return
+  if (fromShelf) return extractTape()
   dialog.animate(
     [
       { opacity: 0, transform: 'scale(.965)' },
@@ -388,13 +504,14 @@ function openDetail(entry = entries[current]) {
 function closeDetail() {
   if (closing) return
   closing = true
+  finishExtraction?.()
   dialog.getAnimations({ subtree: true }).forEach((animation) => animation.cancel())
   const finish = () => {
     dialog.close()
     screenBox.replaceChildren()
     closing = false
   }
-  if (reduced.matches) return finish()
+  if (reduced) return finish()
   dialog.animate(
     [
       { opacity: 1, transform: 'none' },
@@ -488,7 +605,7 @@ shelf.onpointermove = (event) => {
     }
     return
   }
-  if (!fine.matches || reduced.matches) return
+  if (!fine.matches || reduced) return
   if (play.contains(event.target)) return clearHover()
   hover = hitTape(event)
   shelf.classList.toggle('pointing', !!hover)
@@ -508,7 +625,7 @@ shelf.onpointerup = (event) => {
   drag = null
   if (moved) {
     position = target
-    velocity = reduced.matches || event.timeStamp - time > 80 ? 0 : Math.max(-10, Math.min(10, speed))
+    velocity = reduced || event.timeStamp - time > 80 ? 0 : Math.max(-10, Math.min(10, speed))
     target = Math.round(position + velocity * 0.095)
     return clearHover()
   }
@@ -632,7 +749,7 @@ function switchMode(grid) {
   cardMode = grid
   rememberLibrary()
   renderCatalog()
-  if (!reduced.matches && count) {
+  if (!reduced && count) {
     const view = grid ? cards : shelf
     view.animate(
       [
@@ -754,7 +871,7 @@ for (const tone of tones) {
     if (tone.getAttribute('aria-pressed') === 'true') return
     for (const item of tones) item.setAttribute('aria-pressed', item === tone)
     $('.sample-slide').dataset.tone = tone.dataset.tone
-    if (!reduced.matches) {
+    if (!reduced) {
       $('.layers').animate([{ transform: 'translateY(6%) scale(.95)' }, { transform: 'none' }], {
         duration: 520,
         easing: ease,

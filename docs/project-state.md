@@ -32,6 +32,10 @@ packaging, and GitHub Pages deployment.
   Keep vertical scrolling available over the shelf so the project and examples are reachable.
   Use horizontal scrolling, dragging, or arrow keys to navigate the tapes. Test both the
   regular and reduced-motion paths, including the controls below the fold.
+  Opening a VHS pulls the cassette from the selected sleeve into the preview.
+  Cards and examples skip the extraction. The header’s Reduce motion toggle
+  remembers the local preference. A system request to reduce motion takes
+  precedence. Test interruption with Escape and viewport rotation.
   Detail views use captures of the first three slides under `previews/<slug>/`. Refresh them
   with `node scripts/capture-previews.mjs <slug>` after a domain-root build.
   Rebuild and run `node scripts/check-shelf.mjs` to verify the marks, previews,

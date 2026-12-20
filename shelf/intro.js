@@ -1,7 +1,7 @@
 // A short first-visit animation. No dependencies or network requests.
 ;(() => {
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
-  if (motion.matches || location.hash || location.search || scrollY) return
+  if (document.documentElement.hasAttribute('data-reduce-motion') || motion.matches || location.hash || location.search || scrollY) return
   try {
     if (sessionStorage.getItem('slides-intro')) return
     sessionStorage.setItem('slides-intro', 'seen')

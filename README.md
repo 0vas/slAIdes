@@ -35,6 +35,8 @@ Browse the VHS shelf or switch to cards. Filter by topic or format and copy the 
   <a href="https://github.com/0vas/slides/fork">Fork this library</a>
 </p>
 
+Use **Reduce motion** in the header to skip the VHS animation and go straight to the preview. Slides remembers this setting and respects your device’s motion preference.
+
 ## Quick start
 
 With Node.js 22, npm and Make installed, run the component showcase locally.

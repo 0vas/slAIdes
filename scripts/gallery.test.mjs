@@ -92,3 +92,13 @@ test('the library offers a bilingual GitHub invitation and English metadata with
   assert.match(html, /href="\.\/devex-metricas-era-ia\/"/)
   assert.match(html, /data-topic="IA"/)
 })
+
+test('motion can be reduced from the bilingual header without opening a menu', () => {
+  const html = renderGallery([{ slug: 'demo', title: 'Demo' }])
+  const header = html.match(/<header>[\s\S]*?<\/header>/)[0]
+  const button = header.match(/<button id="motion"[\s\S]*?<\/button>/)?.[0] ?? ''
+  assert.match(button, /aria-pressed="false"/)
+  assert.match(button, /Reducir movimiento/)
+  assert.match(button, /Reduce motion/)
+  assert.match(button, /hidden/)
+})
