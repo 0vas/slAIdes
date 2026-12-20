@@ -136,7 +136,7 @@ export function renderGallery(entries) {
   )
   const cases = examples.map(([slug, , title, description, en], i) => {
     const deck = entries.find((item) => item.slug === slug)
-    const link = deck ? `./${slug}/` : `https://github.com/0vas/slides/tree/main/decks/${slug}`
+    const link = deck ? `./${slug}/` : `https://github.com/0vas/slAIdes/tree/main/decks/${slug}`
     const images = deck?.previews?.length ? deck.previews : [`./_shelf/marks/${sleeves[slug][0]}.svg`]
     const frames = images.map((src) => `<img loading="lazy" src="${escapeHtml(src)}" alt="">`).join('')
     return `<a class="example" href="${link}" id="case-${i}">

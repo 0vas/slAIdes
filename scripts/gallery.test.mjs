@@ -9,7 +9,7 @@ test('a single-deck deployment has one direct link and a usable default sleeve',
   assert.match(html, /A &amp; B/)
   assert.match(html, /&lt;script&gt;/)
   assert.doesNotMatch(html, /<script>unsafe|undefined|<iframe/)
-  assert.match(html, /https:\/\/github.com\/0vas\/slides"/)
+  assert.match(html, /https:\/\/github.com\/0vas\/slAIdes"/)
 })
 
 test('publishes both deck types under a relative base without running them', () => {
@@ -68,7 +68,7 @@ test('project demo and examples work with partial deployments and direct source 
   assert.match(html, /class="example" href=".\/intro-devops-es\/"/)
   assert.match(
     html,
-    /class="example" href="https:\/\/github.com\/0vas\/slides\/tree\/main\/decks\/devex-metricas-era-ia"/,
+    /class="example" href="https:\/\/github.com\/0vas\/slAIdes\/tree\/main\/decks\/devex-metricas-era-ia"/,
   )
   assert.doesNotMatch(html, /project.jpg|undefined/)
 })
@@ -110,7 +110,7 @@ test('the bilingual fork guide is reachable from the library and covers publicat
   assert.match(html, /href="#guia" data-en="Guide">Guía/)
   const guide = html.match(/<section id="guia"[\s\S]*?<\/section>/)?.[0]
   assert.ok(guide)
-  assert.match(guide, /href="https:\/\/github.com\/0vas\/slides\/fork"/)
+  assert.match(guide, /href="https:\/\/github.com\/0vas\/slAIdes\/fork"/)
   assert.doesNotMatch(guide, /<details|<summary/)
   assert.equal(guide.match(/<li>/g)?.length, 4)
   assert.equal(guide.match(/class="fork-scene"/g)?.length, 4)
@@ -134,7 +134,7 @@ test('the AI walkthrough ships editable bilingual prompts that follow the reposi
     assert.match(texts.prepare, /\.agents\/skills\//)
     for (const key of ['talk', 'workshop', 'proposal']) {
       const prompt = texts[key]
-      for (const term of ['AGENTS.md', 'slide-spec-triage', 'slide-deck-generator', 'deck.brief.md', 'slide-visual-qa', 'github.com/0vas/slides']) {
+      for (const term of ['AGENTS.md', 'slide-spec-triage', 'slide-deck-generator', 'deck.brief.md', 'slide-visual-qa', 'github.com/0vas/slAIdes']) {
         assert.ok(prompt.includes(term), key + ' needs ' + term)
       }
       assert.match(prompt, lang === 'es' ? /estrella/ : /star/)

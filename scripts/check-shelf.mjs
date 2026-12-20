@@ -377,7 +377,7 @@ try {
       await verifyPrompt(kind, lang)
     }
     await scrollToPrompt('review')
-    assert.equal(await page.getAttribute('.sample-page a', 'href'), 'https://github.com/0vas/slides')
+    assert.equal(await page.getAttribute('.sample-page a', 'href'), 'https://github.com/0vas/slAIdes')
     assert.ok(await page.locator('.sample-page a').isVisible())
     await page.click('#sample-next')
     assert.ok(await page.locator('.sample-title').isVisible())
@@ -453,7 +453,7 @@ try {
   assert.equal(await page.getAttribute('#fork-actions', 'href'), 'https://github.com/octocat/slides-demo/actions')
 
   assert.equal(await page.inputValue('#demo-title'), 'A custom cover')
-  assert.equal(await page.getAttribute('header .star', 'href'), 'https://github.com/0vas/slides')
+  assert.equal(await page.getAttribute('header .star', 'href'), 'https://github.com/0vas/slAIdes')
   assert.equal(await page.innerText('header .star .full'), 'Support the project for free')
   assert.equal(await page.inputValue('#topic :checked'), topic)
   assert.equal(await page.inputValue('#format :checked'), format)

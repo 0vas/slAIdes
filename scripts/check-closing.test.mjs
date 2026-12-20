@@ -4,9 +4,9 @@ import test from 'node:test'
 import { deckCopy } from './gallery-locales.mjs'
 import { checkClosing } from './check-closing.mjs'
 
-const repo = 'https://github.com/0vas/slides'
+const repo = 'https://github.com/0vas/slAIdes'
 const invitation = (body) =>
-  `<a class="deck-invite" href="${repo}" target="_blank" rel="noopener noreferrer">${body} <span>github.com/0vas/slides</span></a>`
+  `<a class="deck-invite" href="${repo}" target="_blank" rel="noopener noreferrer">${body} <span>github.com/0vas/slAIdes</span></a>`
 const es = invitation('Crea tu propio deck con este repositorio. Si te sirve, regálale una estrella en GitHub.')
 const en = invitation('Use this repository to build your own deck. If it helps, give it a star on GitHub.')
 const slidev = (content) => `# Cover\n\n---\ntransition: fade\n---\n\n# Preguntas\n\n${content}\n`
@@ -46,14 +46,14 @@ test('checks both requests, a readable URL, the destination and duplicates', () 
   assert.throws(() => checkClosing(html(invitation('Give this repo a star.')), 'html'), /create/i)
   assert.throws(() => checkClosing(slidev(invitation('Crea tu propio deck con este repositorio.')), 'md'), /star/i)
   assert.throws(() => checkClosing(html(en.replace('https://github.com','https://example.org')), 'html'), /href/)
-  assert.throws(() => checkClosing(html(es.replace('<span>github.com/0vas/slides</span>','')), 'html'), /visible URL/)
+  assert.throws(() => checkClosing(html(es.replace('<span>github.com/0vas/slAIdes</span>','')), 'html'), /visible URL/)
   assert.throws(() => checkClosing(slidev(es+es), 'md'), /exactly one/)
 })
 
 test('generic references to decks or stars are not invitations', () => {
   assert.throws(() => checkClosing(html(invitation('Create a report about decks in this repo. Give it a star.')), 'html'), /create/i)
   assert.throws(() => checkClosing(slidev(invitation('Crea tu propio deck con este repo. El proyecto tiene una estrella.')), 'md'), /star/i)
-  assert.throws(() => checkClosing(html(es.replace('github.com/0vas/slides</span>', 'github.com/0vas/slides-other</span>')), 'html'), /visible URL/)
+  assert.throws(() => checkClosing(html(es.replace('github.com/0vas/slAIdes</span>', 'github.com/0vas/slAIdes-other</span>')), 'html'), /visible URL/)
 })
 
 test('hidden parts of a link cannot supply the missing request', () => {

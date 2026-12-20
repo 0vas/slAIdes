@@ -95,7 +95,7 @@ Acceptance:
   and a final close/Q&A slide
 - On arrival, that final slide invites the audience in the talk’s language
   to create their own decks with the repository and give it a GitHub star.
-  The visible address `github.com/0vas/slides` links to `https://github.com/0vas/slides`.
+  The visible address `github.com/0vas/slAIdes` links to `https://github.com/0vas/slAIdes`.
 - Closing copy in the talk’s language (see [examples](slide-guidelines.md#repository-invitation)) — <text>
 
 ### Visual Quality

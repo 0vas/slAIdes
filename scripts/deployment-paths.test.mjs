@@ -11,8 +11,8 @@ test('normalizes the site root and nested prefixes', () => {
 
 test('uses the repository path when no deployment override is present', () => {
   assert.equal(
-    deckBasePath({ slug: 'intro-devops-es', repoName: 'slides' }),
-    '/slides/intro-devops-es/'
+    deckBasePath({ slug: 'intro-devops-es', repoName: 'slAIdes' }),
+    '/slAIdes/intro-devops-es/'
   )
 })
 
@@ -20,7 +20,7 @@ test('publishes each deck below the custom-domain root', () => {
   assert.equal(
     deckBasePath({
       slug: 'intro-devops-es',
-      repoName: 'slides',
+      repoName: 'slAIdes',
       siteBasePath: '/'
     }),
     '/intro-devops-es/'
@@ -31,7 +31,7 @@ test('keeps BASE_PATH as an exact per-deck compatibility override', () => {
   assert.equal(
     deckBasePath({
       slug: 'intro-devops-es',
-      repoName: 'slides',
+      repoName: 'slAIdes',
       basePath: '/preview/talk/'
     }),
     '/preview/talk/'
@@ -40,7 +40,7 @@ test('keeps BASE_PATH as an exact per-deck compatibility override', () => {
 
 test('a renamed fork uses the base path reported by Pages for its project site', () => {
   assert.equal(
-    deckBasePath({ slug: 'mi-deck', repoName: 'slides-local', siteBasePath: '/slides-demo' }),
+    deckBasePath({ slug: 'mi-deck', repoName: 'slAIdes-local', siteBasePath: '/slides-demo' }),
     '/slides-demo/mi-deck/'
   )
 })

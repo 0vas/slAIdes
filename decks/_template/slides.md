@@ -252,8 +252,8 @@ transition: fade
 
 <p class="lead">Elige un caso de tu equipo y comparte el primer paso.</p>
 
-<a class="deck-invite" href="https://github.com/0vas/slides" target="_blank" rel="noopener noreferrer">
+<a class="deck-invite" href="https://github.com/0vas/slAIdes" target="_blank" rel="noopener noreferrer">
   <strong>Crea tu propio deck con este repositorio.</strong>
   <span>Si te sirve, regálale una estrella en GitHub.</span>
-  <b>github.com/0vas/slides</b>
+  <b>github.com/0vas/slAIdes</b>
 </a>

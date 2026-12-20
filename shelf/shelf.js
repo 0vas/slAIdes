@@ -855,7 +855,7 @@ function updateForkGuide() {
     if (valid) $(selector).href = base + suffix
     else $(selector).removeAttribute('href')
   }
-  $('#demo-repo').textContent = valid ? path : '0vas/slides'
+  $('#demo-repo').textContent = valid ? path : '0vas/slAIdes'
   $('.repo-name').textContent = valid ? path : forkPath.placeholder
   $('#fork-repo').textContent = valid ? path : forkPath.placeholder
   forkPath.setAttribute('aria-invalid', !!path && !valid)

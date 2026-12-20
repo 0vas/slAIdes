@@ -513,4 +513,4 @@ transition: fade
 
 <div class="qa-prompts"><span>Investment</span><span>Operating model</span><span>Golden paths</span><span>Metrics</span></div>
 
-<a class="deck-invite" href="https://github.com/0vas/slides" target="_blank" rel="noopener noreferrer"><strong>Build your own deck with this repo.</strong> Give it a star if it helps. <b>github.com/0vas/slides</b></a>
+<a class="deck-invite" href="https://github.com/0vas/slAIdes" target="_blank" rel="noopener noreferrer"><strong>Build your own deck with this repo.</strong> Give it a star if it helps. <b>github.com/0vas/slAIdes</b></a>

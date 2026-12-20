@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/0vas/slides/actions/workflows/deploy.yml"><img alt="Deploy Slides" src="https://github.com/0vas/slides/actions/workflows/deploy.yml/badge.svg"></a>
-  <a href="https://github.com/0vas/slides/actions/workflows/release.yml"><img alt="Release Package" src="https://github.com/0vas/slides/actions/workflows/release.yml/badge.svg"></a>
+  <a href="https://github.com/0vas/slAIdes/actions/workflows/deploy.yml"><img alt="Deploy Slides" src="https://github.com/0vas/slAIdes/actions/workflows/deploy.yml/badge.svg"></a>
+  <a href="https://github.com/0vas/slAIdes/actions/workflows/release.yml"><img alt="Release Package" src="https://github.com/0vas/slAIdes/actions/workflows/release.yml/badge.svg"></a>
   <a href="LICENSE"><img height="19" alt="License MIT" src="https://img.shields.io/badge/License-MIT-D89A29.svg"></a>
   <a href="docs/release-workflow.md"><img height="19" alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-AD235D.svg"></a>
   <a href="CONTRIBUTING.md"><img height="19" alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-268662.svg"></a>
@@ -32,7 +32,7 @@ Browse the [VHS shelf](https://slides.0vas.com/?lang=en) or [switch to cards](ht
 <p align="center">
   <a href="https://slides.0vas.com/component-showcase/">Explore the components</a> &nbsp; · &nbsp;
   <a href="docs/style-catalog.md">Choose a palette</a> &nbsp; · &nbsp;
-  <a href="https://github.com/0vas/slides/fork">Fork this library</a>
+  <a href="https://github.com/0vas/slAIdes/fork">Fork this library</a>
 </p>
 
 Use **Reduce motion** beside the shelf arrows to skip the VHS animation and go straight to the preview. slAIdes remembers this setting and respects your device’s motion preference.
@@ -44,8 +44,8 @@ Use **Reduce motion** beside the shelf arrows to skip the VHS animation and go s
 With Node.js 22, npm and Make installed, run the component showcase locally.
 
 ```bash
-git clone https://github.com/0vas/slides.git
-cd slides
+git clone https://github.com/0vas/slAIdes.git
+cd slAIdes
 npm ci
 make dev DECK=component-showcase PORT=4100
 ```
@@ -193,7 +193,7 @@ make pptx DECK=intro-devops-es
 | --- | --- |
 | Plan a talk | [Agent guide](docs/new-deck-agent-guide.md) · [Brief template](docs/deck-brief-template.md) · [Workflow](docs/deck-generation-workflow.md) |
 | Refine a slide | [Components](docs/component-catalog.md) · [Palettes](docs/style-catalog.md) · [Visual guidelines](docs/slide-guidelines.md) |
-| Maintain the project | [Project state](docs/project-state.md) · [Status checks](https://github.com/0vas/slides/actions/workflows/status-check.yml) · [Release guide](docs/release-workflow.md) |
+| Maintain the project | [Project state](docs/project-state.md) · [Status checks](https://github.com/0vas/slAIdes/actions/workflows/status-check.yml) · [Release guide](docs/release-workflow.md) |
 
 <details>
 <summary><strong>Command reference</strong></summary>
@@ -236,17 +236,17 @@ make release-check VERSION=1.0.1
 make build-all
 ```
 
-Update the version shield alongside the package metadata. Commit and push the changes, then run [Release Package](https://github.com/0vas/slides/actions/workflows/release.yml) with the same version. The workflow creates the tag, source archive and GitHub Release. [How releases work](docs/adr/0002-slides-builder-release-workflow.md)
+Update the version shield alongside the package metadata. Commit and push the changes, then run [Release Package](https://github.com/0vas/slAIdes/actions/workflows/release.yml) with the same version. The workflow creates the tag, source archive and GitHub Release. [How releases work](docs/adr/0002-slides-builder-release-workflow.md)
 
 </details>
 
 ---
 
-[![Enjoyed slAIdes? Star the project on GitHub. It’s free.](docs/readme/star.svg)](https://github.com/0vas/slides)
+[![Enjoyed slAIdes? Star the project on GitHub. It’s free.](docs/readme/star.svg)](https://github.com/0vas/slAIdes)
 
 <p align="center">
   <a href="CONTRIBUTING.md">Contributing</a> &nbsp; · &nbsp;
   <a href="LICENSE">MIT license</a> &nbsp; · &nbsp;
-  <a href="https://github.com/0vas/slides/releases">Releases</a> &nbsp; · &nbsp;
+  <a href="https://github.com/0vas/slAIdes/releases">Releases</a> &nbsp; · &nbsp;
   <a href="#quick-start">Back to quick start ↑</a>
 </p>

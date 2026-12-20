@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { parseSync } from '@slidev/parser'
 import { DomUtils, parseDocument } from 'htmlparser2'
 
-const address = 'github.com/0vas/slides'
+const address = 'github.com/0vas/slAIdes'
 const hasClass = (node, name) => node.attribs.class?.split(/\s+/).includes(name)
 
 function isSlide(node) {

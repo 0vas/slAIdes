@@ -9,7 +9,7 @@
 - Desired outcome: acuerdo compartido sobre base operativa, módulos, OSS interno e integraciones
 - Required points: base antes de la primera carga; jerarquía y gobierno; módulos versionados; marketplace interno; estandarizar uniones
 - Tone/context: Spanish, advisory / proposal
-- Constraints: standalone HTML deck (F13-style runtime); publish via `0vas/slides`
+- Constraints: standalone HTML deck (F13-style runtime); publish via `0vas/slAIdes`
 - Visual background mode: multi-theme tokens (deep / ink / paper / teal)
 - Asset policy: self-contained `index.html`; Google Fonts for Inter + Newsreader
 - Deliverables: static HTML deck on slides.0vas.com

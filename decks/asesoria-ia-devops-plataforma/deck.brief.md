@@ -12,7 +12,7 @@
   2. IA en la plataforma de ingeniería
   3. Roles críticos para los puntos 1 y 2 (incluye roles emergentes de mercado: Orchestrator, FDE, Context Curator)
 - Tone/context: Spanish, internal advisory (not keynote marketing)
-- Constraints: publish via `0vas/slides` → `slides.0vas.com`; HTML cinematic format matching F13 rules; no invented metrics
+- Constraints: publish via `0vas/slAIdes` → `slides.0vas.com`; HTML cinematic format matching F13 rules; no invented metrics
 - Visual background mode: dual theme using 0vas.com light/dark tokens; accent scenes allowed
 
 ## Assumptions
@@ -33,7 +33,7 @@
 - `make check DECK=asesoria-ia-devops-plataforma`
 - `SITE_BASE_PATH=/ make build-all` when packaging
 - Browser review of cover, speaker, chapter openers, dense role map, close at 1440x900
-- Confirm portal GitHub icon → `https://github.com/0vas/slides`
+- Confirm portal GitHub icon → `https://github.com/0vas/slAIdes`
 
 
 ## Rewrite 2026-11-05

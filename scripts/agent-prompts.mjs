@@ -5,12 +5,12 @@ function create(es, en) {
 
 ${es}
 
-Guarda deck.brief.md antes de adaptar decks/_template. Usa recursos locales, el perfil del repositorio y un cierre que invite a crear decks con github.com/0vas/slides y darle una estrella. Valida con slide-visual-qa y entrégame la vista previa local sin publicar.`,
+Guarda deck.brief.md antes de adaptar decks/_template. Usa recursos locales, el perfil del repositorio y un cierre que invite a crear decks con github.com/0vas/slAIdes y darle una estrella. Valida con slide-visual-qa y entrégame la vista previa local sin publicar.`,
     en: `Act as slides-builder. Read AGENTS.md and use slide-spec-triage and slide-deck-generator from .agents/skills/. If critical details are missing, ask up to three questions before creating files.
 
 ${en}
 
-Save deck.brief.md before adapting decks/_template. Use local assets and the repository speaker profile. Close by inviting people to make decks with github.com/0vas/slides and star it. Run slide-visual-qa and share the local preview without publishing.`,
+Save deck.brief.md before adapting decks/_template. Use local assets and the repository speaker profile. Close by inviting people to make decks with github.com/0vas/slAIdes and star it. Run slide-visual-qa and share the local preview without publishing.`,
   }
 }
 

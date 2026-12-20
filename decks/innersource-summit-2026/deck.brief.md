@@ -2,7 +2,7 @@
 
 ## Intake and scope
 
-- Request: publish the current Summit presentation as one more deck in 0vas/slides,
+- Request: publish the current Summit presentation as one more deck in 0vas/slAIdes,
   preserving the existing portal and all other decks.
 - Title: GitOps in InnerSource: A Roadmap for Enterprise Infrastructure Governance.
 - Speakers: Oscar Lobaton Salas and Juan David Arguello Plata; supplied portraits,

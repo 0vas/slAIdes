@@ -427,5 +427,5 @@ transition: fade
 ---
 
 <DevSecOpsSpaceInvite image-path="media/devsecops-space.jpeg">
-  <a class="deck-invite" href="https://github.com/0vas/slides" target="_blank" rel="noopener noreferrer"><strong>Crea tu propio deck con este repo.</strong> Si te sirve, regálale una estrella. <b>github.com/0vas/slides</b></a>
+  <a class="deck-invite" href="https://github.com/0vas/slAIdes" target="_blank" rel="noopener noreferrer"><strong>Crea tu propio deck con este repo.</strong> Si te sirve, regálale una estrella. <b>github.com/0vas/slAIdes</b></a>
 </DevSecOpsSpaceInvite>
