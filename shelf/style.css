@@ -2002,64 +2002,107 @@ footer {
   }
 }
 
-/* Fork walkthrough */
+/* The numbered path follows normal document scrolling. */
 #guia {
-  background: radial-gradient(ellipse at 12% 55%, #39052199, transparent 58%);
+  background:
+    radial-gradient(ellipse 46% 55% at 15% 38%, #5b0b3790, transparent),
+    linear-gradient(#090710, #100917 60%, #0c0816);
 }
 #guia .story {
   align-items: start;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1fr);
+  gap: 9%;
 }
+#guia .story > div {
+  position: sticky;
+  top: calc(var(--bar) + 5svh);
+}
+#guide-title {
+  font-size: clamp(40px, min(4.6vw, 7svh), 66px);
+  margin: 12px 0 20px;
+  text-wrap: balance;
+}
+#guia .links { margin-top: 22px; gap: 10px 20px }
+#guia .story > div > p { font-size: clamp(16px,1.25vw,19px) }
 .guide-steps {
-  border-top: 1px solid var(--line);
-}
-.guide-steps details {
-  border-bottom: 1px solid var(--line);
-}
-.guide-steps summary {
-  display: flex;
-  gap: 16px;
-  padding: 22px 0;
-  align-items: center;
-  cursor: pointer;
+  --pin: 44px;
+  --indent: 68px;
   list-style: none;
-  font-size: clamp(17px, 1.5vw, 22px);
-  font-weight: 600;
+  padding: 0;
+  margin: 0;
 }
-.guide-steps summary::-webkit-details-marker {
-  display: none;
+.guide-steps li {
+  position: relative;
+  padding-left: var(--indent);
+  scroll-margin-top: 6svh;
 }
-.guide-steps b {
-  color: var(--accent);
-  font: 550 14px ui-monospace, monospace;
+.guide-steps li:not(:last-child) {
+  padding-bottom: clamp(60px,11svh,132px);
 }
-.guide-steps summary::after {
+.guide-steps li:not(:last-child)::before {
   content: '';
-  width: 9px;
-  height: 9px;
-  flex: none;
-  margin: 0 6px 4px auto;
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
+  position: absolute;
+  top: var(--pin);
+  bottom: 0;
+  left: calc(var(--pin) / 2);
+  width: 2px;
+  background: linear-gradient(var(--accent),var(--wine)) top / 100% var(--fill, 0%) no-repeat, #ffffff19;
 }
-.guide-steps [open] summary::after {
-  transform: rotate(225deg);
-  margin-block: 4px 0;
+.guide-steps h3 {
+  margin: 0 0 12px;
+  min-height: var(--pin);
+  display: flex;
+  align-items: center;
+  font-size: clamp(23px, 2vw, 30px);
+  line-height: 1.15;
+  text-wrap: balance;
 }
-.guide-steps [open] summary,
-.guide-steps summary:hover,
-.guide-steps a {
-  color: var(--accent);
+.guide-steps h3 b {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--pin);
+  height: var(--pin);
+  display: grid;
+  place-items: center;
+  background: #211727;
+  color: #ffc2da;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #ffaacc40;
+  font: 600 15px Inter, sans-serif;
 }
-.guide-steps a[href] {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+.guide-steps [aria-current] h3 b {
+  background: var(--action);
+  color: white;
+  box-shadow: inset 0 1px 1px #ffffff80, 0 0 0 6px #ec47871a, 0 0 36px #d21a6860;
 }
-.guide-steps a:not([href]) {
-  cursor: text;
+.guide-steps [aria-current] h3 span,
+.guide-steps a { color: var(--accent) }
+.guide-steps a[href] { text-decoration: underline; text-underline-offset: 4px }
+.guide-steps a:not([href]) { cursor: text }
+.guide-steps .fork-demo { margin-block: 20px }
+#guia .story > div > .fork-demo {
+  max-width: min(100%, 55svh);
+  transform: perspective(1100px) rotateY(5deg) rotateX(2deg);
 }
-.guide-steps details > div {
-  padding: 0 0 24px 33px;
+@media (prefers-reduced-motion: no-preference) {
+  .guide-steps h3 b, .guide-steps h3 span {
+    transition: color .42s, box-shadow .5s var(--ease), background-color .42s;
+  }
+  .guide-steps li:not(:last-child)::before {
+    transition: background-size .2s ease-out;
+  }
+}
+@media (max-width: 850px), (max-height: 710px) {
+  #guia .story { grid-template-columns: minmax(0,1fr); gap: 52px; max-width: 620px }
+  #guia .story > div { position: static }
+  .guide-steps li:not(:last-child) { padding-bottom: 42px }
+}
+@media (max-width: 540px) {
+  .guide-steps { --pin: 32px; --indent: 43px }
+  .guide-steps h3 b { font-size: 12px }
+  .guide-steps h3 { font-size: 21px }
+  #guide-title { font-size: 36px }
 }
 .guide-steps p {
   font-size: 16px;
@@ -2119,9 +2162,6 @@ footer {
   color: var(--accent);
 }
 @media (max-width: 540px) {
-  .guide-steps details > div {
-    padding-left: 0;
-  }
   .fork-field span {
     display: none;
   }
@@ -2311,7 +2351,6 @@ footer {
   }
   .entry.arrived,
   .story.arrived > div:first-child,
-  .guide-steps details[open] > div,
   .arrived .source,
   .casebook.arrived h2,
   .case-copy {

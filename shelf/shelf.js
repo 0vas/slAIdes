@@ -866,20 +866,45 @@ function updateForkGuide() {
 $('#fork-personalize').hidden = false
 forkPath.addEventListener('input', updateForkGuide)
 
-const forkSteps = [...document.querySelectorAll('.guide-steps details')]
-const forkDemo = $('.fork-demo')
-const narrowGuide = matchMedia('(max-width:850px)')
-function illustrateFork() {
-  const currentStep = forkSteps.findIndex((step) => step.open)
-  forkDemo.hidden = currentStep < 0
-  if (forkDemo.hidden) return
-  const host = narrowGuide.matches ? forkSteps[currentStep].querySelector('div') : $('#guia .story > div')
-  if (forkDemo.parentNode !== host) host.append(forkDemo)
-  forkDemo.querySelectorAll('.fork-scene').forEach((scene, i) => (scene.hidden = i !== currentStep))
+// Keep the reading order intact. Wide screens share one pinned illustration.
+const forkSteps = [...document.querySelectorAll('.guide-steps li')]
+const forkDemo = $('#guia .story > div > .fork-demo')
+const scenes = [...document.querySelectorAll('.fork-scene')]
+const inlineGuide = matchMedia('(max-width: 850px), (max-height: 710px)')
+let guideFrame
+function trackGuide() {
+  guideFrame = null
+  const line = Math.min(innerHeight * 0.32, 310)
+  const tops = forkSteps.map(step => step.getBoundingClientRect().top)
+  const active = Math.max(0, tops.findLastIndex(top => top <= line))
+  forkSteps.forEach((step, i) => {
+    if (i === active) step.setAttribute('aria-current', 'step')
+    else step.removeAttribute('aria-current')
+    if (i + 1 < tops.length) {
+      const fraction = (line - tops[i]) / (tops[i + 1] - tops[i])
+      step.style.setProperty('--fill', Math.round(100 * Math.max(0, Math.min(1, fraction))) + '%')
+    }
+    scenes[i].hidden = !inlineGuide.matches && i !== active
+  })
 }
-forkSteps.forEach((step) => step.addEventListener('toggle', illustrateFork))
-narrowGuide.addEventListener('change', illustrateFork)
-illustrateFork()
+function scheduleGuide() {
+  guideFrame ??= requestAnimationFrame(trackGuide)
+}
+function layoutGuide() {
+  forkDemo.hidden = inlineGuide.matches
+  scenes.forEach((scene, i) => {
+    const frame = forkSteps[i].querySelector('.fork-demo')
+    frame.hidden = !inlineGuide.matches
+    const host = inlineGuide.matches ? frame : forkDemo
+    if (scene.parentNode !== host) host.append(scene)
+  })
+  scheduleGuide()
+}
+inlineGuide.addEventListener('change', layoutGuide)
+window.addEventListener('scroll', scheduleGuide, { passive: true })
+window.addEventListener('resize', scheduleGuide)
+new ResizeObserver(scheduleGuide).observe($('.guide-steps'))
+layoutGuide()
 
 // A short example for each scenario, independent of the visitor's prompt edits.
 const examplesByKind = {

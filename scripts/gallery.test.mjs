@@ -111,6 +111,8 @@ test('the bilingual fork guide is reachable from the library and covers publicat
   const guide = html.match(/<section id="guia"[\s\S]*?<\/section>/)?.[0]
   assert.ok(guide)
   assert.match(guide, /href="https:\/\/github.com\/0vas\/slides\/fork"/)
+  assert.doesNotMatch(guide, /<details|<summary/)
+  assert.equal(guide.match(/<li>/g)?.length, 4)
   assert.equal(guide.match(/class="fork-scene"/g)?.length, 4)
   assert.match(guide, /GitHub Actions/)
   assert.match(guide, /Deploy Slides/)
