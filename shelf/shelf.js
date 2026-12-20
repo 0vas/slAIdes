@@ -74,11 +74,9 @@ function applyLanguage(next) {
   language = next
   document.documentElement.lang = language
   translations.forEach((translate) => translate())
-  const other = local('en', 'es')
-  languageButton.title = local('Switch to English', 'Cambiar a español')
+  languageButton.title = local('Español (ES). Cambiar a inglés', 'English (EN). Switch to Spanish')
   languageButton.setAttribute('aria-label', languageButton.title)
-  languageButton.lang = other
-  languageButton.querySelector('span').textContent = other.toUpperCase()
+  languageButton.querySelector('span').textContent = language.toUpperCase()
   languageButton.hidden = false
   syncMotion()
   searchLabel()
@@ -870,7 +868,7 @@ forkPath.addEventListener('input', updateForkGuide)
 const forkSteps = [...document.querySelectorAll('#guia li')]
 const forkDemo = $('#guia .story > div > .fork-demo')
 const scenes = [...document.querySelectorAll('.fork-scene')]
-const inlineGuide = matchMedia('(max-width: 850px), (max-height: 710px)')
+const inlineGuide = matchMedia('(max-width: 850px), (max-height: 599px), (max-width: 1023px) and (max-height: 710px)')
 let guideFrame
 function trackGuide() {
   guideFrame = null

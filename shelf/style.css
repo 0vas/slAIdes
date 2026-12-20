@@ -1789,7 +1789,7 @@ footer {
 .agent-notes li:focus-visible h3 { text-decoration: underline; text-underline-offset: 5px }
 .agent-notes .prompt-body { padding: clamp(14px, 1.6vw, 24px) }
 #agentes .agent-steps { margin: 15px 0 22px }
-@media (max-width: 850px), (max-height: 710px) {
+@media (max-width: 850px), (max-height: 599px), (max-width: 1023px) and (max-height: 710px) {
   #agentes .agent-layout { grid-template-columns: minmax(0, 1fr); max-width: 620px; gap: 12px }
   .agent-layout > div:first-child { position: static }
 }
@@ -2106,7 +2106,17 @@ footer {
     transition: background-size .2s ease-out;
   }
 }
-@media (max-width: 850px), (max-height: 710px) {
+/* Keep both walkthroughs side by side on short laptop screens. */
+@media (min-width: 1024px) and (min-height: 600px) and (max-height: 710px) {
+  #guia .story > div, .agent-layout > div:first-child { top: calc(var(--bar) + 12px) }
+  #guide-title, #agentes #agent-title { font-size: 36px; margin: 6px 0 10px }
+  #guia .story > div > p, .agent-layout > div:first-child > p { font-size: 16px; line-height: 1.4 }
+  #guia .links, #guia .story > div > .fork-demo { margin-top: 14px }
+  #agentes .agent-steps { margin: 8px 0 14px }
+  #sample-player { max-width: min(100%, 64svh) }
+  .agent-steps button { padding-block: 6px 10px }
+}
+@media (max-width: 850px), (max-height: 599px), (max-width: 1023px) and (max-height: 710px) {
   #guia .story { grid-template-columns: minmax(0,1fr); gap: 52px; max-width: 620px }
   #guia .story > div { position: static }
   .guide-steps li:not(:last-child) { padding-bottom: 42px }

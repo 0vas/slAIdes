@@ -170,6 +170,7 @@ try {
     [768, 1024],
     [568, 320],
     [812, 375],
+    [1445, 628],
     [1440, 900],
   ]) {
     await page.setViewportSize({ width, height })
@@ -339,8 +340,22 @@ try {
     await button.click()
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), text)
   }
+  async function verifyLocale(lang) {
+    assert.equal(await page.getAttribute('html', 'lang'), lang)
+    assert.equal(await page.innerText('#language span'), lang.toUpperCase())
+    assert.equal(await page.innerText('#nav a[href="#guia"]'), lang === 'en' ? 'Guide' : 'Guía')
+    assert.match(await page.getAttribute('#language', 'aria-label'), lang === 'en' ? /Switch to Spanish/ : /Cambiar a inglés/)
+  }
+  await page.setViewportSize({ width: 1445, height: 628 })
   for (const lang of ['es', 'en']) {
     if (lang === 'en') await page.click('#language')
+    await verifyLocale(lang)
+    for (const selector of ['#guia .story > div', '.agent-layout > div:first-child']) {
+      assert.ok(await page.locator(selector).evaluate(el => {
+        const style = getComputedStyle(el)
+        return style.position === 'sticky' && parseFloat(style.top) + el.offsetHeight <= innerHeight
+      }), selector + ' must fit below the header')
+    }
     await scrollToPrompt('prepare')
     assert.ok(await page.locator('.sample-title').isVisible())
     await verifyPrompt('prepare', lang)
@@ -361,6 +376,7 @@ try {
     await verifyPrompt('review', lang)
     await page.click('#review [data-next]')
   }
+  await page.setViewportSize({ width: 1440, height: 900 })
   await page.click('#language')
   await page.click('[aria-controls="create"]')
   await page.click('[data-kind="talk"]')
@@ -453,17 +469,18 @@ try {
   await page.click('#language')
   assert.equal(await page.getAttribute('html', 'lang'), 'es')
   await page.goto(englishURL)
-  assert.equal(await page.getAttribute('html', 'lang'), 'en')
+  await verifyLocale('en')
   assert.equal(await page.locator('.entry:visible').count(), expected.length)
   await page.setViewportSize({ width: 320, height: 568 })
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   await page.click('#language')
+  await verifyLocale('es')
   assert.equal(await page.innerText('header .star .short'), 'Apoya gratis')
   assert.deepEqual(errors, [])
   console.log(
     'Verified',
     links.length,
-    'decks in ES/EN, unique looping VHS cases, fork guide, editable AI prompts and clipboard fallback, VHS extraction, motion preferences, shareable filters, clipboard and fallback, cards, interactive cover, case selection, preview navigation and illustrated walkthrough and shelf at six sizes',
+    'decks in ES/EN, unique looping VHS cases, fork guide, editable AI prompts and clipboard fallback, VHS extraction, motion preferences, shareable filters, clipboard and fallback, cards, interactive cover, case selection, preview navigation and illustrated walkthrough and shelf at seven sizes',
   )
 } finally {
   server.close()
