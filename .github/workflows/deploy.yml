@@ -46,7 +46,6 @@ jobs:
     # Pin 24.04: ubuntu-latest moved to 26.04 and older Playwright installers fail there.
     runs-on: ubuntu-24.04
     env:
-      SITE_BASE_PATH: /
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
     steps:
       - name: Checkout
@@ -91,16 +90,21 @@ jobs:
           echo "Deploy target: $deck"
           npm run list
 
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
       - name: Build all decks
         if: steps.target.outputs.deck == 'all'
+        env:
+          SITE_BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
         run: npm run build:all
 
       - name: Build selected deck
         if: steps.target.outputs.deck != 'all'
+        env:
+          SITE_BASE_PATH: ${{ steps.pages.outputs.base_path || '/' }}
         run: npm run build -- ${{ steps.target.outputs.deck }}
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

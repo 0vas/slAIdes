@@ -21,7 +21,7 @@
 
 **Slides** turns a Git repository into a searchable library of Slidev and HTML presentations. Each deck has its own link and a three-slide preview. Present from any browser with an internet connection.
 
-Browse the VHS shelf or switch to cards. Filter by topic or format and copy the URL to share your selection. Switch between English and Spanish without changing the language of the talk.
+Browse the looping VHS shelf or switch to cards. Each matching deck appears once, even when you wrap from the last deck to the first. Filter by topic or format and copy the URL to share your selection. Switch between English and Spanish without changing the language of the talk.
 
 <p align="center">
   <a href="https://slides.0vas.com/innersource-summit-2026/"><img width="32%" src="previews/innersource-summit-2026/1.jpg" alt="GitOps in InnerSource · English"></a>
@@ -38,6 +38,8 @@ Browse the VHS shelf or switch to cards. Filter by topic or format and copy the 
 Use **Reduce motion** in the header to skip the VHS animation and go straight to the preview. Slides remembers this setting and respects your device’s motion preference.
 
 ## Quick start
+
+[Follow the fork guide](https://slides.0vas.com/?lang=en#guia) to publish a copy from your browser. Enter your fork’s `owner/repository` to personalize the GitHub links and terminal commands.
 
 With Node.js 22, npm and Make installed, run the component showcase locally.
 
@@ -163,9 +165,11 @@ Review the images in [previews/](previews/) and commit them with the deck. Omit 
 
 ### Deploy to GitHub Pages
 
-1. Select **GitHub Actions** in **Settings → Pages**.
-2. Check `SITE_BASE_PATH` in [deploy.yml](.github/workflows/deploy.yml). Use `/` for a custom domain or `/your-repo/` for a project site.
-3. Push to `main` to publish the full library, or run [Deploy Slides](https://github.com/0vas/slides/actions/workflows/deploy.yml) manually.
+1. Open **Actions** in your fork and enable workflows if prompted.
+2. In **Settings → Pages**, select **GitHub Actions** as the source.
+3. Go to **Actions → Deploy Slides → Run workflow**. Choose `main` and `all`, then open the URL in the completed deploy job.
+
+The [deployment workflow](.github/workflows/deploy.yml) reads the site path from GitHub Pages. Both `/your-repo/` and a custom domain at `/` work without editing the workflow. Subsequent pushes to `main` publish the full library.
 
 > [!IMPORTANT]
 > A single-deck deployment replaces the published catalog. Select **all** to publish the whole library again.

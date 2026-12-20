@@ -37,3 +37,10 @@ test('keeps BASE_PATH as an exact per-deck compatibility override', () => {
     '/preview/talk/'
   )
 })
+
+test('a renamed fork uses the base path reported by Pages for its project site', () => {
+  assert.equal(
+    deckBasePath({ slug: 'mi-deck', repoName: 'slides-local', siteBasePath: '/slides-demo' }),
+    '/slides-demo/mi-deck/'
+  )
+})

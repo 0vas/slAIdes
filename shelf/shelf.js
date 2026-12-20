@@ -22,7 +22,7 @@ const local = (es, en) => (language === 'en' ? en : es)
 const languageButton = $('#language')
 // Preserve the server-rendered Spanish text. Only translate leaf nodes and declared attributes.
 const translations = []
-for (const attr of ['', 'aria-label', 'title', 'content']) {
+for (const attr of ['', 'aria-label', 'title', 'content', 'placeholder']) {
   const key = attr ? 'data-en-' + attr : 'data-en'
   for (const node of document.querySelectorAll('[' + key + ']')) {
     const es = attr ? node.getAttribute(attr) : node.textContent
@@ -82,6 +82,7 @@ function applyLanguage(next) {
   languageButton.hidden = false
   syncMotion()
   searchLabel()
+  updateForkGuide()
   if (!titleEdited) titleField.value = local('Mi primer deck', 'My first deck')
   updateDemo()
 }
@@ -137,7 +138,7 @@ function createTape(entry, i) {
   front.querySelector('.diagram').append(make('div', 'art'))
   box.append(spine, front)
   stage.append(box)
-  return { box, front, lift: 0 }
+  return { box, front, spine, lift: 0 }
 }
 
 let position = Math.floor(count / 2)
@@ -180,15 +181,9 @@ function select(index, direction) {
   } else old?.remove()
   $('#number').textContent = number(index)
   for (const [i, tick] of [...$('#ticks').children].entries()) tick.classList.toggle('active', i === index)
-  $('#prev').disabled = index === 0
-  $('#next').disabled = index === count - 1
   current = index
   clearTimeout(preloadTimer)
   preloadTimer = setTimeout(() => preload(entries[index]), 180)
-}
-
-function bounded(value) {
-  return Math.max(0, Math.min(count - 1, value))
 }
 
 function draw(dt) {
@@ -210,13 +205,11 @@ function draw(dt) {
       velocity = 0
     }
   }
-  // A fast flick can carry the spring beyond the first or last case.
-  if (position < 0 || position > count - 1) {
-    position = bounded(position)
-    velocity = 0
-  }
+  // Keep the spring continuous across the seam. Rebase only at rest.
   const direction = Math.sign(position - before) || 1
-  const index = Math.round(position)
+  if (!drag && position === target && Number.isInteger(position)) position = target = mod(position, count)
+  const center = Math.round(position)
+  const index = mod(center, count)
   active = tapes[index]
   if (current !== index) select(index, direction)
 
@@ -227,9 +220,22 @@ function draw(dt) {
   const limit = shelfWidth / 2 + depth
   // The two rotating cases need extra clearance halfway through the swap.
   const clearance = height * 0.041 * Math.sin(position * Math.PI) ** 2
+  // Each deck owns one case. Only the farthest spine changes sides, fading
+  // through zero at the half step, even when both ends fit on a wide screen.
+  const firstSlot = center - Math.floor((count - 1) / 2)
+  const progress = position - center
   for (const [i, tape] of tapes.entries()) {
-    const { box, front } = tape
-    const r = i - position
+    const { box, front, spine } = tape
+    const slot = firstSlot + mod(i - firstSlot, count)
+    tape.slot = slot
+    let r = slot - position
+    if (count === 2) {
+      // A pair trades places directly, keeping both cases visible.
+      r = i - (1 - Math.abs(1 - mod(position, 2)))
+    } else if (count > 2) {
+      const edge = slot === firstSlot ? progress : slot === firstSlot + count - 1 ? -progress : 0
+      spine.style.opacity = smooth(1 - 2 * Math.max(0, edge))
+    }
     const distance = Math.abs(r)
     const phase = smooth(Math.min(1, distance))
     const spread = (depth - width + height * 0.068) / 2
@@ -278,7 +284,7 @@ let wheelTimer
 function step(amount) {
   if (count === 1) return
   clearTimeout(wheelTimer)
-  target = bounded(Math.round(target) + amount)
+  target = Math.round(target) + amount
   clearHover()
 }
 
@@ -550,7 +556,7 @@ shelf.addEventListener(
     event.preventDefault()
     clearHover()
     const offset = (delta * (event.deltaMode ? 16 : 1)) / Math.max(156, pitch * 2)
-    target = bounded(target + Math.max(-1.4, Math.min(1.4, offset)))
+    target += Math.max(-1.4, Math.min(1.4, offset))
     clearTimeout(wheelTimer)
     wheelTimer = setTimeout(() => step(0), 105)
   },
@@ -590,7 +596,7 @@ shelf.onpointermove = (event) => {
       drag.speed = 0.55 * drag.speed + (0.45 * (drag.lastX - event.clientX) * 1000) / (dt * pitch)
       drag.time = event.timeStamp
       drag.lastX = event.clientX
-      target = bounded(drag.start - dx / pitch)
+      target = drag.start - dx / pitch
       clearHover()
     }
     return
@@ -616,12 +622,12 @@ shelf.onpointerup = (event) => {
   if (moved) {
     position = target
     velocity = reduced || event.timeStamp - time > 80 ? 0 : Math.max(-10, Math.min(10, speed))
-    target = bounded(Math.round(position + velocity * 0.095))
+    target = Math.round(position + velocity * 0.095)
     return clearHover()
   }
   if (!box) return step(0)
   if (box === active.box) return openDetail()
-  target = Number(box.dataset.index)
+  target = tapes[Number(box.dataset.index)].slot
   clearHover()
 }
 
@@ -833,6 +839,29 @@ function searchLabel() {
 compact.addEventListener('change', searchLabel)
 $('#toolbar').hidden = $('#menu').hidden = false
 $('header').classList.add('interactive')
+
+// Personalize the guide locally. Only a GitHub owner/repo pair can enter the commands.
+const forkPath = $('#fork-path')
+function updateForkGuide() {
+  const path = forkPath.value.trim()
+  const valid = /^[a-z0-9][a-z0-9-]*\/[a-z0-9_][a-z0-9_.-]*$/i.test(path) && !path.endsWith('.git')
+  const base = 'https://github.com/' + path
+  for (const [selector, suffix] of [
+    ['#fork-actions', '/actions'],
+    ['#fork-pages', '/settings/pages'],
+    ['#fork-deploy', '/actions/workflows/deploy.yml'],
+  ]) {
+    if (valid) $(selector).href = base + suffix
+    else $(selector).removeAttribute('href')
+  }
+  $('#fork-repo').textContent = valid ? path : forkPath.placeholder
+  forkPath.setAttribute('aria-invalid', !!path && !valid)
+  $('#fork-hint').textContent = !path ? '' : valid
+    ? local('Listo. Sigue con el paso 02.', 'All set. Continue to step 02.')
+    : local('Usa el formato usuario/repositorio.', 'Enter owner/repository.')
+}
+$('#fork-personalize').hidden = false
+forkPath.addEventListener('input', updateForkGuide)
 
 // The editor reflects plain text only. No user-authored HTML is evaluated.
 let titleEdited = false

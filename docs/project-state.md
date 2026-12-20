@@ -16,8 +16,13 @@ packaging, and GitHub Pages deployment.
   product-like surfaces, and intentional motion.
 - Home page: `scripts/gallery.mjs` renders a linked catalog from frontmatter or
   `deck.json`. The optional 3D shelf uses local assets from `shelf/`.
-  The VHS shelf and card grid share a searchable catalog. Use labeled radio groups
-  for topic and format so the selection stays visible on desktop and mobile.
+  The VHS shelf and card grid share a searchable catalog. Render one case per
+  matching deck. Test both directions across the last/first boundary with
+  motion enabled and reduced. A single result stays fixed.
+  The bilingual fork guide at `#guia` uses an optional owner/repository pair
+  to personalize GitHub links and example commands entirely in the browser.
+  Use labeled radio groups for topic and format so the selection stays visible
+  on desktop and mobile.
   Clearing filters preserves the search query. Test arrow keys and Escape in the panel
   independently of the shelf navigation.
   The UI defaults to Spanish. The header toggle remembers the language on this browser.
@@ -168,12 +173,12 @@ See `docs/component-catalog.md` for the authoritative list and rules.
 `.github/workflows/deploy.yml` publishes GitHub Pages. GitHub Pages must be
 enabled once in **Settings > Pages** with source **GitHub Actions**.
 
-The production site uses `https://slides.0vas.com/`. The workflow sets
-`SITE_BASE_PATH=/`, so the generated index is served at the domain root and
-each deck keeps its own `/<slug>/` path. The custom domain is stored in the
-repository's **Settings > Pages** configuration; GitHub ignores `CNAME` files
-for custom Actions workflows. Without `SITE_BASE_PATH`, local and generic
-project-site builds retain the `/slides/<slug>/` path.
+The workflow reads the Pages base path before building either target. It passes
+`SITE_BASE_PATH=/` for `https://slides.0vas.com/` and the repository prefix for
+project sites, including renamed forks. Each deck lives under that base path.
+Set a custom domain in **Settings > Pages**. GitHub ignores `CNAME` files
+for custom Actions workflows. Local builds without `SITE_BASE_PATH` use
+`/<directory-name>/<slug>/`.
 
 Manual targets:
 

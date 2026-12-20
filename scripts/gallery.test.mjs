@@ -102,3 +102,15 @@ test('motion can be reduced from the bilingual header without opening a menu', (
   assert.match(button, /Reduce motion/)
   assert.match(button, /hidden/)
 })
+
+test('the bilingual fork guide is reachable from the library and covers publication', () => {
+  const html = renderGallery([{ slug: 'demo', title: 'Demo' }])
+  assert.match(html, /href="#guia" data-en="Guide">Guía/)
+  const guide = html.match(/<section id="guia"[\s\S]*?<\/section>/)?.[0]
+  assert.ok(guide)
+  assert.match(guide, /href="https:\/\/github.com\/0vas\/slides\/fork"/)
+  assert.match(guide, /GitHub Actions/)
+  assert.match(guide, /Deploy Slides/)
+  assert.match(guide, /cp -R decks\/_template decks\/mi-deck/)
+  assert.match(guide, /make check DECK=mi-deck/)
+})

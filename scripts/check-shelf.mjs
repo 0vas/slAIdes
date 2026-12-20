@@ -120,12 +120,33 @@ try {
     }
     const start = Number(await page.innerText('#number'))
     for (let i = start + 1; i <= links.length; i++) await navigate('ArrowRight', i)
-    assert.ok(await page.isDisabled('#next'))
-    await navigate('ArrowRight', links.length)
+    assert.ok(await page.isEnabled('#next'))
+    await navigate('ArrowRight', 1)
+    await navigate('ArrowLeft', links.length)
     for (let i = links.length - 1; i >= 1; i--) await navigate('ArrowLeft', i)
-    assert.ok(await page.isDisabled('#prev'))
-    await navigate('ArrowLeft', 1)
-    await verifyShelf()
+    assert.ok(await page.isEnabled('#prev'))
+    await navigate('ArrowLeft', links.length)
+    await navigate('ArrowRight', 1)
+    // A wrap should animate one slot, never rewind through the whole library.
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.waitForFunction(() => !document.documentElement.hasAttribute('data-reduce-motion'))
+    for (const [button, expected] of [['#prev', links.length], ['#next', 1]]) {
+      const seen = await page.evaluate(async (button) => {
+        const number = () => Number(document.querySelector('#number').textContent)
+        const values = new Set([number()])
+        document.querySelector(button).click()
+        const start = performance.now()
+        do {
+          await new Promise(requestAnimationFrame)
+          values.add(number())
+        } while (performance.now() - start < 1000)
+        return [...values]
+      }, button)
+      assert.deepEqual(seen, [expected === 1 ? links.length : 1, expected])
+      await verifyShelf()
+    }
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.waitForFunction(() => document.documentElement.hasAttribute('data-reduce-motion'))
     const first = await page.innerText('#number')
     const shelf = await page.locator('#shelf').boundingBox()
     const y = shelf.y + shelf.height / 2
@@ -161,6 +182,7 @@ try {
     const mobile = await page.isVisible('#menu')
     if (mobile) await page.click('#menu')
     await page.locator('nav a[href="#proyecto"]').click({ trial: true })
+    await page.locator('nav a[href="#guia"]').click({ trial: true })
     if (mobile) await page.click('#menu')
     await page.locator('header .star').click({ trial: true })
     await page.click('#filter')
@@ -273,6 +295,20 @@ try {
   assert.ok(await page.locator('#demo-output').evaluate((el) => el.scrollHeight <= el.clientHeight))
   await page.fill('#demo-title', '')
   assert.ok(await page.textContent('#demo-output'))
+  await page.click('#proyecto a[href="#guia"]')
+  assert.ok(await page.isVisible('#guia details[open]'))
+  const repo = page.locator('#fork-path')
+  await repo.fill('octocat/slides-demo')
+  assert.equal(await page.getAttribute('#fork-pages', 'href'), 'https://github.com/octocat/slides-demo/settings/pages')
+  assert.match(await page.textContent('#guia pre'), /git clone https:\/\/github.com\/octocat\/slides-demo.git/)
+  await repo.fill('owner/repo; exit')
+  assert.equal(await page.getAttribute('#fork-pages', 'href'), null)
+  assert.doesNotMatch(await page.textContent('#guia pre'), /exit/)
+  await repo.fill('octocat/slides-demo')
+  for (const step of await page.locator('#guia details').all()) {
+    if (!(await step.evaluate((el) => el.open))) await step.locator('summary').click()
+    assert.ok(await step.locator('p').first().isVisible())
+  }
   await page.click('#nav a[href="#casos"]')
   assert.equal(await page.locator('.example').count(), 3)
   await page.locator('.case-tabs button').first().focus()
@@ -302,6 +338,10 @@ try {
   await page.click('#language')
   assert.equal(await page.getAttribute('html', 'lang'), 'en')
   assert.equal(await motion.getAttribute('aria-label'), 'Reduce motion')
+  assert.equal(await page.innerText('nav a[href="#guia"]'), 'Guide')
+  assert.equal(await repo.inputValue(), 'octocat/slides-demo')
+  assert.equal(await page.getAttribute('#fork-actions', 'href'), 'https://github.com/octocat/slides-demo/actions')
+
   assert.equal(await page.inputValue('#demo-title'), 'A custom cover')
   assert.equal(await page.getAttribute('header .star', 'href'), 'https://github.com/0vas/slides')
   assert.equal(await page.innerText('header .star .full'), 'Support the project for free')
@@ -339,7 +379,7 @@ try {
   console.log(
     'Verified',
     links.length,
-    'decks in ES/EN, VHS extraction, motion preferences, shareable filters, clipboard and fallback, cards, interactive cover, case selection, preview navigation and shelf at five sizes',
+    'decks in ES/EN, unique looping VHS cases, fork guide, VHS extraction, motion preferences, shareable filters, clipboard and fallback, cards, interactive cover, case selection, preview navigation and shelf at five sizes',
   )
 } finally {
   server.close()
