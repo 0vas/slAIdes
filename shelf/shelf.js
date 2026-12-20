@@ -112,12 +112,12 @@ function make(tag, className, text = '') {
   return el
 }
 
-function createTape(i, v) {
-  const { logo, stock, format, label: original, labelEn } = entries[i].dataset
+function createTape(entry, i) {
+  const { logo, stock, format, label: original, labelEn } = entry.dataset
   const label = local(original, labelEn)
   const box = make('div', 'tape')
   box.dataset.stock = stock
-  box.dataset.v = v
+  box.dataset.index = i
   const path = logo === 'slides' ? 'logo.svg' : `marks/${logo}.svg`
   box.style.setProperty('--mark', `url("${new URL('./_shelf/' + path, document.baseURI)}")`)
   const spine = make('div', 'face spine')
@@ -137,13 +137,10 @@ function createTape(i, v) {
   front.querySelector('.diagram').append(make('div', 'art'))
   box.append(spine, front)
   stage.append(box)
-  return { box, front, spine, v, lift: 0 }
+  return { box, front, lift: 0 }
 }
 
-let position = Math.max(
-  0,
-  entries.findIndex((el) => el.dataset.logo === 'githubcopilot'),
-)
+let position = Math.floor(count / 2)
 let target = position
 let shelfWidth, current, height, depth, pitch, width, active, drag, hover, frame, previous
 let tapes = []
@@ -164,12 +161,6 @@ function resize() {
   pitch = width + height * 0.03
   shelf.style.setProperty('--w', width + 'px')
   shelf.style.setProperty('--d', depth + 'px')
-  // Keep enough virtual copies for wide screens and short collections.
-  const total = count < 7 ? count : Math.max(3, Math.ceil((innerWidth + depth * 3) / (count * pitch))) * count
-  if (tapes.length !== total) {
-    stage.replaceChildren()
-    tapes = Array.from({ length: total }, (_, v) => createTape(v % count, v))
-  }
   draw(0)
 }
 
@@ -189,20 +180,19 @@ function select(index, direction) {
   } else old?.remove()
   $('#number').textContent = number(index)
   for (const [i, tick] of [...$('#ticks').children].entries()) tick.classList.toggle('active', i === index)
+  $('#prev').disabled = index === 0
+  $('#next').disabled = index === count - 1
   current = index
   clearTimeout(preloadTimer)
   preloadTimer = setTimeout(() => preload(entries[index]), 180)
 }
 
+function bounded(value) {
+  return Math.max(0, Math.min(count - 1, value))
+}
+
 function draw(dt) {
   if (shelf.hidden) return
-  if (count < 7) {
-    target = Math.max(0, Math.min(count - 1, target))
-    if (position < 0 || position > count - 1) {
-      position = Math.max(0, Math.min(count - 1, position))
-      velocity = 0
-    }
-  }
   // Exact critically damped spring. Retarget without losing momentum.
   const before = position
   if (reduced || drag?.moved) {
@@ -220,13 +210,14 @@ function draw(dt) {
       velocity = 0
     }
   }
-  const direction = Math.sign(position - before) || 1
-  if (!drag && Math.abs(position) > tapes.length * 4) {
-    const shift = Math.trunc(position / tapes.length) * tapes.length
-    position -= shift
-    target -= shift
+  // A fast flick can carry the spring beyond the first or last case.
+  if (position < 0 || position > count - 1) {
+    position = bounded(position)
+    velocity = 0
   }
-  const index = mod(Math.round(position), count)
+  const direction = Math.sign(position - before) || 1
+  const index = Math.round(position)
+  active = tapes[index]
   if (current !== index) select(index, direction)
 
   const follow = reduced ? 1 : 1 - Math.exp(-dt * 16)
@@ -236,9 +227,9 @@ function draw(dt) {
   const limit = shelfWidth / 2 + depth
   // The two rotating cases need extra clearance halfway through the swap.
   const clearance = height * 0.041 * Math.sin(position * Math.PI) ** 2
-  for (const tape of tapes) {
-    const { box, front, v } = tape
-    const r = count < 7 ? v - position : mod(v - position + tapes.length / 2, tapes.length) - tapes.length / 2
+  for (const [i, tape] of tapes.entries()) {
+    const { box, front } = tape
+    const r = i - position
     const distance = Math.abs(r)
     const phase = smooth(Math.min(1, distance))
     const spread = (depth - width + height * 0.068) / 2
@@ -248,7 +239,6 @@ function draw(dt) {
     const outside = Math.abs(x) > limit
     if (box.hidden !== outside) box.hidden = outside
     if (box.hidden) continue
-    if (v === mod(Math.round(position), tapes.length)) active = tape
     const open = (1 - phase) ** 2
     const lift = hover === box && distance > 0.5 ? 1 : 0
     tape.lift += (lift - tape.lift) * follow
@@ -288,8 +278,7 @@ let wheelTimer
 function step(amount) {
   if (count === 1) return
   clearTimeout(wheelTimer)
-  target = Math.round(target) + amount
-  if (count < 7 && amount) target = mod(target, count)
+  target = bounded(Math.round(target) + amount)
   clearHover()
 }
 
@@ -560,7 +549,8 @@ shelf.addEventListener(
     if (!delta || (!event.shiftKey && Math.abs(delta) < Math.abs(event.deltaY))) return
     event.preventDefault()
     clearHover()
-    target += Math.max(-1.4, Math.min(1.4, (delta * (event.deltaMode ? 16 : 1)) / Math.max(156, pitch * 2)))
+    const offset = (delta * (event.deltaMode ? 16 : 1)) / Math.max(156, pitch * 2)
+    target = bounded(target + Math.max(-1.4, Math.min(1.4, offset)))
     clearTimeout(wheelTimer)
     wheelTimer = setTimeout(() => step(0), 105)
   },
@@ -600,7 +590,7 @@ shelf.onpointermove = (event) => {
       drag.speed = 0.55 * drag.speed + (0.45 * (drag.lastX - event.clientX) * 1000) / (dt * pitch)
       drag.time = event.timeStamp
       drag.lastX = event.clientX
-      target = drag.start - dx / pitch
+      target = bounded(drag.start - dx / pitch)
       clearHover()
     }
     return
@@ -626,14 +616,12 @@ shelf.onpointerup = (event) => {
   if (moved) {
     position = target
     velocity = reduced || event.timeStamp - time > 80 ? 0 : Math.max(-10, Math.min(10, speed))
-    target = Math.round(position + velocity * 0.095)
+    target = bounded(Math.round(position + velocity * 0.095))
     return clearHover()
   }
   if (!box) return step(0)
   if (box === active.box) return openDetail()
-  const total = tapes.length
-  const delta = mod(Number(box.dataset.v) - position + total / 2, total) - total / 2
-  target = count < 7 ? Number(box.dataset.v) : Math.round(position + delta)
+  target = Number(box.dataset.index)
   clearHover()
 }
 
@@ -705,10 +693,12 @@ function renderCatalog() {
   velocity = aimX = aimY = tiltX = tiltY = 0
   shelf.classList.remove('pointing')
   shelf.hidden = $('.controls').hidden = $('h1').hidden = $('#tagline').hidden = !count || cardMode
+  stage.replaceChildren()
+  tapes = shelf.hidden ? [] : entries.map(createTape)
   if (shelf.hidden) return
-  position = target = Math.max(0, entries.indexOf(focusedEntry))
+  const focusedIndex = entries.indexOf(focusedEntry)
+  position = target = focusedIndex < 0 ? Math.floor(count / 2) : focusedIndex
   current = null
-  tapes = []
   caption.replaceChildren()
   $('#total').textContent = String(count).padStart(2, '0')
   $('.arrows').hidden = count === 1

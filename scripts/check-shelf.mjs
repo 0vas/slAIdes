@@ -22,6 +22,17 @@ try {
   assert.equal(await page.locator('#intro').count(), 0)
   const links = await page.locator('.entry').evaluateAll((items) => items.map((item) => item.href))
   assert.ok(links.length)
+  async function verifyShelf() {
+    const labels = await page.locator('.entry:not([hidden])').evaluateAll((items) => {
+      const field = document.documentElement.lang === 'en' ? 'labelEn' : 'label'
+      return items.map((item) => item.dataset[field])
+    })
+    const tapes = page.locator('#stage .tape')
+    assert.equal(await tapes.count(), labels.length, 'One VHS per available deck')
+    assert.deepEqual(await tapes.locator('.spine .label').allTextContents(), labels)
+  }
+  await verifyShelf()
+  assert.equal(Number(await page.innerText('#number')), Math.floor(links.length / 2) + 1)
   for (const mark of await page
     .locator('.entry')
     .evaluateAll((items) => items.map((item) => item.dataset.logo))) {
@@ -101,16 +112,21 @@ try {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.reload()
   assert.equal(await page.locator('#terrain').evaluate((el) => el.getAnimations({ subtree: true }).length), 0)
-  const first = await page.locator('#number').innerText()
-  for (let i = 0; i < links.length && links.length > 1; i++) {
-    await page.keyboard.press('ArrowRight')
-    await page.waitForFunction(
-      (expected) => Number(document.querySelector('#number').textContent) === expected,
-      ((Number(first) + i) % links.length) + 1,
-    )
-  }
-  assert.equal(await page.locator('#number').innerText(), first)
   if (links.length > 1) {
+    async function navigate(key, expected) {
+      await page.keyboard.press(key)
+      await page.evaluate(() => new Promise(requestAnimationFrame))
+      assert.equal(Number(await page.innerText('#number')), expected)
+    }
+    const start = Number(await page.innerText('#number'))
+    for (let i = start + 1; i <= links.length; i++) await navigate('ArrowRight', i)
+    assert.ok(await page.isDisabled('#next'))
+    await navigate('ArrowRight', links.length)
+    for (let i = links.length - 1; i >= 1; i--) await navigate('ArrowLeft', i)
+    assert.ok(await page.isDisabled('#prev'))
+    await navigate('ArrowLeft', 1)
+    await verifyShelf()
+    const first = await page.innerText('#number')
     const shelf = await page.locator('#shelf').boundingBox()
     const y = shelf.y + shelf.height / 2
     await page.mouse.move(720, y)
@@ -139,6 +155,7 @@ try {
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       'Overflow at ' + width,
     )
+    await verifyShelf()
     assert.ok(await motion.isVisible())
     assert.equal(await motion.getAttribute('aria-pressed'), 'true')
     const mobile = await page.isVisible('#menu')
@@ -205,6 +222,7 @@ try {
   await shared.close()
   await page.click('#vhs')
   assert.equal(Number(await page.innerText('#total')), expected.length)
+  await verifyShelf()
   await page.click('#caption')
   assert.ok(expected.includes(await page.locator('.details a').evaluate((el) => el.href)))
   await page.click('#copy-link')
@@ -216,6 +234,7 @@ try {
   await page.click('#close')
   await page.fill('#query', 'no-such-deck-in-this-collection')
   assert.ok(await page.isVisible('#empty'))
+  await verifyShelf()
   await page.click('#clear')
   assert.equal(Number(await page.innerText('#total')), links.length)
   await page.click('#grid')
