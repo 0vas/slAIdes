@@ -124,7 +124,8 @@ test('the AI walkthrough ships editable bilingual prompts that follow the reposi
   const html = renderGallery([{ slug: 'demo', title: 'Demo' }])
   assert.match(html, /href="#agentes"/)
   assert.match(html, /id="sample-player"/)
-  assert.match(html, /id="copy-prompt"/)
+  assert.equal(html.match(/class="star copy-prompt"/g)?.length, 3)
+  assert.match(html, /class="guide-steps agent-notes"/)
   const prompts = [...html.matchAll(/<textarea data-prompt="(\w+)" lang="(es|en)"[^>]*>([\s\S]*?)<\/textarea>/g)]
   assert.equal(prompts.length, 10)
   for (const lang of ['es', 'en']) {

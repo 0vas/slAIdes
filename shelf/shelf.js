@@ -867,25 +867,30 @@ $('#fork-personalize').hidden = false
 forkPath.addEventListener('input', updateForkGuide)
 
 // Keep the reading order intact. Wide screens share one pinned illustration.
-const forkSteps = [...document.querySelectorAll('.guide-steps li')]
+const forkSteps = [...document.querySelectorAll('#guia li')]
 const forkDemo = $('#guia .story > div > .fork-demo')
 const scenes = [...document.querySelectorAll('.fork-scene')]
 const inlineGuide = matchMedia('(max-width: 850px), (max-height: 710px)')
 let guideFrame
 function trackGuide() {
   guideFrame = null
+  const index = trackSteps(forkSteps)
+  scenes.forEach((scene, i) => { scene.hidden = !inlineGuide.matches && i !== index })
+  syncAgentGuide()
+}
+function trackSteps(items) {
   const line = Math.min(innerHeight * 0.32, 310)
-  const tops = forkSteps.map(step => step.getBoundingClientRect().top)
+  const tops = items.map(step => step.getBoundingClientRect().top)
   const active = Math.max(0, tops.findLastIndex(top => top <= line))
-  forkSteps.forEach((step, i) => {
+  items.forEach((step, i) => {
     if (i === active) step.setAttribute('aria-current', 'step')
     else step.removeAttribute('aria-current')
     if (i + 1 < tops.length) {
       const fraction = (line - tops[i]) / (tops[i + 1] - tops[i])
       step.style.setProperty('--fill', Math.round(100 * Math.max(0, Math.min(1, fraction))) + '%')
     }
-    scenes[i].hidden = !inlineGuide.matches && i !== active
   })
+  return active
 }
 function scheduleGuide() {
   guideFrame ??= requestAnimationFrame(trackGuide)
@@ -926,67 +931,61 @@ const samplePages = [...document.querySelectorAll('.sample-page')]
 function showSample(index) {
   sampleIndex = mod(index, samplePages.length)
   const kind = kinds[kindIndex].dataset.kind
+  $('#agentes').dataset.example = kind
   $('#sample-player').dataset.example = kind
+  const artKey = ['prepare', kind, 'review'][sampleIndex]
+  for (const art of document.querySelectorAll('.slide-art')) {
+    art.classList.toggle('selected', art.dataset.art === artKey)
+  }
   const [tag, title, question, ...points] = examplesByKind[kind][language]
   document.querySelectorAll('.sample-tag').forEach(el => (el.textContent = tag))
   $('.sample-title').textContent = title
   $('.sample-question').textContent = question
   $('.sample-takeaway').textContent = points.pop()
   document.querySelectorAll('.sample-process b').forEach((el, i) => (el.textContent = points[i]))
-  samplePages.forEach((page, i) => (page.hidden = i !== sampleIndex))
+  samplePages.forEach((page, i) => (page.hidden = !inlineGuide.matches && i !== sampleIndex))
   $('#sample-count').textContent = number(sampleIndex) + ' / 03'
 }
 $('#sample-prev').onclick = () => showSample(sampleIndex - 1)
 $('#sample-next').onclick = () => showSample(sampleIndex + 1)
 
-// Each example and language owns a textarea, so switching keeps local edits.
+// Keep scroll state separate from the editors. Scrolling never replaces a draft.
 const steps = [...document.querySelectorAll('.agent-steps button')]
+const agentSteps = [...document.querySelectorAll('.agent-notes li')]
 const kinds = [...document.querySelectorAll('.prompt-kinds button')]
-const prompts = [...document.querySelectorAll('[data-prompt]')]
-const copyPrompt = $('#copy-prompt')
-const resetPrompt = $('#prompt-reset')
-const nextPrompt = $('#prompt-next')
-let stepIndex = 0
 let kindIndex = 0
-let promptField, feedbackTimer
+let activeStep = -1
 
-function resetFeedback() {
-  clearTimeout(feedbackTimer)
-  $('#copy-help').hidden = true
-  copyPrompt.querySelector('span').textContent = local('Copiar prompt', 'Copy prompt')
-  copyPrompt.disabled = !promptField.value.trim()
-  resetPrompt.disabled = promptField.value === promptField.defaultValue
+function syncAgentGuide() {
+  const index = trackSteps(agentSteps)
+  if (index === activeStep) return
+  activeStep = index
+  steps.forEach((button, i) => button.setAttribute('aria-pressed', i === index))
+  showSample(index)
 }
 
-function showPrompt() {
-  const stage = steps[stepIndex].getAttribute('aria-controls')
-  steps.forEach((button, i) => {
-    button.setAttribute('aria-pressed', i === stepIndex)
-    document.getElementById(button.getAttribute('aria-controls')).hidden = i !== stepIndex
+function layoutSamples() {
+  $('#sample-player').hidden = inlineGuide.matches
+  samplePages.forEach((page, i) => {
+    const frame = agentSteps[i].querySelector('.sample-frame')
+    frame.hidden = !inlineGuide.matches
+    const host = inlineGuide.matches ? frame : $('#sample-player .sample-frame')
+    if (page.parentNode !== host) host.append(page)
   })
-  $('.prompt-kinds').hidden = stage !== 'create'
-  kinds.forEach((button, i) => button.setAttribute('aria-pressed', i === kindIndex))
-  const key = stage === 'create' ? kinds[kindIndex].dataset.kind : stage
-  for (const art of document.querySelectorAll('.slide-art')) {
-    art.classList.toggle('selected', art.dataset.art === key)
-  }
-  for (const field of prompts) {
-    field.hidden = field.dataset.prompt !== key || field.lang !== language
-    if (!field.hidden) promptField = field
-  }
-  nextPrompt.textContent = stage === 'review'
-    ? local('Volver al inicio ↑', 'Start over ↑')
-    : local('Siguiente →', 'Next →')
   showSample(sampleIndex)
-  resetFeedback()
+  scheduleGuide()
+}
+inlineGuide.addEventListener('change', layoutSamples)
+new ResizeObserver(scheduleGuide).observe($('.agent-notes'))
+
+function goToStep(i) {
+  agentSteps[i].focus({ preventScroll: true })
+  agentSteps[i].scrollIntoView({ block: 'start' })
 }
 
 function bindChoices(buttons, change) {
   buttons.forEach((button, i) => {
-    button.onclick = () => {
-      change(i)
-      showPrompt()
-    }
+    button.onclick = () => change(i)
     button.onkeydown = (event) => {
       if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return
       event.preventDefault()
@@ -997,42 +996,74 @@ function bindChoices(buttons, change) {
     }
   })
 }
-bindChoices(steps, (i) => {
-  stepIndex = i
-  sampleIndex = i
+bindChoices(steps, goToStep)
+bindChoices(kinds, i => {
+  kindIndex = i
+  showPrompt()
 })
-bindChoices(kinds, (i) => (kindIndex = i))
-$('.agent-steps').hidden = $('.prompt-actions').hidden = resetPrompt.hidden = false
-for (const field of prompts) field.addEventListener('input', resetFeedback)
-resetPrompt.onclick = () => {
-  promptField.value = promptField.defaultValue
-  promptField.scrollTop = 0
-  promptField.focus({ preventScroll: true })
-  resetFeedback()
-}
-nextPrompt.onclick = () => {
-  const next = steps[(stepIndex + 1) % steps.length]
-  next.click()
-  next.focus({ preventScroll: true })
-  if ($('.agent-steps').getBoundingClientRect().top < $('header').offsetHeight)
-    $('.agent-steps').scrollIntoView({ block: 'start' })
-}
-copyPrompt.onclick = async () => {
-  const field = promptField
-  const text = field.value
-  try {
-    await navigator.clipboard.writeText(text)
-    if (field !== promptField || field.value !== text) return
-    copyPrompt.querySelector('span').textContent = local('Copiado', 'Copied')
-    clearTimeout(feedbackTimer)
-    feedbackTimer = setTimeout(resetFeedback, 2200)
-  } catch {
-    if (field !== promptField || field.value !== text) return
+$('.agent-steps').hidden = $('.prompt-kinds').hidden = false
+
+function createPromptEditor(step, index) {
+  const fields = [...step.querySelectorAll('[data-prompt]')]
+  const copy = step.querySelector('.copy-prompt')
+  const reset = step.querySelector('.prompt-reset')
+  const next = step.querySelector('[data-next]')
+  const help = step.querySelector('.copy-help')
+  let field, timer
+
+  function clearFeedback() {
+    clearTimeout(timer)
+    help.hidden = true
+    copy.querySelector('span').textContent = local('Copiar prompt', 'Copy prompt')
+    copy.disabled = !field.value.trim()
+    reset.disabled = field.value === field.defaultValue
+  }
+  step.tabIndex = -1
+  step.querySelector('.prompt-actions').hidden = reset.hidden = false
+  next.onclick = () => goToStep((index + 1) % agentSteps.length)
+  for (const input of fields) input.addEventListener('input', clearFeedback)
+  reset.onclick = () => {
+    field.value = field.defaultValue
+    field.scrollTop = 0
     field.focus({ preventScroll: true })
-    field.select()
-    $('#copy-help').hidden = false
+    clearFeedback()
+  }
+  copy.onclick = async () => {
+    const input = field
+    const text = input.value
+    try {
+      await navigator.clipboard.writeText(text)
+      if (input !== field || input.value !== text) return
+      copy.querySelector('span').textContent = local('Copiado', 'Copied')
+      clearTimeout(timer)
+      timer = setTimeout(clearFeedback, 2200)
+    } catch {
+      if (input !== field || input.value !== text) return
+      input.focus({ preventScroll: true })
+      input.select()
+      help.hidden = false
+    }
+  }
+  return () => {
+    const key = step.id === 'create' ? kinds[kindIndex].dataset.kind : step.id
+    for (const input of fields) {
+      input.hidden = input.dataset.prompt !== key || input.lang !== language
+      if (!input.hidden) field = input
+    }
+    next.textContent = step.id === 'review'
+      ? local('Volver al inicio ↑', 'Start over ↑')
+      : local('Siguiente →', 'Next →')
+    clearFeedback()
   }
 }
+
+const editors = agentSteps.map(createPromptEditor)
+function showPrompt() {
+  kinds.forEach((button, i) => button.setAttribute('aria-pressed', i === kindIndex))
+  editors.forEach(update => update())
+  showSample(sampleIndex)
+}
+layoutSamples()
 
 // The editor reflects plain text only. No user-authored HTML is evaluated.
 let titleEdited = false

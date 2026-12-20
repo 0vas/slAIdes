@@ -248,11 +248,6 @@ git push origin main</code></pre>
             <button type="button" aria-controls="create" aria-pressed="false"><b>02</b><span data-en="Create">Crea</span></button>
             <button type="button" aria-controls="review" aria-pressed="false"><b>03</b><span data-en="Review">Revisa</span></button>
           </div>
-          <div class="prompt-kinds" role="group" aria-label="Ejemplos de prompts" data-en-aria-label="Sample prompts" hidden>
-            <button data-kind="talk" aria-pressed="true" data-en="Talk">Charla</button>
-            <button data-kind="workshop" aria-pressed="false" data-en="Workshop">Taller</button>
-            <button data-kind="proposal" aria-pressed="false" data-en="Proposal">Propuesta</button>
-          </div>
           <div id="sample-player" role="group" aria-label="Ejemplo ilustrativo del deck" data-en-aria-label="Illustrative deck example" data-example="talk">
             <div class="sample-frame" aria-live="polite">
               <div class="sample-page">
@@ -283,75 +278,75 @@ git push origin main</code></pre>
               <button type="button" id="sample-next" aria-label="Siguiente del ejemplo" data-en-aria-label="Next sample slide">→</button>
             </div>
           </div>
-          <div class="agent-notes">
-            <div id="prepare">
-              <h3 data-en="Open your fork in the agent">Abre tu fork en el agente</h3>
-              <p><span data-en="Clone your">Clona tu</span> <a href="#guia" data-en="fork">fork</a> <span data-en="and run npm ci from its root. Update data/speaker/ with your profile. Open the folder in an agent that can edit files and run commands.">y ejecuta npm ci en la raíz. Actualiza tu perfil en data/speaker/. Abre la carpeta en un agente que pueda editar archivos y ejecutar comandos.</span></p>
-              <p><a href="https://github.com/0vas/slides/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a> <span data-en="defines what a deck must include. The">define qué debe incluir el deck. Las</span> <a href="https://github.com/0vas/slides/tree/main/.agents/skills" target="_blank" rel="noopener noreferrer">skills</a> <span data-en="guide each step. If the agent misses them, ask it to read the SKILL.md files directly.">guían cada paso. Si el agente no las detecta, pídele que lea los archivos SKILL.md.</span></p>
-            </div>
-            <div id="create">
-              <h3 data-en="Make the example your own">Adapta el ejemplo a tu tema</h3>
-              <p data-en="Pick a format and edit the topic, audience, duration and goal. Paste the prompt into the same conversation and answer any questions before the agent creates files.">Elige un formato y cambia el tema, la audiencia, la duración y el objetivo. Pega el prompt en la misma conversación y responde las preguntas antes de que el agente cree archivos.</p>
-              <p><span data-en="slide-spec-triage checks for missing details. The agent saves the plan in">slide-spec-triage detecta datos pendientes. El agente guarda el plan en</span> <a href="https://github.com/0vas/slides/blob/main/docs/deck-brief-template.md" target="_blank" rel="noopener noreferrer">deck.brief.md</a> <span data-en="and uses slide-deck-generator to build slides.md.">y usa slide-deck-generator para crear slides.md.</span></p>
-            </div>
-            <div id="review">
-              <h3 data-en="Check the result before publishing">Comprueba el resultado</h3>
-              <p data-en="Ask the agent to run slide-visual-qa and share a local preview. Open it, try the navigation and check your speaker profile and the closing invitation.">Pide al agente que use slide-visual-qa y comparta la vista previa local. Ábrelo, prueba la navegación y comprueba tu perfil y la invitación del cierre.</p>
-              <p><span data-en="Once you approve the result, commit your changes and push to main in your fork.">Cuando estés conforme, guarda los cambios en un commit y haz push a main en tu fork.</span> <a href="#guia" data-en="See how to publish ↑">Ver cómo publicar ↑</a></p>
-            </div>
-          </div>
         </div>
-        <div class="prompt-studio">
-          <div class="agent-flow" aria-hidden="true">
-            <svg viewBox="0 0 540 136" fill="none">
-              <defs>
-                <linearGradient id="cover-ink" x2="1" y2="1"><stop stop-color="#f682ae"/><stop offset=".48" stop-color="#ab1959"/><stop offset="1" stop-color="#390521"/></linearGradient>
-                <path id="flow-lines" d="M162 42H181C206 42 201 68 223 68H249M162 94H181C206 94 201 68 223 68M295 68H372"/>
-              </defs>
-              <use href="#flow-lines" stroke="#f49bbe" stroke-opacity=".38" stroke-width="2"/>
-              <use href="#flow-lines" class="pulse" stroke="#ffdfee" stroke-linecap="round" stroke-width="3" stroke-dasharray="14 100" stroke-dashoffset="-92"/>
-              <g stroke="#f4b7d0" stroke-opacity=".38" fill="#271928">
-                <rect x="24" y="24" width="138" height="36" rx="10"/><rect x="24" y="76" width="138" height="36" rx="10"/>
-                <rect x="241" y="39" width="58" height="58" rx="16" fill="#310f27"/>
-              </g>
-              <g stroke="#ffbada" stroke-width="1.6" stroke-linejoin="round">
-                <path d="M39 33h8l5 5v13H39ZM47 33v6h5M42 43h7M42 47h5"/>
-                <path d="m43 89-5 5 5 5m7-10 5 5-5 5m-2-13-3 16"/>
-              </g>
-              <g fill="#fff3fa" font-family="ui-monospace,monospace" font-size="16"><text x="64" y="48">AGENTS.md</text><text x="64" y="100">SKILL.md</text></g>
-              <image href="./_shelf/logo.svg" x="253" y="51" width="34" height="34"/>
-              <g class="mini-deck" stroke="#ffd7ed" stroke-opacity=".5">
-                <rect x="369" y="27" width="136" height="78" rx="8" fill="#4a214a" transform="rotate(10 437 66)"/>
-                <rect x="360" y="29" width="136" height="78" rx="8" fill="#892051" transform="rotate(4 428 68)"/>
-                <g transform="rotate(-4 420 70)">
-                  <rect x="351" y="31" width="136" height="78" rx="8" fill="url(#cover-ink)"/>
-                  <path d="M366 61h40M366 69h29" stroke="#fff" stroke-opacity=".98" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M366 81h24" stroke-width="2"/>
-                  <g class="slide-art" data-art="prepare" stroke="white" stroke-width="2" fill="none"><path d="M432 50h24l11 11v28h-35zM456 50v12h11M439 70h20m-20 8h13"/></g>
-                  <g class="slide-art" data-art="workshop" fill="#ffecfa"><path d="M430 57h18v25h18" stroke="white" stroke-width="2"/><circle cx="430" cy="57" r="6"/><circle cx="448" cy="70" r="6"/><circle cx="466" cy="82" r="6"/></g>
-                  <g class="slide-art" data-art="proposal" fill="#ffecfa"><path d="M448 51a19 19 0 1 0 19 19h-19Z"/><path opacity=".55" d="M452 47v19h19a19 19 0 0 0-19-19Z"/></g>
-                  <g class="slide-art" data-art="review" stroke="#fff" stroke-width="3"><circle cx="449" cy="69" r="19"/><path d="m439 69 7 7 13-15" stroke-linecap="round"/></g>
-                  <g class="slide-art" data-art="talk" fill="#ffecfa"><rect x="426" y="74" width="9" height="14" rx="2" opacity=".5"/><rect x="442" y="63" width="9" height="25" rx="2" opacity=".75"/><rect x="458" y="50" width="9" height="38" rx="2"/></g>
-                </g>
-              </g>
-            </svg>
-          </div>
-          <div class="prompt-body">
-            <div class="prompt-label">
-              <strong data-en="Editable prompt">Prompt editable</strong>
-              <button id="prompt-reset" data-en="Reset" hidden>Restaurar</button>
+        <ol class="guide-steps agent-notes">
+          <li id="prepare">
+            <h3><b>01</b><span data-en="Open your fork in the agent">Abre tu fork en el agente</span></h3>
+            <p><span data-en="Clone your">Clona tu</span> <a href="#guia" data-en="fork">fork</a> <span data-en="and run npm ci from its root. Update data/speaker/ with your profile. Open the folder in an agent that can edit files and run commands.">y ejecuta npm ci en la raíz. Actualiza tu perfil en data/speaker/. Abre la carpeta en un agente que pueda editar archivos y ejecutar comandos.</span></p>
+            <p><a href="https://github.com/0vas/slides/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a> <span data-en="defines what a deck must include. The">define qué debe incluir el deck. Las</span> <a href="https://github.com/0vas/slides/tree/main/.agents/skills" target="_blank" rel="noopener noreferrer">skills</a> <span data-en="guide each step. If the agent misses them, ask it to read the SKILL.md files directly.">guían cada paso. Si el agente no las detecta, pídele que lea los archivos SKILL.md.</span></p>
+            <div class="sample-frame" hidden></div>
+            <div class="prompt-studio">
+              <div class="agent-flow" aria-hidden="true">
+                <svg viewBox="0 0 540 136" fill="none">
+                  <defs>
+                    <linearGradient id="cover-ink" x2="1" y2="1"><stop stop-color="#f682ae"/><stop offset=".48" stop-color="#ab1959"/><stop offset="1" stop-color="#390521"/></linearGradient>
+                  <path id="flow-lines" d="M162 42H181C206 42 201 68 223 68H249M162 94H181C206 94 201 68 223 68M295 68H372"/>
+                  </defs>
+                  <use href="#flow-lines" stroke="#f49bbe" stroke-opacity=".38" stroke-width="2"/>
+                  <use href="#flow-lines" class="pulse" stroke="#ffdfee" stroke-linecap="round" stroke-width="3" stroke-dasharray="14 100" stroke-dashoffset="-92"/>
+                  <g stroke="#f4b7d0" stroke-opacity=".38" fill="#271928">
+                    <rect x="24" y="24" width="138" height="36" rx="10"/><rect x="24" y="76" width="138" height="36" rx="10"/>
+                    <rect x="241" y="39" width="58" height="58" rx="16" fill="#310f27"/>
+                  </g>
+                  <g stroke="#ffbada" stroke-width="1.6" stroke-linejoin="round">
+                  <path d="M39 33h8l5 5v13H39ZM47 33v6h5M42 43h7M42 47h5"/>
+                  <path d="m43 89-5 5 5 5m7-10 5 5-5 5m-2-13-3 16"/>
+                  </g>
+                  <g fill="#fff3fa" font-family="ui-monospace,monospace" font-size="16"><text x="64" y="48">AGENTS.md</text><text x="64" y="100">SKILL.md</text></g>
+                  <image href="./_shelf/logo.svg" x="253" y="51" width="34" height="34"/>
+                  <g class="mini-deck" stroke="#ffd7ed" stroke-opacity=".5">
+                    <rect x="369" y="27" width="136" height="78" rx="8" fill="#4a214a" transform="rotate(10 437 66)"/>
+                    <rect x="360" y="29" width="136" height="78" rx="8" fill="#892051" transform="rotate(4 428 68)"/>
+                    <g transform="rotate(-4 420 70)">
+                      <rect x="351" y="31" width="136" height="78" rx="8" fill="url(#cover-ink)"/>
+                    <path d="M366 61h40M366 69h29" stroke="#fff" stroke-opacity=".98" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M366 81h24" stroke-width="2"/>
+                      <g class="slide-art" data-art="prepare" stroke="white" stroke-width="2" fill="none"><path d="M432 50h24l11 11v28h-35zM456 50v12h11M439 70h20m-20 8h13"/></g>
+                      <g class="slide-art" data-art="workshop" fill="#ffecfa"><path d="M430 57h18v25h18" stroke="white" stroke-width="2"/><circle cx="430" cy="57" r="6"/><circle cx="448" cy="70" r="6"/><circle cx="466" cy="82" r="6"/></g>
+                      <g class="slide-art" data-art="proposal" fill="#ffecfa"><path d="M448 51a19 19 0 1 0 19 19h-19Z"/><path opacity=".55" d="M452 47v19h19a19 19 0 0 0-19-19Z"/></g>
+                      <g class="slide-art" data-art="review" stroke="#fff" stroke-width="3"><circle cx="449" cy="69" r="19"/><path d="m439 69 7 7 13-15" stroke-linecap="round"/></g>
+                      <g class="slide-art" data-art="talk" fill="#ffecfa"><rect x="426" y="74" width="9" height="14" rx="2" opacity=".5"/><rect x="442" y="63" width="9" height="25" rx="2" opacity=".75"/><rect x="458" y="50" width="9" height="38" rx="2"/></g>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+              {{prepareEditor}}
             </div>
-            {{prompts}}
-            <div class="prompt-actions" hidden>
-              <button id="copy-prompt" class="star">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg>
-                <span aria-live="polite" data-en="Copy prompt">Copiar prompt</span>
-              </button>
-              <button id="prompt-next" class="text-link"></button>
+          </li>
+          <li id="create">
+            <h3><b>02</b><span data-en="Make the example your own">Adapta el ejemplo a tu tema</span></h3>
+            <p data-en="Pick a format and edit the topic, audience, duration and goal. Paste the prompt into the same conversation and answer any questions before the agent creates files.">Elige un formato y cambia el tema, la audiencia, la duración y el objetivo. Pega el prompt en la misma conversación y responde las preguntas antes de que el agente cree archivos.</p>
+            <p><span data-en="slide-spec-triage checks for missing details. The agent saves the plan in">slide-spec-triage detecta datos pendientes. El agente guarda el plan en</span> <a href="https://github.com/0vas/slides/blob/main/docs/deck-brief-template.md" target="_blank" rel="noopener noreferrer">deck.brief.md</a> <span data-en="and uses slide-deck-generator to build slides.md.">y usa slide-deck-generator para crear slides.md.</span></p>
+            <div class="prompt-kinds" role="group" aria-label="Ejemplos de prompts" data-en-aria-label="Sample prompts" hidden>
+              <button data-kind="talk" aria-pressed="true" data-en="Talk">Charla</button>
+              <button data-kind="workshop" aria-pressed="false" data-en="Workshop">Taller</button>
+              <button data-kind="proposal" aria-pressed="false" data-en="Proposal">Propuesta</button>
             </div>
-            <p id="copy-help" role="status" hidden data-en="Text selected. Use your device’s Copy command.">Texto seleccionado. Usa la opción Copiar de tu dispositivo.</p>
-          </div>
-        </div>
+            <div class="sample-frame" hidden></div>
+            <div class="prompt-studio">
+              {{createEditor}}
+            </div>
+          </li>
+          <li id="review">
+            <h3><b>03</b><span data-en="Check the result before publishing">Comprueba el resultado</span></h3>
+            <p data-en="Ask the agent to run slide-visual-qa and share a local preview. Open it, try the navigation and check your speaker profile and the closing invitation.">Pide al agente que use slide-visual-qa y comparta la vista previa local. Ábrelo, prueba la navegación y comprueba tu perfil y la invitación del cierre.</p>
+            <p><span data-en="Once you approve the result, commit your changes and push to main in your fork.">Cuando estés conforme, guarda los cambios en un commit y haz push a main en tu fork.</span> <a href="#guia" data-en="See how to publish ↑">Ver cómo publicar ↑</a></p>
+            <div class="sample-frame" hidden></div>
+            <div class="prompt-studio">
+              {{reviewEditor}}
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
   </main>

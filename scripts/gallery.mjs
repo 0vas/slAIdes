@@ -90,6 +90,30 @@ function options(name, values) {
     .join('')
 }
 
+function renderEditor(keys) {
+  const fields = keys.flatMap(key =>
+    Object.entries(agentPrompts[key]).map(([lang, prompt]) => {
+      const label = lang === 'es' ? 'Prompt editable' : 'Editable prompt'
+      return `<textarea data-prompt="${key}" lang="${lang}" aria-label="${label}" rows="9" spellcheck="false">${escapeHtml(prompt)}</textarea>`
+    }),
+  ).join('\n')
+  return `<div class="prompt-body">
+            <div class="prompt-label">
+              <strong data-en="Editable prompt">Prompt editable</strong>
+              <button class="prompt-reset" data-en="Reset" hidden>Restaurar</button>
+            </div>
+            ${fields}
+            <div class="prompt-actions" hidden>
+              <button class="star copy-prompt">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg>
+                <span aria-live="polite" data-en="Copy prompt">Copiar prompt</span>
+              </button>
+              <button data-next class="text-link"></button>
+            </div>
+            <p class="copy-help" role="status" hidden data-en="Text selected. Use your device’s Copy command.">Texto seleccionado. Usa la opción Copiar de tu dispositivo.</p>
+          </div>`
+}
+
 export function renderGallery(entries) {
   const template = readFileSync(new URL('./gallery.html', import.meta.url), 'utf8')
   const topics = []
@@ -120,14 +144,10 @@ export function renderGallery(entries) {
       <div class="case-copy"><h3${translation(en.title)}>${title}</h3><p${translation(en.description)}>${description}</p><span${translation(deck ? 'Preview deck ↗' : 'View source ↗')}>${deck ? 'Ver presentación' : 'Ver código'} ↗</span></div>
     </a>`
   })
-  const prompts = Object.entries(agentPrompts).flatMap(([key, texts]) =>
-    Object.entries(texts).map(([lang, prompt]) => {
-      const label = lang === 'es' ? 'Prompt editable' : 'Editable prompt'
-      return `<textarea data-prompt="${key}" lang="${lang}" aria-label="${label}" rows="9" spellcheck="false">${escapeHtml(prompt)}</textarea>`
-    }),
-  )
   const sections = {
-    prompts: prompts.join('\n'),
+    prepareEditor: renderEditor(['prepare']),
+    createEditor: renderEditor(['talk', 'workshop', 'proposal']),
+    reviewEditor: renderEditor(['review']),
     links: links.join('\n'),
     tabs: tabs.join(''),
     examples: cases.join('\n'),
