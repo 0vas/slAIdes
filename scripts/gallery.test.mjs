@@ -144,3 +144,13 @@ test('the AI walkthrough ships editable bilingual prompts that follow the reposi
     }
   }
 })
+
+test('slAIdes connects the shelf, the library and the bilingual agent walkthrough', () => {
+  const html = renderGallery([{ slug: 'demo', title: 'Demo', description: 'Demo' }])
+  assert.ok(html.includes('slAIdes — Deck library'))
+  assert.ok(html.includes('slAIdes — Biblioteca de presentaciones'))
+  assert.equal(html.match(/<b class="wordmark">sl<i>AI<\/i>des<\/b>/g)?.length, 4)
+  assert.match(html, /id="crear"[\s\S]*?href="#agentes"/)
+  assert.match(html, /href="#crear" data-en="Create with AI"/)
+  assert.match(html, /id="open-library" href="#catalogo"/)
+})

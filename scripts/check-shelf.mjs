@@ -289,6 +289,13 @@ try {
     await verifyPreview(i)
     await page.click('#close')
   }
+  await page.click('#nav a[href="#crear"]')
+  await page.click('#open-library')
+  assert.ok(await page.isVisible('.library-heading'))
+  assert.equal(await page.getAttribute('#grid', 'aria-pressed'), 'true')
+  await page.click('.library-heading a')
+  await page.click('#crear a[href="#agentes"]')
+  assert.equal(new URL(page.url()).hash, '#agentes')
   await page.click('#nav a[href="#proyecto"]')
   const sampleTitle = 'Pruebas de CI <sin HTML>'
   await page.fill('#demo-title', sampleTitle)
@@ -342,6 +349,9 @@ try {
   }
   async function verifyLocale(lang) {
     assert.equal(await page.getAttribute('html', 'lang'), lang)
+    assert.ok((await page.title()).startsWith('slAIdes — '))
+    assert.equal(await page.textContent('.brand'), 'slAIdes')
+    assert.equal(await page.innerText('#create-heading'), lang === 'en' ? 'From idea\nto deck.' : 'De una idea\na un deck.')
     assert.equal(await page.innerText('#language span'), lang.toUpperCase())
     assert.equal(await page.innerText('#nav a[href="#guia"]'), lang === 'en' ? 'Guide' : 'Guía')
     assert.match(await page.getAttribute('#language', 'aria-label'), lang === 'en' ? /Switch to Spanish/ : /Cambiar a inglés/)

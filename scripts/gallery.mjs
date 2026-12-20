@@ -145,6 +145,7 @@ export function renderGallery(entries) {
     </a>`
   })
   const sections = {
+    wordmark: '<b class="wordmark">sl<i>AI</i>des</b>',
     prepareEditor: renderEditor(['prepare']),
     createEditor: renderEditor(['talk', 'workshop', 'proposal']),
     reviewEditor: renderEditor(['review']),

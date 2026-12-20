@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 148" role="img" aria-labelledby="title">
-  <title id="title">Enjoyed Slides? Star the project on GitHub</title>
+  <title id="title">Enjoyed slAIdes? Star the project on GitHub</title>
   <defs>
     <linearGradient id="bg" x2="1" y2=".45">
       <stop stop-color="#120d20"/>
@@ -28,7 +28,7 @@
     </g>
     <path fill="url(#pink)" d="m80 35 12 24 27 4-20 19 5 27-24-13-24 13 5-27-20-19 27-4Z"/>
     <g font-family="Inter, Helvetica, Arial, sans-serif">
-      <text x="150" y="65" font-weight="700" font-size="34" fill="#fff8fa">Enjoyed Slides?</text>
+      <text x="150" y="65" font-weight="700" font-size="34" fill="#fff8fa">Enjoyed slAIdes?</text>
       <text x="150" y="103" font-size="26" fill="#ffd8e6">Star the project on GitHub. It’s free.</text>
     </g>
     <g transform="translate(877 74)">

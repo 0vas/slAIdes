@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#390521">
-  <title data-en="Slides — Deck library">Slides — Biblioteca de presentaciones</title>
-  <meta name="description" data-en-content="Organize decks by topic and format, share a link and present from any browser with an internet connection." content="Organiza tus decks por tema y formato, comparte un enlace y presenta desde cualquier navegador con acceso a internet.">
+  <title data-en="slAIdes — Deck library">slAIdes — Biblioteca de presentaciones</title>
+  <meta name="description" data-en-content="Organize decks with slAIdes by topic and format, share a link and present from any browser with an internet connection." content="Organiza tus decks con slAIdes por tema y formato, comparte un enlace y presenta desde cualquier navegador con acceso a internet.">
   <link rel="icon" href="./favicon.svg">
   <link rel="preload" href="./_shelf/cassette.svg" as="image" media="(prefers-reduced-motion: no-preference)">
   <link rel="preload" href="./_shelf/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
@@ -17,9 +17,10 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="#catalogo"><img src="./_shelf/logo.svg" alt=""><span>0vas <i>/</i></span> Slides</a>
+    <a class="brand" href="#catalogo" aria-label="slAIdes"><img src="./_shelf/logo.svg" alt="">{{wordmark}}</a>
     <nav id="nav" aria-label="Navegación principal" data-en-aria-label="Main navigation">
       <a href="#catalogo" aria-current="location" data-en="Library">Biblioteca</a>
+      <a href="#crear" data-en="Create with AI">Crear con IA</a>
       <a href="#proyecto" data-en="How it works">Cómo funciona</a>
       <a href="#casos" data-en="Use cases">Casos de uso</a>
       <a href="#guia" data-en="Guide">Guía</a>
@@ -41,6 +42,10 @@
   <main>
     <section class="hero" id="catalogo" aria-label="Biblioteca" data-en-aria-label="Library">
       <div id="terrain" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
+      <div class="library-heading" hidden>
+        <div><div role="heading" aria-level="1">{{wordmark}}</div><p data-en="Your presentation library, always within reach.">Tu biblioteca de presentaciones, siempre a mano.</p></div>
+        <a class="star" href="#crear" data-en="Create with AI ↓">Crear con IA ↓</a>
+      </div>
       <div id="toolbar" hidden>
         <label class="search">
           <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
@@ -74,11 +79,8 @@
           <button id="grid" title="Ver tarjetas" data-en-title="Show cards" aria-label="Tarjetas" data-en-aria-label="Cards" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span data-en="Cards">Tarjetas</span></button>
         </div>
       </div>
-      <h1 hidden><svg viewBox="0 0 660 184" role="img" aria-label="Slides">
-        <defs><linearGradient id="pearl" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#fff2f6"/><stop offset="1" stop-color="#f69bbd"/></linearGradient></defs>
-        <text x="330" y="177" text-anchor="middle">Slides</text>
-      </svg></h1>
-      <p id="tagline" hidden data-en="Organize your decks and present from anywhere.">Organiza tus decks y presenta desde cualquier lugar.</p>
+      <h1 hidden>{{wordmark}}</h1>
+      <p id="tagline" hidden data-en="Create with AI, organize your decks and present from anywhere.">Crea con IA, organiza tus decks y presenta desde donde estés.</p>
       <section id="shelf" aria-label="Estantería de presentaciones" data-en-aria-label="Deck shelf" hidden>
         <div id="stage" aria-hidden="true"></div>
         <button id="play" aria-label="Ver detalles de la presentación" data-en-aria-label="Preview this deck"><svg viewBox="0 0 20 20"><path d="M5 2v16l13-8Z"/></svg></button>
@@ -106,6 +108,37 @@
         <button class="star" id="clear" data-en="Show all">Ver todas</button>
       </div>
       <div id="cards">{{links}}</div>
+    </section>
+    <section id="crear" class="feature" aria-labelledby="create-heading">
+      <div class="story">
+        <div>
+          {{wordmark}}
+          <h2 id="create-heading"><span data-en="From idea">De una idea</span><br><span data-en="to ">a un </span><em data-en="deck.">deck.</em></h2>
+          <p data-en="Turn an idea into a presentation with your AI coding agent. Save it on GitHub and share a link.">Usa tu agente de IA para crear una presentación. Guárdala en GitHub y compártela con un enlace.</p>
+          <div class="links">
+            <a class="star" href="#agentes" data-en="Create with AI ↓">Crear con IA ↓</a>
+            <a class="text-link" id="open-library" href="#catalogo" data-en="Browse library ↑">Ver biblioteca ↑</a>
+          </div>
+        </div>
+        <div class="deck-stack">
+          <div class="deck-example">
+            <div class="deck-duration"><img src="./_shelf/marks/docker.svg" alt="">DevOps &nbsp; / &nbsp; 20 min</div>
+            <strong data-en="From code to production">Del código a producción</strong>
+            <div class="pipeline">
+              <img src="./_shelf/marks/git.svg" alt="Git">
+              <img src="./_shelf/marks/githubactions.svg" alt="GitHub Actions">
+              <img src="./_shelf/marks/docker.svg" alt="Docker">
+              <img src="./_shelf/marks/kubernetes.svg" alt="Kubernetes">
+            </div>
+            <small>01 &nbsp; / &nbsp; 12</small>
+          </div>
+          <a href="#create" class="instruction">
+            <img src="./_shelf/logo.svg" alt="">
+            <span data-en="Create a talk about the DevOps lifecycle.">Crea una charla sobre el ciclo de DevOps.</span>
+            <b aria-hidden="true">↓</b>
+          </a>
+        </div>
+      </div>
     </section>
     <section id="proyecto" class="feature">
       <div class="story">
@@ -151,7 +184,7 @@
         <div>
           <small data-en="Quick start">Guía de inicio</small>
           <h2 id="guide-title"><span data-en="Build your own">Crea tu propia</span> <em data-en="library.">biblioteca.</em></h2>
-          <p data-en="Start with a fork, your own copy of Slides on GitHub. Publish the examples and add your first deck by hand or with an AI agent.">Empieza con un fork, tu propia copia de Slides en GitHub. Publica los ejemplos y añade tu primer deck a mano o con un agente de IA.</p>
+          <p data-en="Start with a fork, your own copy of slAIdes on GitHub. Publish the examples and add your first deck by hand or with an AI agent.">Empieza con un fork, tu propia copia de slAIdes en GitHub. Publica los ejemplos y añade tu primer deck a mano o con un agente de IA.</p>
           <div class="links">
             <a class="star" href="https://github.com/0vas/slides/fork" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="5" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="12" cy="19" r="3"/><path d="M6 8v1a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V8m-6 4v4"/></svg>
@@ -242,7 +275,7 @@ git push origin main</code></pre>
         <div>
           <small data-en="Guide · AI agents">Guía · Agentes de IA</small>
           <h2 id="agent-title"><span data-en="From prompt">Del prompt</span> <em data-en="to deck.">al deck.</em></h2>
-          <p data-en="Copy each prompt into your coding agent. It works inside your fork using the rules and skills that come with Slides.">Pega cada prompt en tu agente de código. Trabajará en tu fork con las reglas y las skills que incluye Slides.</p>
+          <p data-en="Copy each prompt into your coding agent. It works inside your fork using the rules and skills that come with slAIdes.">Pega cada prompt en tu agente de código. Trabajará en tu fork con las reglas y las skills que incluye slAIdes.</p>
           <div class="agent-steps" role="group" aria-label="Pasos de la guía" data-en-aria-label="Guide steps" hidden>
             <button type="button" aria-controls="prepare" aria-pressed="true"><b>01</b><span data-en="Set up">Prepara</span></button>
             <button type="button" aria-controls="create" aria-pressed="false"><b>02</b><span data-en="Create">Crea</span></button>
@@ -350,7 +383,7 @@ git push origin main</code></pre>
       </div>
     </section>
   </main>
-  <footer>© Oscar Lobaton <a href="https://github.com/0vas/slides" data-en="☆ Star the project on GitHub for free">☆ Dale una estrella en GitHub, es gratis</a><a href="#catalogo" data-en="Back to top ↑">Volver arriba ↑</a></footer>
+  <footer>slAIdes · © Oscar Lobaton <a href="https://github.com/0vas/slides" data-en="☆ Star the project on GitHub for free">☆ Dale una estrella en GitHub, es gratis</a><a href="#catalogo" data-en="Back to top ↑">Volver arriba ↑</a></footer>
   <dialog aria-labelledby="title">
     <button id="close" data-en="← Back">← Volver</button>
     <article>

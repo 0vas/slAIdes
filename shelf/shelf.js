@@ -129,7 +129,7 @@ function createTape(entry, i) {
   const title = make('div', 'label', label)
   const longest = Math.max(...label.split(' ').map((word) => word.length))
   title.style.fontSize = Math.min(label.length < 9 ? 25 : 18, 420 / label.length, 170 / longest) + 'cqw'
-  const top = make('div', 'topline', '0vas / Slides')
+  const top = make('div', 'topline', '0vas / slAIdes')
   top.append(make('span', '', local('Nº ', 'No. ') + number(i)))
   const bottom = make('div', 'bottomline')
   bottom.append(make('span', 'barcode'), badge.cloneNode(true))
@@ -689,6 +689,7 @@ function renderCatalog() {
   $('#vhs').setAttribute('aria-pressed', !cardMode)
   $('#grid').setAttribute('aria-pressed', cardMode)
   $('#empty').hidden = !!count
+  $('.library-heading').hidden = !cardMode
   cards.hidden = !cardMode || !count
   $('#catalogo').classList.toggle('grid-mode', cardMode)
   clearTimeout(wheelTimer)
@@ -755,6 +756,7 @@ function switchMode(grid) {
     )
   }
 }
+$('#open-library').onclick = () => switchMode(true)
 $('#grid').onclick = () => switchMode(true)
 $('#vhs').onclick = () => switchMode(false)
 function updateFilters() {

@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://slides.0vas.com/"><img src="docs/slides.png" width="100%" alt="Slides — Organize your decks. Present from anywhere."></a>
+  <a href="https://slides.0vas.com/"><img src="docs/slides.png" width="100%" alt="slAIdes — Organize your decks. Present from anywhere."></a>
 </p>
 
 <p align="center">
@@ -19,9 +19,9 @@
   <a href="#reference">Reference</a>
 </p>
 
-**Slides** turns a Git repository into a searchable library of Slidev and HTML presentations. Each deck has its own link and a three-slide preview. Present from any browser with an internet connection.
+**slAIdes** turns a Git repository into a searchable library of Slidev and HTML presentations. [Start with an AI prompt](https://slides.0vas.com/?lang=en#crear) or bring an existing deck. Share a link and present from any browser with an internet connection.
 
-Browse the looping VHS shelf or switch to cards. Each matching deck appears once, even when you wrap from the last deck to the first. Filter by topic or format and copy the URL to share your selection. Switch between English and Spanish without changing the language of the talk.
+Browse the [VHS shelf](https://slides.0vas.com/?lang=en) or [switch to cards](https://slides.0vas.com/?lang=en&vista=tarjetas) to preview the first three slides of each deck. Each matching deck appears once, even when you wrap from the last deck to the first. Filter by topic or format and copy the URL to share your selection. Switch between English and Spanish without changing the language of the talk.
 
 <p align="center">
   <a href="https://slides.0vas.com/innersource-summit-2026/"><img width="32%" src="previews/innersource-summit-2026/1.jpg" alt="GitOps in InnerSource · English"></a>
@@ -35,7 +35,7 @@ Browse the looping VHS shelf or switch to cards. Each matching deck appears once
   <a href="https://github.com/0vas/slides/fork">Fork this library</a>
 </p>
 
-Use **Reduce motion** beside the shelf arrows to skip the VHS animation and go straight to the preview. Slides remembers this setting and respects your device’s motion preference.
+Use **Reduce motion** beside the shelf arrows to skip the VHS animation and go straight to the preview. slAIdes remembers this setting and respects your device’s motion preference.
 
 ## Quick start
 
@@ -151,7 +151,7 @@ Open [localhost:8080](http://localhost:8080). Try both views, open a deck and co
 <details>
 <summary><strong>Customize the shelf and refresh previews</strong></summary>
 
-[![Slides library with search, filters and a shelf of decks](docs/shelf.jpg)](https://slides.0vas.com/)
+[![slAIdes card view with search, filters and deck covers](docs/shelf.jpg)](https://slides.0vas.com/?lang=en&vista=tarjetas)
 
 Edit the [sleeves](scripts/gallery.mjs) to change a spine, icon or color. Update the [translations](scripts/gallery-locales.mjs) for both languages. A `topic` in Slidev frontmatter or `deck.json` overrides the default category.
 
@@ -242,7 +242,7 @@ Update the version shield alongside the package metadata. Commit and push the ch
 
 ---
 
-[![Enjoyed Slides? Star the project on GitHub. It’s free.](docs/readme/star.svg)](https://github.com/0vas/slides)
+[![Enjoyed slAIdes? Star the project on GitHub. It’s free.](docs/readme/star.svg)](https://github.com/0vas/slides)
 
 <p align="center">
   <a href="CONTRIBUTING.md">Contributing</a> &nbsp; · &nbsp;
