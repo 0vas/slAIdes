@@ -12,7 +12,7 @@
 - Constraints: standalone HTML deck (F13-style runtime); publish via `0vas/slAIdes`
 - Visual background mode: multi-theme tokens (deep / ink / paper / teal)
 - Asset policy: self-contained `index.html`; Google Fonts for Inter + Newsreader
-- Deliverables: static HTML deck on slides.0vas.com
+- Deliverables: static HTML deck on slaides.0vas.com
 
 ## Assumptions
 

@@ -180,7 +180,7 @@ See `docs/component-catalog.md` for the authoritative list and rules.
 enabled once in **Settings > Pages** with source **GitHub Actions**.
 
 The workflow reads the Pages base path before building either target. It passes
-`SITE_BASE_PATH=/` for `https://slides.0vas.com/` and the repository prefix for
+`SITE_BASE_PATH=/` for `https://slaides.0vas.com/` and the repository prefix for
 project sites, including renamed forks. Each deck lives under that base path.
 Set a custom domain in **Settings > Pages**. GitHub ignores `CNAME` files
 for custom Actions workflows. Local builds without `SITE_BASE_PATH` use

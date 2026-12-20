@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://slides.0vas.com/"><img src="docs/slides.png" width="100%" alt="slAIdes — Organize your decks. Present from anywhere."></a>
+  <a href="https://slaides.0vas.com/"><img src="docs/slides.png" width="100%" alt="slAIdes — Organize your decks. Present from anywhere."></a>
 </p>
 
 <p align="center">
@@ -12,25 +12,25 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://slides.0vas.com/?lang=en">Open the library ↗</a></strong> &nbsp; · &nbsp;
-  <a href="https://slides.0vas.com/?lang=es">Ver en español</a> &nbsp; · &nbsp;
+  <strong><a href="https://slaides.0vas.com/?lang=en">Open the library ↗</a></strong> &nbsp; · &nbsp;
+  <a href="https://slaides.0vas.com/?lang=es">Ver en español</a> &nbsp; · &nbsp;
   <a href="#quick-start">Quick&nbsp;start</a> &nbsp; · &nbsp;
   <a href="#create-a-deck">Create&nbsp;a&nbsp;deck</a> &nbsp; · &nbsp;
   <a href="#reference">Reference</a>
 </p>
 
-**slAIdes** turns a Git repository into a searchable library of Slidev and HTML presentations. [Start with an AI prompt](https://slides.0vas.com/?lang=en#crear) or bring an existing deck. Share a link and present from any browser with an internet connection.
+**slAIdes** turns a Git repository into a searchable library of Slidev and HTML presentations. [Start with an AI prompt](https://slaides.0vas.com/?lang=en#crear) or bring an existing deck. Share a link and present from any browser with an internet connection.
 
-Browse the [VHS shelf](https://slides.0vas.com/?lang=en) or [switch to cards](https://slides.0vas.com/?lang=en&vista=tarjetas) to preview the first three slides of each deck. Each matching deck appears once, even when you wrap from the last deck to the first. Filter by topic or format and copy the URL to share your selection. Switch between English and Spanish without changing the language of the talk.
+Browse the [VHS shelf](https://slaides.0vas.com/?lang=en) or [switch to cards](https://slaides.0vas.com/?lang=en&vista=tarjetas) to preview the first three slides of each deck. Each matching deck appears once, even when you wrap from the last deck to the first. Filter by topic or format and copy the URL to share your selection. Switch between English and Spanish without changing the language of the talk.
 
 <p align="center">
-  <a href="https://slides.0vas.com/innersource-summit-2026/"><img width="32%" src="previews/innersource-summit-2026/1.jpg" alt="GitOps in InnerSource · English"></a>
-  <a href="https://slides.0vas.com/devex-metricas-era-ia/"><img width="32%" src="previews/devex-metricas-era-ia/1.jpg" alt="DevEx en la era de la IA · Español"></a>
-  <a href="https://slides.0vas.com/knowledge-management-docs-as-code/"><img width="32%" src="previews/knowledge-management-docs-as-code/1.jpg" alt="Docs as Code · Español"></a>
+  <a href="https://slaides.0vas.com/innersource-summit-2026/"><img width="32%" src="previews/innersource-summit-2026/1.jpg" alt="GitOps in InnerSource · English"></a>
+  <a href="https://slaides.0vas.com/devex-metricas-era-ia/"><img width="32%" src="previews/devex-metricas-era-ia/1.jpg" alt="DevEx en la era de la IA · Español"></a>
+  <a href="https://slaides.0vas.com/knowledge-management-docs-as-code/"><img width="32%" src="previews/knowledge-management-docs-as-code/1.jpg" alt="Docs as Code · Español"></a>
 </p>
 
 <p align="center">
-  <a href="https://slides.0vas.com/component-showcase/">Explore the components</a> &nbsp; · &nbsp;
+  <a href="https://slaides.0vas.com/component-showcase/">Explore the components</a> &nbsp; · &nbsp;
   <a href="docs/style-catalog.md">Choose a palette</a> &nbsp; · &nbsp;
   <a href="https://github.com/0vas/slAIdes/fork">Fork this library</a>
 </p>
@@ -39,7 +39,7 @@ Use **Reduce motion** beside the shelf arrows to skip the VHS animation and go s
 
 ## Quick start
 
-[Follow the fork guide](https://slides.0vas.com/?lang=en#guia) to publish a copy from your browser. Enter your fork’s `owner/repository` to personalize the GitHub links and terminal commands.
+[Follow the fork guide](https://slaides.0vas.com/?lang=en#guia) to publish a copy from your browser. Enter your fork’s `owner/repository` to personalize the GitHub links and terminal commands.
 
 With Node.js 22, npm and Make installed, run the component showcase locally.
 
@@ -56,7 +56,7 @@ Open [localhost:4100](http://localhost:4100). Use `make list` to find another de
 
 ### Start with a brief
 
-[Open the interactive AI guide](https://slides.0vas.com/?lang=en#agentes) · [Guía en español](https://slides.0vas.com/?lang=es#agentes)
+[Open the interactive AI guide](https://slaides.0vas.com/?lang=en#agentes) · [Guía en español](https://slaides.0vas.com/?lang=es#agentes)
 
 Open your fork in a coding agent and point it to [AGENTS.md](AGENTS.md). The guide includes editable prompts for setup, a talk, a workshop, a proposal and visual review. Copy your version into the agent. Edits stay in the page until you reload.
 
@@ -64,7 +64,7 @@ Here’s a shorter prompt you can adapt.
 
 > Build a 20-minute talk in Spanish for intermediate DevOps engineers. Help them choose their first workflow to automate. Compare two real tasks, diagram the current process and close with a decision checklist. Use a practical tone, a light theme and local assets. Build the deck and inspect every slide and reveal.
 
-The agent saves a [brief](docs/deck-brief-template.md) in the deck folder, selects components and checks the result. See a [completed brief](decks/platform-engineering-that-teams-actually-adopt/deck.brief.md) alongside its [finished presentation](https://slides.0vas.com/platform-engineering-that-teams-actually-adopt/).
+The agent saves a [brief](docs/deck-brief-template.md) in the deck folder, selects components and checks the result. See a [completed brief](decks/platform-engineering-that-teams-actually-adopt/deck.brief.md) alongside its [finished presentation](https://slaides.0vas.com/platform-engineering-that-teams-actually-adopt/).
 
 <details>
 <summary><strong>What to include in your prompt</strong></summary>
@@ -95,17 +95,17 @@ make dev DECK=my-talk PORT=4100
 Choose from [32 reusable components](docs/component-catalog.md) and [eight palettes](docs/style-catalog.md). Select a preview to open the live example.
 
 <p align="center">
-  <a href="https://slides.0vas.com/component-showcase/#/16"><img width="32%" src="docs/readme/sankey.jpg" alt="Show how work flows with a Sankey chart"></a>
-  <a href="https://slides.0vas.com/component-showcase/#/36"><img width="32%" src="docs/readme/browser.jpg" alt="Walk through a product with BrowserMockup"></a>
-  <a href="https://slides.0vas.com/component-showcase/#/50"><img width="32%" src="docs/readme/stage.jpg" alt="Explore a 3D model with Shape3DStage"></a>
+  <a href="https://slaides.0vas.com/component-showcase/#/16"><img width="32%" src="docs/readme/sankey.jpg" alt="Show how work flows with a Sankey chart"></a>
+  <a href="https://slaides.0vas.com/component-showcase/#/36"><img width="32%" src="docs/readme/browser.jpg" alt="Walk through a product with BrowserMockup"></a>
+  <a href="https://slaides.0vas.com/component-showcase/#/50"><img width="32%" src="docs/readme/stage.jpg" alt="Explore a 3D model with Shape3DStage"></a>
 </p>
 
 | When you want to… | Try |
 | --- | --- |
-| Explain where work goes | [Sankey chart](https://slides.0vas.com/component-showcase/#/16) or [swimlanes](https://slides.0vas.com/component-showcase/#/44) |
-| Compare trade-offs | [Comparison table](https://slides.0vas.com/component-showcase/#/38) or [decision matrix](https://slides.0vas.com/component-showcase/#/39) |
-| Walk through a product | [Browser mockup](https://slides.0vas.com/component-showcase/#/36) or [media frame](https://slides.0vas.com/component-showcase/#/35) |
-| Explain a system | [Architecture layers](https://slides.0vas.com/component-showcase/#/49) or [3D stage](https://slides.0vas.com/component-showcase/#/50) |
+| Explain where work goes | [Sankey chart](https://slaides.0vas.com/component-showcase/#/16) or [swimlanes](https://slaides.0vas.com/component-showcase/#/44) |
+| Compare trade-offs | [Comparison table](https://slaides.0vas.com/component-showcase/#/38) or [decision matrix](https://slaides.0vas.com/component-showcase/#/39) |
+| Walk through a product | [Browser mockup](https://slaides.0vas.com/component-showcase/#/36) or [media frame](https://slaides.0vas.com/component-showcase/#/35) |
+| Explain a system | [Architecture layers](https://slaides.0vas.com/component-showcase/#/49) or [3D stage](https://slaides.0vas.com/component-showcase/#/50) |
 
 <details>
 <summary><strong>Apply a palette and add local assets</strong></summary>
@@ -151,7 +151,7 @@ Open [localhost:8080](http://localhost:8080). Try both views, open a deck and co
 <details>
 <summary><strong>Customize the shelf and refresh previews</strong></summary>
 
-[![slAIdes card view with search, filters and deck covers](docs/shelf.jpg)](https://slides.0vas.com/?lang=en&vista=tarjetas)
+[![slAIdes card view with search, filters and deck covers](docs/shelf.jpg)](https://slaides.0vas.com/?lang=en&vista=tarjetas)
 
 Edit the [sleeves](scripts/gallery.mjs) to change a spine, icon or color. Update the [translations](scripts/gallery-locales.mjs) for both languages. A `topic` in Slidev frontmatter or `deck.json` overrides the default category.
 
