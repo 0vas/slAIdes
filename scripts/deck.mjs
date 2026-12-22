@@ -3,6 +3,7 @@ import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
 
+import { githubOwner, loadOwner } from './gallery-owner.mjs'
 import { renderGallery } from './gallery.mjs'
 import { deckBasePath } from './deployment-paths.mjs'
 import { buildStaticDeck, serveStaticDeck, staticDeckMeta } from './static-decks.mjs'
@@ -302,7 +303,7 @@ function deckMeta(slug) {
   }
 }
 
-function writeIndex(slugs) {
+async function writeIndex(slugs) {
   const output = join(root, 'dist')
   mkdirSync(output, { recursive: true })
   cpSync(join(root, 'shelf'), join(output, '_shelf'), { recursive: true })
@@ -319,7 +320,10 @@ function writeIndex(slugs) {
     }
     return meta
   })
-  writeFileSync(join(output, 'index.html'), renderGallery(entries))
+  const remote = spawnSync('git', ['remote', 'get-url', 'origin'], { cwd: root, encoding: 'utf8' })
+  const owner = await loadOwner(githubOwner(process.env.GITHUB_REPOSITORY_OWNER, remote.stdout?.trim()))
+  if (owner?.avatar) writeFileSync(join(output, '_shelf', owner.avatar.file), owner.avatar.bytes)
+  writeFileSync(join(output, 'index.html'), renderGallery(entries, owner))
 }
 
 switch (command) {
@@ -342,7 +346,7 @@ switch (command) {
   }
   case 'build': {
     const slug = build(deck)
-    writeIndex([slug])
+    await writeIndex([slug])
     break
   }
   case 'build-all': {
@@ -354,7 +358,7 @@ switch (command) {
     for (const slug of slugs) {
       build(slug)
     }
-    writeIndex(slugs)
+    await writeIndex(slugs)
     break
   }
   case 'export-pdf': {

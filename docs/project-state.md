@@ -16,6 +16,13 @@ packaging, and GitHub Pages deployment.
   product-like surfaces, and intentional motion.
 - Home page: `scripts/gallery.mjs` renders a linked catalog from frontmatter or
   `deck.json`. The optional 3D shelf uses local assets from `shelf/`.
+  The default Library tab (`#catalogo`) contains only decks. The Guide tab
+  (`#guide`) also opens for direct links to `#crear`, `#proyecto`, `#casos`,
+  `#guia` and `#agentes`. Keep drafts, filters and the selected VHS when switching.
+  At build time, `scripts/gallery-owner.mjs` resolves the repository owner from
+  `GITHUB_REPOSITORY_OWNER` or the local GitHub origin. Use the public profile
+  and a local avatar when available, the handle alone on API failure and no
+  profile when the owner cannot be determined.
   The VHS shelf and card grid share a searchable catalog. Render one case per
   matching deck. Test both directions across the last/first boundary with
   motion enabled and reduced. A single result stays fixed.
@@ -40,7 +47,7 @@ packaging, and GitHub Pages deployment.
   Test shared selections in a fresh browser context and check direct links on the deployed base path.
   The project section has a local title and color demo. It renders text directly, without
   compiling user input or writing to a deck. Case selectors use the same previews as the catalog.
-  Keep vertical scrolling available over the shelf so the project and examples are reachable.
+  Keep vertical scrolling available over the shelf so controls below the fold are reachable.
   Use horizontal scrolling, dragging, or arrow keys to navigate the tapes. Test both the
   regular and reduced-motion paths, including the controls below the fold.
   Opening a VHS pulls the cassette from the selected sleeve into the preview.

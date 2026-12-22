@@ -21,7 +21,11 @@
 
 **slAIdes** turns a Git repository into a searchable library of Slidev and HTML presentations. [Start with an AI prompt](https://slaides.0vas.com/?lang=en#crear) or bring an existing deck. Share a link and present from any browser with an internet connection.
 
-Browse the [VHS shelf](https://slaides.0vas.com/?lang=en) or [switch to cards](https://slaides.0vas.com/?lang=en&vista=tarjetas) to preview the first three slides of each deck. Each matching deck appears once, even when you wrap from the last deck to the first. Filter by topic or format and copy the URL to share your selection. Switch between English and Spanish without changing the language of the talk.
+**[Library](https://slaides.0vas.com/?lang=en)** opens on the VHS shelf. Browse the loop or [switch to cards](https://slaides.0vas.com/?lang=en&vista=tarjetas), preview the first three slides and share a filtered view by copying its URL.
+
+**[Guide](https://slaides.0vas.com/?lang=en#guide)** walks you through forking, creating decks with editable AI prompts and publishing to GitHub Pages. Switch tabs without losing your filters or drafts. Both tabs support English and Spanish.
+
+The header links to the repository owner's GitHub profile. Each build reads the public name and saves a local copy of the avatar. Forks use their own GitHub Actions owner, and local builds use the GitHub `origin` remote. If GitHub is unavailable, the handle still links to the profile.
 
 <p align="center">
   <a href="https://slaides.0vas.com/innersource-summit-2026/"><img width="32%" src="previews/innersource-summit-2026/1.jpg" alt="GitOps in InnerSource · English"></a>

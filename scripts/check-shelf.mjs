@@ -152,7 +152,8 @@ try {
     const y = shelf.y + shelf.height / 2
     await page.mouse.move(720, y)
     await page.mouse.wheel(0, 160)
-    await page.waitForFunction(() => scrollY > 0)
+    await page.evaluate(() => new Promise(requestAnimationFrame))
+    assert.ok(await page.isHidden('#guide'))
     assert.equal(await page.innerText('#number'), first)
     await page.evaluate(() => window.scrollTo(0, 0))
     await page.waitForFunction(() => scrollY === 0)
@@ -164,6 +165,12 @@ try {
     await page.click('#prev')
     await page.waitForFunction((n) => document.querySelector('#number').textContent === n, first)
   }
+  const selected = await page.innerText('#number')
+  await page.click('#nav a[href="#guide"]')
+  await page.keyboard.press('ArrowRight')
+  await page.click('#nav a[href="#catalogo"]')
+  await page.waitForSelector('#nav [href="#catalogo"][aria-current="page"]')
+  assert.equal(await page.innerText('#number'), selected)
   for (const [width, height] of [
     [320, 568],
     [390, 844],
@@ -187,11 +194,14 @@ try {
       assert.ok(toggle.x + toggle.width < prev.x && Math.abs(toggle.y - prev.y) < 4)
     }
     assert.equal(await motion.getAttribute('aria-pressed'), 'true')
-    const mobile = await page.isVisible('#menu')
-    if (mobile) await page.click('#menu')
-    await page.locator('nav a[href="#proyecto"]').click({ trial: true })
-    await page.locator('nav a[href="#guia"]').click({ trial: true })
-    if (mobile) await page.click('#menu')
+    assert.equal(await page.locator('#nav a:visible').count(), 2)
+    assert.ok(await page.isHidden('#guide'))
+    assert.equal(await page.getAttribute('#nav [aria-current]', 'href'), '#catalogo')
+    await page.locator('#nav a[href="#guide"]').click({ trial: true })
+    for (const label of await page.locator('.owner strong, .owner span span').all()) {
+      assert.ok(await label.isVisible(), 'Owner profile must be readable at ' + width)
+    }
+    if (await page.isVisible('.owner img')) await page.locator('.owner img').evaluate(img => img.decode())
     await page.locator('header .star').click({ trial: true })
     await page.click('#filter')
     assert.equal(await page.locator('#options input:checked').count(), 2)
@@ -289,14 +299,16 @@ try {
     await verifyPreview(i)
     await page.click('#close')
   }
-  await page.click('#nav a[href="#crear"]')
+  await page.click('#nav a[href="#guide"]')
+  assert.ok(await page.isHidden('#catalogo'))
+  await page.waitForSelector('#nav [href="#guide"][aria-current="page"]')
   await page.click('#open-library')
   assert.ok(await page.isVisible('.library-heading'))
   assert.equal(await page.getAttribute('#grid', 'aria-pressed'), 'true')
-  await page.click('.library-heading a')
+  await page.goBack()
   await page.click('#crear a[href="#agentes"]')
   assert.equal(new URL(page.url()).hash, '#agentes')
-  await page.click('#nav a[href="#proyecto"]')
+  await page.click('#guide-links a[href="#proyecto"]')
   const sampleTitle = 'Pruebas de CI <sin HTML>'
   await page.fill('#demo-title', sampleTitle)
   assert.equal(await page.textContent('#demo-output'), sampleTitle)
@@ -351,9 +363,9 @@ try {
     assert.equal(await page.getAttribute('html', 'lang'), lang)
     assert.ok((await page.title()).startsWith('slAIdes — '))
     assert.equal(await page.textContent('.brand'), 'slAIdes')
-    assert.equal(await page.innerText('#create-heading'), lang === 'en' ? 'From idea\nto deck.' : 'De una idea\na un deck.')
+    if (await page.isVisible('#guide')) assert.equal(await page.innerText('#create-heading'), lang === 'en' ? 'From idea\nto deck.' : 'De una idea\na un deck.')
     assert.equal(await page.innerText('#language span'), lang.toUpperCase())
-    assert.equal(await page.innerText('#nav a[href="#guia"]'), lang === 'en' ? 'Guide' : 'Guía')
+    assert.equal(await page.innerText('#nav a[href="#guide"]'), lang === 'en' ? 'Guide' : 'Guía')
     assert.match(await page.getAttribute('#language', 'aria-label'), lang === 'en' ? /Switch to Spanish/ : /Cambiar a inglés/)
   }
   await page.setViewportSize({ width: 1445, height: 628 })
@@ -411,6 +423,9 @@ try {
   assert.equal(await page.locator('#agentes').evaluate((el) => el.getAnimations({ subtree: true }).length), 0)
   const mobileGuide = await browser.newPage({ viewport: { width: 320, height: 568 }, reducedMotion: 'reduce' })
   await mobileGuide.goto(url + '/?lang=es#agentes')
+  assert.ok(await mobileGuide.isVisible('#agentes'))
+  assert.ok(await mobileGuide.isHidden('#catalogo'))
+  assert.equal(await mobileGuide.getAttribute('#nav [aria-current]', 'href'), '#guide')
   await mobileGuide.evaluate(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }))
   await mobileGuide.click('[aria-controls="create"]')
   await mobileGuide.click('#create .copy-prompt')
@@ -419,7 +434,7 @@ try {
     el.selectionStart === 0 && el.selectionEnd === el.value.length))
   assert.ok(await mobileGuide.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   await mobileGuide.close()
-  await page.click('#nav a[href="#casos"]')
+  await page.click('#guide-links a[href="#casos"]')
   assert.equal(await page.locator('.example').count(), 3)
   await page.locator('.case-tabs button').first().focus()
   await page.keyboard.press('ArrowRight')
@@ -448,7 +463,7 @@ try {
   await page.click('#language')
   assert.equal(await page.getAttribute('html', 'lang'), 'en')
   assert.equal(await motion.getAttribute('aria-label'), 'Reduce motion')
-  assert.equal(await page.innerText('nav a[href="#guia"]'), 'Guide')
+  assert.equal(await page.innerText('nav a[href="#guide"]'), 'Guide')
   assert.equal(await repo.inputValue(), 'octocat/slides-demo')
   assert.equal(await page.getAttribute('#fork-actions', 'href'), 'https://github.com/octocat/slides-demo/actions')
 

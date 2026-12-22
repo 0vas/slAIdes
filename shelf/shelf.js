@@ -96,6 +96,7 @@ languageButton.onclick = () => {
   const url = new URL(location.href)
   url.searchParams.set('lang', language)
   history.replaceState(history.state, '', url)
+  librarySearch = location.search
   renderCatalog()
   markSection()
 }
@@ -129,7 +130,8 @@ function createTape(entry, i) {
   const title = make('div', 'label', label)
   const longest = Math.max(...label.split(' ').map((word) => word.length))
   title.style.fontSize = Math.min(label.length < 9 ? 25 : 18, 420 / label.length, 170 / longest) + 'cqw'
-  const top = make('div', 'topline', '0vas / slAIdes')
+  const login = $('.owner')?.dataset.login
+  const top = make('div', 'topline', login && login.length <= 14 ? login + ' / slAIdes' : 'slAIdes')
   top.append(make('span', '', local('Nº ', 'No. ') + number(i)))
   const bottom = make('div', 'bottomline')
   bottom.append(make('span', 'barcode'), badge.cloneNode(true))
@@ -539,7 +541,7 @@ document.addEventListener('keydown', (event) => {
     if (event.key === 'ArrowRight') showPage(pageIndex + 1)
     return
   }
-  if (shelf.hidden || event.target.closest('input, textarea, .filters') || shelf.getBoundingClientRect().bottom < 0)
+  if (!shelf.offsetWidth || event.target.closest('input, textarea, .filters') || shelf.getBoundingClientRect().bottom < 0)
     return
   if (event.key === 'ArrowLeft') step(-1)
   if (event.key === 'ArrowRight') step(1)
@@ -715,7 +717,9 @@ function renderCatalog() {
 
 // A library URL can be reopened on another device, including a subpath deployment.
 const libraryFields = { q: query, tema: topic, formato: format }
+let librarySearch
 function restoreLibrary() {
+  librarySearch = location.search
   const preferred = preferredLanguage()
   if (language !== preferred) applyLanguage(preferred)
   const params = new URLSearchParams(location.search)
@@ -734,10 +738,13 @@ function rememberLibrary() {
   }
   if (cardMode) url.searchParams.set('vista', 'tarjetas')
   else url.searchParams.delete('vista')
-  if (url.hash && url.hash !== '#catalogo') url.hash = '#catalogo'
   history.replaceState(history.state, '', url)
+  librarySearch = location.search
 }
-window.addEventListener('popstate', restoreLibrary)
+// Navigating between tabs should not rebuild the shelf or reset the selected VHS.
+window.addEventListener('popstate', () => {
+  if (location.search !== librarySearch) restoreLibrary()
+})
 
 function switchMode(grid) {
   if (cardMode === grid) return
@@ -756,7 +763,6 @@ function switchMode(grid) {
     )
   }
 }
-$('#open-library').onclick = () => switchMode(true)
 $('#grid').onclick = () => switchMode(true)
 $('#vhs').onclick = () => switchMode(false)
 function updateFilters() {
@@ -802,35 +808,25 @@ document.addEventListener('focusin', (event) => {
   if (!options.hidden && !event.target.closest('.filters')) toggleFilters(false)
 })
 
-function toggleMenu(open) {
-  $('#menu').setAttribute('aria-expanded', open)
-  $('header').classList.toggle('expanded', open)
-}
-$('#menu').onclick = () => toggleMenu(!$('header').classList.contains('expanded'))
 document.addEventListener('click', (event) => {
   if (!event.target.closest('.filters')) toggleFilters(false)
-  if (!event.target.closest('#menu')) toggleMenu(false)
 })
 document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || dialog.open) return
-  if (!options.hidden) closeFilters()
-  if ($('header').classList.contains('expanded')) {
-    toggleMenu(false)
-    $('#menu').focus()
-  }
+  if (event.key === 'Escape' && !dialog.open && !options.hidden) closeFilters()
 })
-const links = [...document.querySelectorAll('#nav a')]
+
 function markSection() {
-  const visible = links.filter((link) => $(link.hash).getBoundingClientRect().top <= innerHeight * 0.35)
-  const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2
-  const activeLink = bottom ? links.at(-1) : visible.at(-1) || links[0]
-  for (const link of links) {
-    if (link === activeLink) link.setAttribute('aria-current', 'location')
+  // On a fresh visit the browser may apply :target after this script runs.
+  const guide = document.getElementById(location.hash.slice(1))?.closest('#guide')
+  document.title = guide ? local('slAIdes — Guía', 'slAIdes — Guide')
+    : local('slAIdes — Biblioteca de presentaciones', 'slAIdes — Deck library')
+  for (const link of document.querySelectorAll('#nav a')) {
+    if (link.hash === (guide ? '#guide' : '#catalogo')) link.setAttribute('aria-current', 'page')
     else link.removeAttribute('aria-current')
   }
+  if (guide) scheduleGuide()
 }
-window.addEventListener('scroll', markSection, { passive: true })
-window.addEventListener('resize', markSection)
+window.addEventListener('hashchange', markSection)
 const compact = matchMedia('(max-width:760px)')
 function searchLabel() {
   query.placeholder = compact.matches
@@ -838,8 +834,7 @@ function searchLabel() {
     : local('Buscar presentaciones', 'Search decks')
 }
 compact.addEventListener('change', searchLabel)
-$('#toolbar').hidden = $('#menu').hidden = false
-$('header').classList.add('interactive')
+$('#toolbar').hidden = false
 
 // Personalize the guide locally. Only a GitHub owner/repo pair can enter the commands.
 const forkPath = $('#fork-path')
@@ -874,6 +869,7 @@ const inlineGuide = matchMedia('(max-width: 850px), (max-height: 599px), (max-wi
 let guideFrame
 function trackGuide() {
   guideFrame = null
+  if (!$('#guide').offsetWidth) return
   const index = trackSteps(forkSteps)
   scenes.forEach((scene, i) => { scene.hidden = !inlineGuide.matches && i !== index })
   syncAgentGuide()

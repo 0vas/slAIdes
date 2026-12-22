@@ -17,13 +17,13 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="#catalogo" aria-label="slAIdes"><img src="./_shelf/logo.svg" alt="">{{wordmark}}</a>
+    <div class="identity">
+      <a class="brand" href="#catalogo" aria-label="slAIdes"><img src="./_shelf/logo.svg" alt="">{{wordmark}}</a>
+      {{owner}}
+    </div>
     <nav id="nav" aria-label="Navegación principal" data-en-aria-label="Main navigation">
-      <a href="#catalogo" aria-current="location" data-en="Library">Biblioteca</a>
-      <a href="#crear" data-en="Create with AI">Crear con IA</a>
-      <a href="#proyecto" data-en="How it works">Cómo funciona</a>
-      <a href="#casos" data-en="Use cases">Casos de uso</a>
-      <a href="#guia" data-en="Guide">Guía</a>
+      <a href="#catalogo" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="4" height="16" rx="1"/><path d="M11 4v16M15 5l5 14"/></svg><span data-en="Library">Biblioteca</span></a>
+      <a href="#guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg><span data-en="Guide">Guía</span></a>
     </nav>
     <div class="site-actions">
       <button id="language" type="button" aria-label="Español (ES). Cambiar a inglés" title="Español (ES). Cambiar a inglés" hidden>
@@ -35,16 +35,12 @@
         <span class="full" data-en="Star on GitHub">Dale una estrella en GitHub</span><span class="short" data-en="Star on GitHub">Dar estrella</span>
       </a>
     </div>
-    <button id="menu" aria-label="Menú de navegación" data-en-aria-label="Navigation menu" aria-controls="nav" aria-expanded="false" hidden>
-      <svg viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg>
-    </button>
   </header>
   <main>
     <section class="hero" id="catalogo" aria-label="Biblioteca" data-en-aria-label="Library">
       <div id="terrain" aria-hidden="true"><canvas></canvas><canvas></canvas></div>
       <div class="library-heading" hidden>
         <div><div role="heading" aria-level="1">{{wordmark}}</div><p data-en="Your presentation library, always within reach.">Tu biblioteca de presentaciones, siempre a mano.</p></div>
-        <a class="star" href="#crear" data-en="Create with AI ↓">Crear con IA ↓</a>
       </div>
       <div id="toolbar" hidden>
         <label class="search">
@@ -109,6 +105,14 @@
       </div>
       <div id="cards">{{links}}</div>
     </section>
+  <div id="guide">
+    <nav id="guide-links" aria-label="Secciones de la guía" data-en-aria-label="Guide sections">
+      <a href="#crear" data-en="Create with AI">Crear con IA</a>
+      <a href="#proyecto" data-en="How it works">Cómo funciona</a>
+      <a href="#casos" data-en="Use cases">Casos de uso</a>
+      <a href="#guia" data-en="Fork and publish">Fork y publicación</a>
+      <a href="#agentes" data-en="AI prompts">Prompts de IA</a>
+    </nav>
     <section id="crear" class="feature" aria-labelledby="create-heading">
       <div class="story">
         <div>
@@ -117,7 +121,7 @@
           <p data-en="Turn an idea into a presentation with your AI coding agent. Save it on GitHub and share a link.">Usa tu agente de IA para crear una presentación. Guárdala en GitHub y compártela con un enlace.</p>
           <div class="links">
             <a class="star" href="#agentes" data-en="Create with AI ↓">Crear con IA ↓</a>
-            <a class="text-link" id="open-library" href="#catalogo" data-en="Browse library ↑">Ver biblioteca ↑</a>
+            <a class="text-link" id="open-library" href="#catalogo" data-en="Browse library →">Ver biblioteca →</a>
           </div>
         </div>
         <div class="deck-stack">
@@ -382,8 +386,9 @@ git push origin main</code></pre>
         </ol>
       </div>
     </section>
+    <footer>slAIdes · © Oscar Lobaton <a href="https://github.com/0vas/slAIdes#:~:text=Star" data-en="☆ Star the project on GitHub for free">☆ Dale una estrella en GitHub, es gratis</a><a href="#guide" data-en="Back to top ↑">Volver arriba ↑</a></footer>
+  </div>
   </main>
-  <footer>slAIdes · © Oscar Lobaton <a href="https://github.com/0vas/slAIdes#:~:text=Star" data-en="☆ Star the project on GitHub for free">☆ Dale una estrella en GitHub, es gratis</a><a href="#catalogo" data-en="Back to top ↑">Volver arriba ↑</a></footer>
   <dialog aria-labelledby="title">
     <button id="close" data-en="← Back">← Volver</button>
     <article>

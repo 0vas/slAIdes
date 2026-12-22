@@ -114,7 +114,19 @@ function renderEditor(keys) {
           </div>`
 }
 
-export function renderGallery(entries) {
+function renderOwner(owner) {
+  if (!owner) return ''
+  const { login, name, avatar } = owner
+  const portrait = avatar
+    ? `<img src="./_shelf/${avatar.file}" width="36" height="36" alt="">`
+    : `<b aria-hidden="true">${escapeHtml(login[0].toUpperCase())}</b>`
+  const label = escapeHtml(name ? name + ' · @' + login : '@' + login)
+  return `<a class="owner" href="https://github.com/${encodeURIComponent(login)}" target="_blank" rel="noopener noreferrer" data-login="${escapeHtml(login)}" aria-label="${label} · GitHub" title="${label} · GitHub">
+    ${portrait}<span>${name ? '<strong>' + escapeHtml(name) + '</strong>' : ''}<span>@${escapeHtml(login)}</span></span>
+  </a>`
+}
+
+export function renderGallery(entries, owner = null) {
   const template = readFileSync(new URL('./gallery.html', import.meta.url), 'utf8')
   const topics = []
   const links = entries.map(({ slug, title, description, format, topic, previews = [] }, index) => {
@@ -145,6 +157,7 @@ export function renderGallery(entries) {
     </a>`
   })
   const sections = {
+    owner: renderOwner(owner),
     wordmark: '<b class="wordmark">sl<i>AI</i>des</b>',
     prepareEditor: renderEditor(['prepare']),
     createEditor: renderEditor(['talk', 'workshop', 'proposal']),

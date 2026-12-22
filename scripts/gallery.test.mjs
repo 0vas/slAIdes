@@ -108,7 +108,7 @@ test('motion control sits beside the VHS arrows and outside the header', () => {
 
 test('the bilingual fork guide is reachable from the library and covers publication', () => {
   const html = renderGallery([{ slug: 'demo', title: 'Demo' }])
-  assert.match(html, /href="#guia" data-en="Guide">Guía/)
+  assert.ok(html.includes('href="#guia" data-en="Fork and publish"'))
   const guide = html.match(/<section id="guia"[\s\S]*?<\/section>/)?.[0]
   assert.ok(guide)
   assert.match(guide, /href="https:\/\/github.com\/0vas\/slAIdes\/fork"/)
@@ -154,4 +154,16 @@ test('slAIdes connects the shelf, the library and the bilingual agent walkthroug
   assert.match(html, /id="crear"[\s\S]*?href="#agentes"/)
   assert.match(html, /href="#crear" data-en="Create with AI"/)
   assert.match(html, /id="open-library" href="#catalogo"/)
+})
+
+test('primary navigation separates decks from the guide and its deep links', () => {
+  const html = renderGallery([{ slug: 'demo', title: 'Demo' }])
+  const nav = html.match(/<nav id="nav"[^>]*>([\s\S]*?)<\/nav>/)[1]
+  assert.deepEqual([...nav.matchAll(/href="(#[^"]+)"/g)].map(m => m[1]), ['#catalogo', '#guide'])
+  const [home, guide] = html.split('<div id="guide">')
+  assert.ok(home.includes('id="cards"'))
+  assert.ok(!home.includes('id="crear"'))
+  for (const section of ['crear', 'proyecto', 'casos', 'guia', 'agentes']) {
+    assert.ok(guide.includes('id="' + section + '"'))
+  }
 })
