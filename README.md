@@ -8,7 +8,7 @@
   <a href="LICENSE"><img height="19" alt="License MIT" src="https://img.shields.io/badge/License-MIT-D89A29.svg"></a>
   <a href="docs/release-workflow.md"><img height="19" alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-AD235D.svg"></a>
   <a href="CONTRIBUTING.md"><img height="19" alt="PRs welcome" src="https://img.shields.io/badge/PRs-welcome-268662.svg"></a>
-  <a href="https://sli.dev/"><img height="19" alt="Slidev 52.15.2" src="https://img.shields.io/badge/Slidev-52.15.2-2B90B6.svg"></a>
+  <a href="https://sli.dev/"><img height="19" alt="Slidev 52.20.1" src="https://img.shields.io/badge/Slidev-52.20.1-2B90B6.svg"></a>
 </p>
 
 <p align="center">

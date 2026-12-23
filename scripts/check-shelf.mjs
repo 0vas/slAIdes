@@ -328,6 +328,10 @@ try {
   await repo.fill('octocat/slides-demo')
   assert.equal(await page.getAttribute('#fork-pages', 'href'), 'https://github.com/octocat/slides-demo/settings/pages')
   assert.match(await page.textContent('#guia pre'), /git clone https:\/\/github.com\/octocat\/slides-demo.git/)
+  for (const invalid of ['owner/repo?branch=main', 'owner/repo/extra', 'owner/repo#section', 'owner/..']) {
+    await repo.fill(invalid)
+    assert.equal(await page.locator('#fork-pages[href], #fork-actions[href], #fork-deploy[href]').count(), 0)
+  }
   await repo.fill('owner/repo; exit')
   assert.equal(await page.getAttribute('#fork-pages', 'href'), null)
   assert.doesNotMatch(await page.textContent('#guia pre'), /exit/)
@@ -339,6 +343,8 @@ try {
     assert.equal(await step.getAttribute('aria-current'), 'step')
   }
   await page.setViewportSize({ width: 390, height: 844 })
+  // Let the media query listener move the scenes and the next frame reveal them.
+  await page.locator('#guia li .fork-scene:visible').nth(3).waitFor()
   assert.equal(await page.locator('#guia li .fork-scene:visible').count(), 4)
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.locator('#guia .fork-demo .fork-scene').first().waitFor({ state: 'attached' })

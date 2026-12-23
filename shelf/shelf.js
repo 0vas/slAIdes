@@ -841,13 +841,13 @@ const forkPath = $('#fork-path')
 function updateForkGuide() {
   const path = forkPath.value.trim()
   const valid = /^[a-z0-9][a-z0-9-]*\/[a-z0-9_][a-z0-9_.-]*$/i.test(path) && !path.endsWith('.git')
-  const base = 'https://github.com/' + path
+  const repoPath = valid ? path.split('/').map(encodeURIComponent).join('/') : null
   for (const [selector, suffix] of [
     ['#fork-actions', '/actions'],
     ['#fork-pages', '/settings/pages'],
     ['#fork-deploy', '/actions/workflows/deploy.yml'],
   ]) {
-    if (valid) $(selector).href = base + suffix
+    if (valid) $(selector).href = new URL('/' + repoPath + suffix, 'https://github.com').href
     else $(selector).removeAttribute('href')
   }
   $('#demo-repo').textContent = valid ? path : '0vas/slAIdes'

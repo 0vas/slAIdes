@@ -27,7 +27,7 @@
 </template>
 
 <script setup>
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 
 const props = defineProps({
   ariaLabel: { type: String, default: 'Mermaid diagram' },
@@ -42,7 +42,7 @@ const props = defineProps({
 
 const container = ref(null)
 const error = ref('')
-const uid = Math.random().toString(36).slice(2)
+const uid = useId()
 let active = true
 let renderCount = 0
 
