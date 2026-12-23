@@ -23,7 +23,16 @@ export function buildStaticDeck(directory, output) {
 export function serveStaticDeck(directory, port) {
   const root = resolve(directory)
   const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp' }
-  const server = createServer((request, response) => {
+  // Join duplicate Host headers so ambiguous requests fail the exact match.
+  const server = createServer({ joinDuplicateHeaders: true }, (request, response) => {
+    // Loopback binding alone does not prevent DNS rebinding.
+    const host = request.headers.host?.toLowerCase()
+    const localPort = request.socket.localPort
+    const suffix = localPort === 80 ? '' : `:${localPort}`
+    if (host !== `127.0.0.1${suffix}` && host !== `localhost${suffix}`) {
+      response.writeHead(403).end('Forbidden')
+      return
+    }
     try {
       const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname)
       let file = resolve(root, `.${pathname}`)
