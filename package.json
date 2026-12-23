@@ -20,19 +20,19 @@
     "package": "node scripts/release.mjs package"
   },
   "dependencies": {
-    "@slidev/cli": "^52.15.2",
+    "@slidev/cli": "^52.20.1",
     "@slidev/theme-default": "^0.25.0",
     "@vueuse/motion": "^3.0.3",
     "echarts": "^6.1.0",
-    "mermaid": "^11.15.0",
+    "mermaid": "^13.0.0",
     "qrcode": "^1.5.4",
     "three": "^0.184.0",
-    "vue": "^3.5.16"
+    "vue": "^3.5.48"
   },
   "devDependencies": {
-    "@slidev/parser": "^52.15.2",
+    "@slidev/parser": "^52.20.1",
     "htmlparser2": "^12.0.0",
     "playwright-chromium": "^1.65.1",
-    "vite": "^8.1.5"
+    "vite": "^8.1.7"
   }
 }
