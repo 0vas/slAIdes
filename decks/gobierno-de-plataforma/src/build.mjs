@@ -18,7 +18,8 @@ const values = {
   anton:data('../../../shelf/fonts/anton.woff2','font/woff2'),
   portrait:data(media+'oscar.jpg','image/jpeg'), tt:data(media+'tt.webp','image/webp'), pe:data(media+'pe.jpg','image/jpeg'),
   qr:data('../../../data/speaker/linkedin-qr.svg','image/svg+xml'),
-  name:esc(who.name), role:esc(who.headline+' en '+who.organization),
+  name:esc(who.name), speakerTitle:esc(who.name).replace(' ', '<br>'), headline:esc(who.headline), company:esc(who.organization),
+  linkedinHandle:esc(who.linkedin.handle.replace(/^in\//,'@')),
   handle:esc(who.profiles.find(p=>p.label==='GitHub').value), linkedin:esc(who.linkedin.url),
 }
 const content=scenes.map((s,i)=>s.replace('</section>', '<aside class="notes">'+esc(notes[i])+'</aside></section>')).join('\n')

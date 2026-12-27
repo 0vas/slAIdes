@@ -74,9 +74,9 @@ const leadership = `
   </g>`
 
 const conversations = [
- ['PPO','#ffabc8','¿Dónde esperan?','Entornos y evidencias','sin tickets.'],
- ['PTL','#74dfbf','¿Cómo lo resolvemos?','Prueba conjunta','de reversión.'],
- ['PEL','#d6beff','¿Quién lo sostiene?','Guardia y capacidad','de soporte.']
+ ['PPO','#ffabc8','Visión de producto','Que cada equipo pueda recuperarse','sin depender de un operador.'],
+ ['PTL','#74dfbf','Diseño técnico','Conservar la versión anterior','y probar la vuelta atrás.'],
+ ['PEL','#d6beff','Orquestación','Coordinar especialistas y guardia','para ensayar con ambos equipos.']
 ].map(([role,color,title,a,b],i)=>{
  const y=86+i*166
  return `<g data-contact="${role}" ${i?'data-show="'+i+'"':''}>
@@ -99,5 +99,8 @@ export function organization(stage) {
    core:()=>leadership,
    contacts:()=>`<path class="dependency" d="M328 196H448V86M328 389H448V196"/>${conversations}`
  }
- return `<svg class="orgchart" viewBox="0 0 1428 510" text-anchor="middle" fill="#fff">${domains}${right[stage]()}</svg>`
+ const left=stage==='contacts' ? domains
+   .replace('y="207"','y="184"').replace('>Pagos</text>','>Pagos</text><text x="188" y="224" fill="#381e33" class="detail">«Un botón»</text>')
+   .replace('y="400"','y="377"').replace('>Cobros</text>','>Cobros</text><text x="188" y="417" fill="#381e33" class="detail">«Soporte 24/7»</text>') : domains
+ return `<svg class="orgchart" viewBox="0 0 1428 510" text-anchor="middle" fill="#fff">${left}${right[stage]()}</svg>`
 }

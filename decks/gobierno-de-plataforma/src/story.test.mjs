@@ -136,7 +136,7 @@ test('closing assembly adds to the same five planes and separates product owners
   const steps=[['infra'],['sec','sre'],['ci'],['dev'],['pagos','cobros']]
   for(const [i,step] of steps.entries()){
     pieces.push(...step)
-    const frame=scenes[scenes.length-steps.length+i][2]
+    const frame=scene("step"+(i+1))
     assert.deepEqual([...frame.matchAll(/data-brick="(\w+)"/g)].map(m=>m[1]),pieces)
     assert.doesNotMatch(frame,/90 días|80 %|12 casos/)
   }
@@ -177,4 +177,50 @@ test('one platform roadmap groups work by outcome while preserving each specialt
     await page.keyboard.press('ArrowLeft')
     assert.deepEqual(await positions(),start)
   }finally{await browser.close()}
+})
+
+test('vision, technical feasibility and orchestration stay distinct through the final landscape',()=>{
+  assert.match(scene('dialogue'),/PPO.*visión/is)
+  assert.match(scene('dialogue'),/PEL.*orquesta/is)
+  assert.match(scene('priorities'),/PTL.*v17/is)
+  const map=scene('planes')
+  const control=map.slice(map.indexOf('data-plane="dev"'),map.indexOf('data-plane="ci"'))
+  assert.match(control,/Internal Developer Portal/)
+  assert.doesNotMatch(control,/GitHub/)
+  assert.match(map.slice(map.indexOf('data-plane="ci"'),map.indexOf('data-plane="infra"')),/GitHub Actions/)
+  assert.match(scenes.at(-1)[1],/landscape/)
+  const end=scene('landscape')
+  for(const word of ['PEL','PPO','PTL','Pagos','Cobros','Roadmap','Infra','Sec','SRE','slAIdes']) assert.ok(end.includes(word),word)
+  assert.equal(end.match(/href="#unit-/g)?.length,5)
+})
+
+test('executive map connects users to the core and both safeguards span the journey',()=>{
+  const map=scene('landscape')
+  for(const term of ['FinOps','Soporte','IDP','GitHub Actions','AKS','Zero Trust','trazas','v17','v18']) assert.ok(map.includes(term),term)
+  assert.equal(map.match(/class="cross-plane"/g)?.length,2)
+  assert.match(map,/class="feedback"/)
+})
+
+test('one Platform Engineer role spans five specializations and the executive map',()=>{
+  const role=scene('lanes')
+  assert.match(role,/Platform Engineer/)
+  assert.match(role,/Diseñan, construyen y operan/)
+  for(const plane of ['dev','ci','infra','sre','sec']) assert.ok(role.includes('href="#unit-'+plane+'"'))
+  assert.match(scene('landscape'),/Platform Engineers/)
+})
+
+test('the shared outcome clears the role caption at presentation size',async()=>{
+  const {chromium}=await import('playwright-chromium')
+  const browser=await chromium.launch()
+  try {
+    const page=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'reduce'})
+    const number=scenes.findIndex(m=>m[1].split(' ').includes('lanes'))+1
+    await page.goto(new URL('../index.html#'+number,import.meta.url).href)
+    await page.evaluate(()=>document.fonts.ready)
+    await page.keyboard.press('ArrowRight')
+    await page.keyboard.press('ArrowRight')
+    const diagram=await page.locator('.lanes .cutaway').boundingBox()
+    const caption=await page.locator('.lanes .bottom').boundingBox()
+    assert.ok(diagram.y+diagram.height+8<caption.y)
+  } finally {await browser.close()}
 })

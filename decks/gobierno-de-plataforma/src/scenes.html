@@ -1,31 +1,60 @@
 <section class="scene ink front" data-title="Una plataforma, bloque a bloque" data-line="01 · La espera" data-steps="0"><small>Team Topologies × Platform Engineering</small><h1>Una plataforma,<br><em>bloque a bloque.</em></h1><p>De equipos separados a una plataforma como producto.</p><svg class="model" viewBox="0 0 800 805"><path d="M50 468L405 283L760 468L405 660Z" fill="none" stroke="#937684" stroke-width="2" stroke-dasharray="7 9"/><g class="part pos0"><use href="#unit-dev" transform="translate(235 0) scale(1.23)"/></g><g class="part pos1"><use href="#unit-ci" transform="translate(59 149) scale(1.23)"/></g><g class="part pos2"><use href="#unit-infra" transform="translate(414 149) scale(1.23)"/></g><g class="part pos3"><use href="#unit-sec" transform="translate(59 332) scale(1.23)"/></g><g class="part pos4"><use href="#unit-sre" transform="translate(414 332) scale(1.23)"/></g><g class="payload"><use href="#change" transform="translate(288 325) scale(1.16)"/></g></svg>
 </section>
-<section class="scene paper bio" data-title="Oscar Lobaton Salas" data-line="01 · La espera">
-  <div class="photo"><img src="{{portrait}}" alt="{{name}}"></div>
-  <div class="bioText"><small>Producto y operación</small><h2>{{name}}</h2><strong>{{role}}</strong>
-  <p>Ex Platform Product Lead en Credicorp.<br>Cofundador de Platform Engineering Perú.</p>
-  <a href="{{linkedin}}" target="_blank" rel="noopener"><img src="{{qr}}" alt="QR de LinkedIn">Conversemos<br>en LinkedIn ↗</a></div>
+<section class="scene ink bio" data-title="{{name}}" data-line="01 · Apertura">
+  <div class="speaker-story">
+    <small>Producto y operación</small>
+    <div class="identity">
+      <img src="{{portrait}}" alt="{{name}}">
+      <div><h2>{{speakerTitle}}<em>.</em></h2><p><b>{{headline}}</b> · {{company}}</p></div>
+    </div>
+    <div class="experience">
+      <div>
+        <small>Trayectoria</small>
+        <p><b>Credicorp</b>Ex Platform Product Lead</p>
+        <p><b>Platform Engineering Perú</b>Cofundador</p>
+      </div>
+      <div>
+        <small>Otras charlas</small>
+        <a href="https://slaides.0vas.com/abstraccion-o-friccion-f13/" target="_blank" rel="noopener"><b>Abstracción o fricción ↗</b>Diseño de plataformas</a>
+        <a href="https://slaides.0vas.com/devex-metricas-era-ia/" target="_blank" rel="noopener"><b>DevEx en la era de la IA ↗</b>Métricas de entrega</a>
+      </div>
+    </div>
+  </div>
+  <a class="speaker-web" href="https://0vas.com/" target="_blank" rel="noopener">0vas.com ↗</a>
+  <a class="connect" href="{{linkedin}}" target="_blank" rel="noopener">
+    <strong>Sigamos<br>conversando.</strong>
+    <img src="{{qr}}" alt="QR para conectar con {{name}} en LinkedIn">
+    <b>LinkedIn ↗</b><span>{{linkedinHandle}}</span>
+  </a>
 </section>
-<section class="scene paper silos" data-title="Las esperas del cambio 042" data-line="01 · La espera" data-steps="2">
-<h2>Una hora para corregir.<br><em>Tres días para publicar.</em></h2>
-<div class="timeline"><div><b>Pagos</b>Ajusta los reintentos.</div><div data-show="1"><b>Infra · 2 días</b>Prepara el entorno.</div><div data-show="2"><b>Sec · 1 día</b>Revisa la evidencia.</div></div>
-<svg viewBox="0 0 1440 210"><path d="M18 120H1420" stroke="#25152d" stroke-width="6"/>
-<path d="M18 120H1420" stroke="#25152d" stroke-width="28" stroke-dasharray="3 36"/>
-<path data-show="1" d="M58 120H964" stroke="#9c2756" stroke-width="26"/><path data-show="2" d="M964 120H1418" stroke="#e3693d" stroke-width="26"/>
-<g class="delay"><use href="#change" transform="translate(5 -9) scale(.69)"/></g></svg>
-<div class="bottom">Caso simulado · ¿Quién responde por la espera del cambio 042?</div>
-<div class="queues"><svg viewBox="0 0 270 265"><use href="#unit-dev" transform="translate(0 0) scale(1)"/></svg><div data-show="1"><svg viewBox="0 0 270 265"><use href="#unit-infra" transform="translate(0 0) scale(1)"/></svg></div><div data-show="2"><svg viewBox="0 0 270 265"><use href="#unit-sec" transform="translate(0 0) scale(1)"/></svg></div></div>
+<section class="scene paper silos" data-title="Por qué Pagos espera tres días" data-line="01 · La espera" data-steps="2">
+<h2>Pagos corrigió el error en una hora.<br><em>¿Por qué tardó tres días en publicarlo?</em></h2>
+<svg class="waitmap" viewBox="0 0 1428 430" role="img" aria-label="El código está listo. El equipo espera 48 horas por un entorno y 24 más por la revisión de permisos.">
+ <g fill="#25152d" font-size="30" font-weight="700">
+  <use href="#unit-dev" transform="translate(16 18) scale(.57)"/>
+  <text x="187" y="85">Pagos</text><text x="187" y="128" font-weight="520">Corrige el código</text>
+  <g data-show="1"><use href="#unit-infra" transform="translate(503 18) scale(.57)"/>
+   <text x="675" y="85">Infra</text><text x="675" y="128" font-weight="520">Prepara el entorno</text></g>
+  <g data-show="2"><use href="#unit-sec" transform="translate(990 18) scale(.57)"/>
+   <text x="1165" y="85">Seguridad</text><text x="1165" y="128" font-weight="520">Revisa permisos</text></g>
+  <rect x="35" y="309" width="1360" height="23" rx="11" fill="#dfd8d8"/>
+  <g data-show="1"><rect x="35" y="309" width="906" height="23" rx="10" fill="#85284f"/><text x="475" y="394" text-anchor="middle">48 h esperando el entorno</text></g>
+  <g data-show="2"><rect x="941" y="309" width="454" height="23" rx="10" fill="#cf5628"/><text x="1168" y="394" text-anchor="middle">24 h esperando permisos</text></g>
+  <g class="parcel"><use href="#change" transform="translate(-3 182) scale(.68)"/></g>
+ </g>
+</svg>
+<div class="bottom">Caso simulado · Cambio 042. ¿Quién responde por las 72 horas de espera?</div>
 </section>
 <section class="scene paper books" data-title="Dos lecturas de la espera" data-line="01 · La espera">
   <h2>¿Qué explica <em>la espera?</em></h2>
   <div class="shelf">
-    <a href="https://teamtopologies.com/key-concepts" target="_blank" rel="noopener"><img src="{{tt}}" alt="Team Topologies"><div><small>Team Topologies</small><b>¿Qué debe dominar Pagos?</b><p>Reducir la carga cognitiva.</p></div></a>
-    <a href="https://www.oreilly.com/library/view/platform-engineering/9781098153632/" target="_blank" rel="noopener"><img src="{{pe}}" alt="Platform Engineering"><div><small>Platform Engineering</small><b>¿Qué necesita quien publica?</b><p>Diseñar con el usuario.</p></div></a>
+    <a href="https://teamtopologies.com/key-concepts" target="_blank" rel="noopener"><img src="{{tt}}" alt="Team Topologies"><div><small>Team Topologies</small><b>¿Qué debe dominar Pagos?</b><p>Si publicar exige dominar tres oficios, hay que revisar los límites del equipo.</p></div></a>
+    <a href="https://www.oreilly.com/library/view/platform-engineering/9781098153632/" target="_blank" rel="noopener"><img src="{{pe}}" alt="Platform Engineering"><div><small>Platform Engineering</small><b>¿Qué necesita quien publica?</b><p>El core descubre una necesidad común y mantiene la solución en producción.</p></div></a>
   </div>
 <div class="credits">Matthew Skelton y Manuel Pais<span>Camille Fournier e Ian Nowland</span></div>
 </section>
 <section class="scene ink interactions" data-title="Team Topologies · Cuatro equipos y tres interacciones" data-line="01 · La espera" data-steps="2">
-<small>Team Topologies · Skelton y Pais</small>
+<small><a href="https://teamtopologies.com/key-concepts" target="_blank" rel="noopener">Team Topologies · Skelton y Pais · Conceptos clave ↗</a></small>
 <h2>¿Cómo reducir la carga cognitiva <em>de Pagos?</em></h2>
 <svg viewBox="0 0 1428 450" role="img" aria-label="Pagos trabaja con Plataforma y consume un motor especializado. Un equipo habilitador facilita el aprendizaje temporal.">
  <g font-weight="700" font-size="29" text-anchor="middle" fill="#fff">
@@ -49,12 +78,12 @@
   </g>
  </g>
 </svg>
-<div class="bottom">Pagos sigue respondiendo por el cobro.</div>
+<div class="bottom">Como en una cocina, el chef responde por el plato aunque otro equipo mantenga el horno.</div>
 </section>
 <section class="scene paper mindset" data-title="Qué conserva Pagos" data-line="01 · La espera" data-steps="1"><small>Team Topologies · De colaboración a servicio</small><h2>¿Qué debe <em>conservar Pagos?</em></h2>
 <div class="transferboard"><b>Pagos</b><span>Corregir y operar el cobro</span><b>Core de plataforma</b></div>
 <div class="movingwork"><div><svg viewBox="0 0 270 265"><g class="flight"><use href="#unit-infra" transform="translate(0 0) scale(1)"/></g></svg><strong>Entornos</strong></div><div><svg viewBox="0 0 270 265"><g class="flight"><use href="#unit-sec" transform="translate(0 0) scale(1)"/></g></svg><strong>Permisos</strong></div><div><svg viewBox="0 0 270 265"><g class="flight"><use href="#unit-sre" transform="translate(0 0) scale(1)"/></g></svg><strong>Telemetría</strong></div></div>
-<div class="bottom" data-show="1">Primero colaboran. Después, Pagos publica sin tickets.</div>
+<div class="bottom" data-show="1">El core mantiene el horno. Pagos sigue respondiendo por el plato.</div>
 </section>
 <section class="scene ink org topology" data-title="Cada equipo coordina tres áreas." data-line="02 · La transición · 1 de 4" data-steps="2">
 <h2>Cada equipo coordina <em>tres áreas.</em></h2>
@@ -72,13 +101,13 @@
 <h2>El PEL dirige. <em>PPO y PTL son pares.</em></h2>
 <div class="orgkey"><span>Modelo propuesto</span><span>Uso de la plataforma</span></div>
 {{core}}
-<div class="bottom"><span>El PEL dirige a dos pares. El PPO prioriza con los usuarios y el PTL define la solución técnica.</span><span>PEL y PPO acuerdan la visión. El PTL dirige el diseño técnico.</span></div>
+<div class="bottom"><span>El PEL dirige a dos pares. El PPO define la visión de producto y el PTL define la solución técnica.</span><span>El PEL orquesta el core. El PPO define la visión y el PTL la lleva a la práctica.</span></div>
 </section>
-<section class="scene ink org dialogue" data-title="¿Con quién habla cada equipo?" data-line="02 · La transición · 4 de 4" data-steps="2">
-<h2>¿Con quién habla <em>cada equipo?</em></h2>
-<div class="orgkey"><span>Colaboración directa</span><span>Sin aprobaciones en cadena</span></div>
+<section class="scene ink org dialogue" data-title="Cómo se transforma una petición en un producto" data-line="02 · La transición · 4 de 4" data-steps="2">
+<h2>Pagos pide un botón. <em>¿Qué construimos?</em></h2>
+<div class="orgkey"><span>Usuarios internos</span><span>Objetivo de empresa · Evitar interrupciones en los cobros</span></div>
 {{contacts}}
-<div class="bottom"><span>El PPO observa las dos entregas y propone una prioridad común al PEL.</span><span>El PTL acuerda con los dos equipos qué declarar, qué comprobar y cómo revertir.</span><span>Una prioridad común. Cada equipo decide cuándo publicar.</span></div>
+<div class="bottom"><span>El PPO define la visión del producto tecnológico a partir de la estrategia y el uso real.</span><span>El PTL propone cómo lograrlo y qué riesgos resolver.</span><span>El PEL orquesta el conjunto y responde por la recuperación del servicio de plataforma.</span></div>
 </section>
 <section class="scene lilac dual" data-title="Una persona, dos responsabilidades" data-line="02 · El equipo" data-steps="1">
 
@@ -87,14 +116,14 @@
 <path d="M276 215H1178" stroke="#95235b" stroke-dasharray="12 10" stroke-width="5"/>
 <g class="halfA"><path d="M497 138L720 53L943 138L720 231Z" fill="#bf9efe"/><path d="M497 138V203L720 295V231Z" fill="#6d419b"/><path d="M720 231V295L943 203V138Z" fill="#49226e"/></g>
 <g class="halfB"><path d="M497 138L720 53L943 138L720 231Z" fill="#fb945d"/><path d="M497 138V203L720 295V231Z" fill="#c25131"/><path d="M720 231V295L943 203V138Z" fill="#952d24"/><text x="720" y="157" fill="#27162a" text-anchor="middle" style="font:850 47px Inter">PPO + PTL</text></g></svg>
-<div class="customer"><b>PPO</b><p>Prioriza con usuarios.</p></div><div class="technical"><b>PTL</b><p>Dirige el diseño técnico.</p></div>
-<div class="bottom">El PEL conserva la dirección.</div>
+<div class="customer"><b>PPO</b><p>Define el rumbo.</p></div><div class="technical"><b>PTL</b><p>Dirige el diseño técnico.</p></div>
+<div class="bottom">El PEL coordina la ejecución y la operación.</div>
 <p data-show="1">Separarlos si la operación desplaza al usuario.</p>
 </section>
 <section class="scene ink vision" data-title="Platform Engineering · Conocer a los usuarios" data-line="02 · El equipo" data-steps="2">
-<small>Platform Engineering · Fournier y Nowland</small>
-<h2>¿Cómo sabemos <em>si la ruta sirve?</em></h2>
-<svg viewBox="0 0 1428 456" role="img" aria-label="Los usuarios muestran una entrega, el core extrae la necesidad común y observa si el segundo equipo logra publicar sin ayuda.">
+<small>Platform Engineering · Fournier y Nowland · <a href="https://www.oreilly.com/library/view/platform-engineering/9781098153632/ch05.html" target="_blank" rel="noopener">Cap. 5 ↗</a> · <a href="https://www.oreilly.com/library/view/platform-engineering/9781098153632/ch10.html" target="_blank" rel="noopener">Cap. 10 ↗</a></small>
+<h2>¿Cómo define el PPO <em>el rumbo?</em></em></h2>
+<svg viewBox="0 0 1428 456" role="img" aria-label="El PPO alinea la continuidad del negocio con lo que observa en los usuarios y define la recuperación autónoma como objetivo.">
  <g fill="none" stroke-width="5" stroke-linecap="round">
   <path data-show="1" d="M340 121H538M517 103L538 121L517 139" stroke="#ffae84"/>
   <path data-show="2" d="M865 121H1063M1042 103L1063 121L1042 139" stroke="#83e8cc"/>
@@ -102,23 +131,23 @@
  </g>
  <g font-size="29" font-weight="560" fill="#faf7ed" text-anchor="middle">
   <use href="#unit-dev" transform="translate(80 0) scale(.76)"/>
-  <text x="184" y="241" font-size="36" fill="#cdbdff" font-weight="800">Observar</text>
-  <text x="184" y="286">Pagos muestra</text><text x="184" y="321">la espera.</text>
+  <text x="184" y="241" font-size="36" fill="#cdbdff" font-weight="800">Empresa</text>
+  <text x="184" y="286">Proteger la continuidad</text><text x="184" y="321">de los cobros.</text>
   <g data-show="1">
    <use href="#unit-ci" transform="translate(610 0) scale(.76)"/>
-   <text x="713" y="241" font-size="36" fill="#ffa67f" font-weight="800">Diseñar</text>
-   <text x="713" y="286">El core integra</text><text x="713" y="321">permisos y entrega.</text>
+   <text x="713" y="241" font-size="36" fill="#ffa67f" font-weight="800">Usuarios</text>
+   <text x="713" y="286">Pagos y Cobros esperan</text><text x="713" y="321">ayuda para revertir.</text>
   </g>
   <g data-show="2">
    <use href="#unit-sre" transform="translate(1140 0) scale(.76)"/>
-   <text x="1244" y="241" font-size="36" fill="#83e8cc" font-weight="800">Aprender</text>
-   <text x="1244" y="286">¿Cobros publica</text><text x="1244" y="321">sin ayuda?</text>
+   <text x="1244" y="241" font-size="36" fill="#83e8cc" font-weight="800">Visión del PPO</text>
+   <text x="1244" y="286">Recuperar cada servicio</text><text x="1244" y="321">sin depender de terceros.</text>
    <rect x="389" y="378" width="650" height="63" rx="31" fill="#463064"/>
-   <text x="714" y="420">La experiencia cambia la prioridad.</text>
+   <text x="714" y="420">Medir si pueden revertir sin ayuda.</text>
   </g>
  </g>
 </svg>
-<div class="bottom">Los usuarios ponen a prueba la plataforma.</div>
+<div class="bottom">Como un arquitecto, el PPO escucha a los usuarios y diseña para el conjunto.</div>
 </section>
 <section class="scene paper capabilities" data-title="De herramientas a capacidades" data-line="03 · La plataforma" data-steps="1">
 
@@ -128,8 +157,8 @@
 
 </section>
 <section class="scene ink planes" data-title="Mapa de cinco planos" data-line="03 · La plataforma" data-steps="2"><h2>Cinco planos, <em>un producto.</em></h2><a class="aksref" href="https://github.com/Azure-Samples/aks-platform-engineering" target="_blank" rel="noopener">AKS Internal Developer Platform ↗</a>
-<div class="aks"><div data-plane="dev" style="--face:#b69aff"><svg viewBox="0 0 270 265"><g class="flight"><use href="#unit-dev"/></g></svg><div><b>Developer Control Plane</b><span>IDE · Catálogo · GitHub</span></div></div><div data-plane="ci" style="--face:#ff946d"><svg viewBox="0 0 270 265"><g class="flight"><use href="#unit-ci"/></g></svg><div><b>Integration and Delivery Plane</b><span>Compilar → Registrar → Desplegar</span></div></div><div data-plane="infra" style="--face:#75caff"><svg viewBox="0 0 270 265"><g class="flight"><use href="#unit-infra"/></g></svg><div><b>Dev Team Workload / Resource Plane</b><span>Infra · Recursos de cómputo, datos y red</span></div></div><div data-plane="sre" style="--face:#63e1bd"><svg viewBox="0 0 270 265"><g class="flight"><use href="#unit-sre"/></g></svg><div><b>Monitoring and Logging Plane</b><span>SRE · Observabilidad y trazas</span></div></div><div data-plane="sec" style="--face:#ffd46d"><svg viewBox="0 0 270 265"><g class="flight"><use href="#unit-sec"/></g></svg><div><b>Security Plane</b><span>Sec · Seguridad de accesos</span></div></div></div>
-<div class="flow042"><b>042</b><span>Pagos declara la versión.</span><span>El core valida y empaqueta.</span><span>AKS ejecuta la versión 18.</span></div>
+<div class="aks"><div data-plane="dev" style="--face:#b69aff"><svg viewBox="0 0 270 265"><g class="flight"><use href="#unit-dev"/></g></svg><div><b>Developer Control Plane</b><span>Internal Developer Portal (IDP) · Catálogo y autoservicio</span></div></div><div data-plane="ci" style="--face:#ff946d"><svg viewBox="0 0 270 265"><g class="flight"><use href="#unit-ci"/></g></svg><div><b>Integration and Delivery Plane</b><span>GitHub Actions · Compilar y desplegar</span></div></div><div data-plane="infra" style="--face:#75caff"><svg viewBox="0 0 270 265"><g class="flight"><use href="#unit-infra"/></g></svg><div><b>Dev Team Workload / Resource Plane</b><span>Infra · Recursos de cómputo, datos y red</span></div></div><div data-plane="sre" style="--face:#63e1bd"><svg viewBox="0 0 270 265"><g class="flight"><use href="#unit-sre"/></g></svg><div><b>Monitoring and Logging Plane</b><span>SRE · Observabilidad y trazas</span></div></div><div data-plane="sec" style="--face:#ffd46d"><svg viewBox="0 0 270 265"><g class="flight"><use href="#unit-sec"/></g></svg><div><b>Security Plane</b><span>Sec · Seguridad de accesos</span></div></div></div>
+<div class="flow042"><b>042</b><span>Pagos elige la versión en el portal.</span><span>GitHub Actions valida y empaqueta.</span><span>AKS ejecuta la versión 18.</span></div>
 </section>
 <section class="scene ink selfserve" data-title="El 042 en autoservicio" data-line="03 · La plataforma" data-steps="2"><h2>Pagos publica <em>por autoservicio.</em></h2>
 <div class="assembled"><svg viewBox="0 0 1430 510">
@@ -146,37 +175,57 @@
 <g class="flight"><use href="#unit-ci" transform="translate(630 191) scale(.63)"/></g><text x="715" y="392" text-anchor="middle" fill="white">Desplegar</text>
 <g class="flight"><use href="#unit-infra" transform="translate(1150 191) scale(.63)"/></g><text x="1235" y="392" text-anchor="middle" fill="white">Operar</text>
 <g class="drop"><use href="#change" transform="translate(135 79) scale(.56)"/></g></svg></div>
-<div class="bottom">042 · De Git a producción.</div>
+<div class="bottom">042 · Del portal a producción.</div>
 </section>
-<section class="scene paper lanes" data-title="Un recorrido entre áreas" data-line="03 · La plataforma" data-steps="2">
-<h2>¿Qué activa Pagos <em>al publicar la v18?</em></h2>
-<svg class="cutaway" viewBox="0 0 1428 560" role="img" aria-label="Pagos elige la versión 18. La plataforma coordina entrega, infraestructura, seguridad y observabilidad. Pagos comprueba los cobros.">
- <g font-size="33" font-weight="780" fill="#23162d">
-  <text x="0" y="113">Pagos</text>
-  <rect x="256" y="10" width="410" height="150" rx="23" fill="#efe5fd"/>
-  <use href="#unit-dev" transform="translate(276 9) scale(.54)"/>
-  <text x="441" y="95">Publicar</text>
-  <g data-show="1">
-   <path d="M0 181H440M482 181H1173M1213 181H1428" stroke="#887f99" stroke-width="2" stroke-dasharray="8 9"/>
-   <text x="0" y="375">Core</text>
-   <path d="M461 160V205H1193V240M461 205V240M705 205V240M949 205V240" fill="none" stroke="#703789" stroke-width="6"/>
-   <path d="M446 221L461 236L476 221" fill="none" stroke="#703789" stroke-width="6"/>
-   <g text-anchor="middle" font-size="28">
-<g transform="translate(461 0)"><circle cy="331" r="99" fill="#ffdfcc"/><use href="#unit-ci" transform="translate(-80 251) scale(.59)"/><text y="487">Desplegar</text></g>
-<g transform="translate(705 0)"><circle cy="331" r="99" fill="#d3edff"/><use href="#unit-infra" transform="translate(-80 251) scale(.59)"/><text y="487">Ejecutar</text></g>
-<g transform="translate(949 0)"><circle cy="331" r="99" fill="#fff0ba"/><use href="#unit-sec" transform="translate(-80 251) scale(.59)"/><text y="487">Autorizar</text></g>
-<g transform="translate(1193 0)"><circle cy="331" r="99" fill="#c6f3e8"/><use href="#unit-sre" transform="translate(-80 251) scale(.59)"/><text y="487">Observar</text></g>
-   </g>
+<section class="scene paper lanes" data-title="Platform Engineer · Un rol transversal" data-line="03 · La plataforma" data-steps="2">
+<h2>Platform Engineer. <em>Un rol transversal.</em></h2>
+<svg class="cutaway" viewBox="0 0 1428 540" role="img" aria-label="Todos los Platform Engineers comparten la responsabilidad de la ruta. Cada uno profundiza en un plano distinto para que Pagos pueda volver a la versión anterior.">
+ <rect x="0" y="8" width="1428" height="110" rx="18" fill="#281839"/>
+ <g text-anchor="middle">
+  <text x="714" y="48" fill="#e3c9ff" font-size="23" font-weight="770" letter-spacing="2">RESPONSABILIDAD COMPARTIDA</text>
+  <text x="714" y="92" fill="#fffaf3" font-size="34" font-weight="740">Diseñan, construyen y operan juntos la ruta de autoservicio.</text>
+  <g transform="translate(142 0)">
+   <path d="M0 118V184" stroke="#dbcbff" stroke-width="42"/>
+   <circle cy="229" r="89" fill="#dbcbff"/>
+   <use href="#unit-dev" transform="translate(-78 149) scale(.58)"/>
+   <text y="361" font-size="25" font-weight="820">Control · DevEx</text>
+   <g data-show="1" font-size="26" fill="#463654"><text y="404">Mostrar versiones</text><text y="435">en el portal</text></g>
+  </g>
+  <g transform="translate(428 0)">
+   <path d="M0 118V184" stroke="#ffcfb7" stroke-width="42"/>
+   <circle cy="229" r="89" fill="#ffcfb7"/>
+   <use href="#unit-ci" transform="translate(-78 149) scale(.58)"/>
+   <text y="361" font-size="25" font-weight="820">Entrega · CI/CD</text>
+   <g data-show="1" font-size="26" fill="#463654"><text y="404">Automatizar</text><text y="435">la reversión</text></g>
+  </g>
+  <g transform="translate(714 0)">
+   <path d="M0 118V184" stroke="#c9e6ff" stroke-width="42"/>
+   <circle cy="229" r="89" fill="#c9e6ff"/>
+   <use href="#unit-infra" transform="translate(-78 149) scale(.58)"/>
+   <text y="361" font-size="25" font-weight="820">Recursos · Infra</text>
+   <g data-show="1" font-size="26" fill="#463654"><text y="404">Conservar el entorno</text><text y="435">de la v17</text></g>
+  </g>
+  <g transform="translate(1000 0)">
+   <path d="M0 118V184" stroke="#aeeedb" stroke-width="42"/>
+   <circle cy="229" r="89" fill="#aeeedb"/>
+   <use href="#unit-sre" transform="translate(-78 149) scale(.58)"/>
+   <text y="361" font-size="25" font-weight="820">Observabilidad · SRE</text>
+   <g data-show="1" font-size="26" fill="#463654"><text y="404">Detectar la caída</text><text y="435">de los cobros</text></g>
+  </g>
+  <g transform="translate(1286 0)">
+   <path d="M0 118V184" stroke="#ffdf90" stroke-width="42"/>
+   <circle cy="229" r="89" fill="#ffdf90"/>
+   <use href="#unit-sec" transform="translate(-78 149) scale(.58)"/>
+   <text y="361" font-size="25" font-weight="820">Seguridad · Sec</text>
+   <g data-show="1" font-size="26" fill="#463654"><text y="404">Validar quién</text><text y="435">puede revertir</text></g>
   </g>
   <g data-show="2">
-   <path d="M1193 232V165M1178 181L1193 164L1208 181" fill="none" stroke="#176454" stroke-width="6"/>
-   <rect x="898" y="10" width="522" height="150" rx="23" fill="#c6f3e8"/>
-   <path d="M923 93H956L971 52L991 120L1005 90H1040" fill="none" stroke="#176454" stroke-width="7"/>
-   <text x="1060" y="97">Verificar cobros</text>
+   <path d="M142 459V476H1286V459M428 459V476M714 459V496M1000 459V476" stroke="#743957" stroke-width="3" fill="none"/>
+   <text x="714" y="532" font-size="32" font-weight="830" fill="#793453">Pagos puede volver a la v17 sin abrir un ticket.</text>
   </g>
  </g>
 </svg>
-<div class="bottom">El core opera la ruta. Pagos responde por el cobro.</div>
+<div class="bottom">Solo cambia el plano de especialidad. El core responde por la ruta completa.</div>
 </section>
 <section class="scene ink journey" data-title="Journey, golden path y happy path" data-line="03 · La plataforma" data-steps="2">
 
@@ -186,62 +235,65 @@
 <path data-show="1" d="M330 130H1350" stroke="#ffce57" stroke-width="18"/>
 <path data-show="2" d="M990 130Q1050 130 1090 212T1200 294H1350" fill="none" stroke="#ff8863" stroke-width="13"/>
 <g fill="#faf7ed"><circle cx="25" cy="130" r="18"/><circle cx="330" cy="130" r="18"/><circle cx="660" cy="130" r="18"/><circle cx="990" cy="130" r="18"/><circle cx="1350" cy="130" r="18"/><text y="81">Decidir</text><text y="81" x="265">Preparar</text><text y="81" x="595">Validar</text><text y="81" x="920">Publicar</text><text y="81" x="1200">Verificar</text><text data-show="2" x="1190" y="258" fill="#ffad90">Revertir</text></g></svg>
-<p data-show="1"><em>Golden path</em> · Ruta recomendada con recuperación.</p>
-<p data-show="2"><em>Happy path</em> · El cobro funciona al primer intento.</p>
+<p data-show="1"><em>Golden path</em> · El itinerario recomendado incluye cómo volver.</p>
+<p data-show="2"><em>Happy path</em> · La entrega termina sin incidentes.</p>
 </section>
 <section class="scene ink backlogs" data-title="De tres backlogs a dos resultados" data-line="04 · El roadmap compartido" data-steps="2">
-<h2>Tres backlogs, <em>dos resultados.</em></h2>
+<h2>¿Por qué Pagos <em>no puede revertir?</em></h2>
 <div class="boards">
   <div class="queue infra"><svg viewBox="0 0 270 265"><use href="#unit-infra"/></svg>Infra</div>
   <div class="queue sec"><svg viewBox="0 0 270 265"><use href="#unit-sec"/></svg>Sec</div>
   <div class="queue sre"><svg viewBox="0 0 270 265"><use href="#unit-sre"/></svg>SRE</div>
-  <div class="target first" data-show="1"><b>01 · Pagos</b>Publicar y volver atrás</div>
-  <div class="target second" data-show="2"><b>02 · Cobros</b>Usar la misma ruta</div>
-  <div class="ticket infra" data-result="publish"><small>INF-08</small>Guardar v17</div>
-  <div class="ticket sec lower" data-result="publish"><small>SEC-12</small>Permitir reversión</div>
-  <div class="ticket sre" data-result="publish"><small>SRE-04</small>Detectar fallos</div>
-  <div class="ticket infra lower" data-result="adopt"><small>INF-09</small>Aislar entorno</div>
-  <div class="ticket sec" data-result="adopt"><small>SEC-11</small>Separar las credenciales</div>
-  <div class="ticket sre lower" data-result="adopt"><small>SRE-05</small>Enviar alertas</div>
+  <div class="target first" data-show="1"><b>1 · Pagos</b>Publicar y volver atrás</div>
+  <div class="target second" data-show="2"><b>2 · Cobros</b>Usar la misma ruta</div>
+  <div class="ticket infra" data-result="publish">Guardar la v17</div>
+  <div class="ticket sec lower" data-result="publish">Autorizar reversión</div>
+  <div class="ticket sre" data-result="publish">Detectar fallos</div>
+  <div class="ticket infra lower" data-result="adopt">Aislar entorno</div>
+  <div class="ticket sec" data-result="adopt">Aislar credenciales</div>
+  <div class="ticket sre lower" data-result="adopt">Alertar a Cobros</div>
 </div>
 <div class="bottom">
- <span>¿Puede Pagos revertir con las tres primeras tareas?</span>
- <span>El PPO detecta el permiso pendiente para revertir.</span>
- <span>Un backlog de plataforma, ordenado por resultado.</span>
+ <span>Infra conserva la v17 y SRE detecta el fallo. El permiso sigue en la segunda fila.</span>
+ <span>El PPO prioriza recuperar el servicio. El PEL coordina el cambio de orden con Sec.</span>
+ <span>Las tres áreas completan primero la reversión. Después, Cobros reutiliza la ruta.</span>
 </div>
 </section>
-<section class="scene paper priorities" data-title="Cómo se acuerda una prioridad" data-line="04 · El roadmap compartido" data-steps="2">
-<h2>¿Qué va primero <em>y por qué?</em></h2>
-<svg viewBox="0 0 1428 510" font-family="Inter" fill="#24172f">
- <g font-size="30" font-weight="700">
-  <rect y="27" width="398" height="152" rx="25" fill="#fae0cc"/>
-  <text x="27" y="77">Pagos</text><text x="27" y="123" font-weight="530">«Quiero revertir</text><text x="27" y="159" font-weight="530">sin abrir un ticket».</text>
-  <rect y="304" width="398" height="152" rx="25" fill="#f8c7db"/>
-  <text x="27" y="354">Cobros</text><text x="27" y="400" font-weight="530">«Quiero usar</text><text x="27" y="436" font-weight="530">esa misma ruta».</text>
+<section class="scene paper priorities" data-title="La prueba de compatibilidad del PTL" data-line="04 · El roadmap compartido" data-steps="2">
+<h2>Ya hay permiso. <em>¿Funcionará la v17?</em></h2>
+<small>Pagos · El PTL ensaya la reversión antes de incorporar a Cobros</small>
+<svg class="schema-story" viewBox="0 0 1428 430" role="img" aria-label="La versión 17 necesita el campo importe. Si la 18 lo elimina, fallará la vuelta atrás. Conservar ambos campos durante la transición permite probar las dos versiones.">
+ <g text-anchor="middle" font-weight="730" font-size="31" fill="#28142d">
+ <g transform="translate(219 0)">
+  <text y="54">v17 · En uso</text>
+  <rect x="-200" y="96" width="400" height="210" rx="16" fill="#e3daf6"/>
+  <text y="147" font-size="24">Registro de pago</text>
+  <rect x="-168" y="174" width="336" height="92" rx="10" fill="#fff"/>
+  <text y="232" font-family="monospace">importe = 50</text>
+  <text y="378" fill="#593688">La v17 lee «importe»</text>
  </g>
- <path d="M398 102Q472 102 472 177V307Q472 380 398 380M472 243H518" stroke="#8a2451" fill="none" stroke-width="5"/>
- <circle cx="585" cy="243" r="68" fill="#8a2451"/><text x="585" y="255" text-anchor="middle" font-weight="820" font-size="35" fill="white">PPO</text>
- <text x="505" y="352" font-size="26" font-weight="730">Propone</text><text x="505" y="387" font-size="26">una prioridad</text>
- <g data-show="1">
-  <path d="M632 194Q724 99 788 99" fill="none" stroke="#15594f" stroke-width="5"/>
-  <circle cx="853" cy="99" r="65" fill="#15594f"/>
-  <text x="853" y="111" font-weight="820" font-size="35" text-anchor="middle" fill="white">PTL</text>
-  <text x="951" y="60" font-size="31" font-weight="780" fill="#15594f">Dependencia</text>
-  <text x="951" y="105" font-size="27">Detectar el fallo</text><text x="951" y="141" font-size="27">antes de revertir.</text>
+ <g data-show="1" transform="translate(714 0)">
+  <path d="M-282 200H-218M-236 182L-218 200L-236 218" stroke="#963c55" fill="none" stroke-width="6"/>
+  <text y="54">v18 · Propuesta</text>
+  <rect x="-200" y="96" width="400" height="210" rx="16" fill="#f7dadd"/>
+  <text y="148" font-size="25">Se renombra el campo</text>
+  <rect x="-168" y="174" width="336" height="92" rx="10" fill="#fff"/>
+  <text y="232" font-family="monospace">monto = 50</text>
+  <text y="378" fill="#9c2346">La v17 falla al volver</text>
  </g>
- <g data-show="2">
-  <path d="M632 292Q724 387 788 387M853 164V322" fill="none" stroke="#593984" stroke-width="5"/>
-  <circle cx="853" cy="387" r="65" fill="#593984"/>
-  <text x="853" y="399" font-weight="820" font-size="35" text-anchor="middle" fill="white">PEL</text>
-  <text x="951" y="326" font-size="31" font-weight="780" fill="#593984">Capacidad</text>
-  <text x="951" y="371" font-size="27">Una migración a la vez.</text><text x="951" y="407" font-size="27">La guardia continúa.</text>
+ <g data-show="2" transform="translate(1209 0)">
+  <path d="M-282 200H-218M-236 182L-218 200L-236 218" stroke="#156456" fill="none" stroke-width="6"/>
+  <text y="54">v18 · Compatible</text>
+  <rect x="-200" y="96" width="400" height="210" rx="16" fill="#c5eddf"/>
+  <text y="144" font-size="24">Escritura sincronizada</text>
+  <rect x="-168" y="164" width="336" height="119" rx="10" fill="#fff"/>
+  <text y="212" font-family="monospace">importe = 50</text>
+  <text y="260" font-family="monospace">monto = 50</text>
+  <text y="378" fill="#156456">Ambas versiones leen</text>
+ </g>
  </g>
 </svg>
-<div class="bottom">
- <span>¿Qué arriesga cada equipo al publicar?</span>
- <span>El PTL propone ensayar con Pagos.</span>
- <span>PPO y PEL acuerdan con ambos equipos priorizar la reversión.</span>
-</div>
+<div class="bottom"><span>El PPO pide poder volver atrás sin perder cobros.</span><span>El PTL detecta que la versión anterior ya no puede leer el pago.</span><span>El PEL coordina con Pagos el ensayo y aplaza la retirada del campo anterior.</span></div>
 </section>
 <section class="scene ink roadmap" data-title="Un roadmap de plataforma" data-line="04 · El roadmap compartido" data-steps="2">
 <h2>Un roadmap, <em>dos equipos de producto.</em></h2>
@@ -254,7 +306,7 @@
    <use href="#change" transform="translate(-163 170) scale(.53)"/>
    <text x="-108" y="299" font-size="25">v17</text><text x="108" y="299" font-size="25">v18</text>
    <text y="365">Revertir sin ayuda</text>
-   <text y="416" font-size="24" fill="#ffaf89">INF-08 · SEC-12 · SRE-04</text>
+   <text y="416" font-size="24" fill="#ffaf89">Ensayo de vuelta a v17</text>
   </g>
   <g data-show="1" transform="translate(714 0)">
    <path d="M-303 206H-198M-218 189L-198 206L-218 223" stroke="#8ae6ca" stroke-width="5" fill="none"/>
@@ -262,7 +314,7 @@
    <use href="#unit-infra" transform="translate(-146 128) scale(.58)"/>
    <use href="#unit-ci" transform="translate(-8 128) scale(.58)"/>
    <text y="365">Reutilizar la ruta</text>
-   <text y="416" font-size="24" fill="#8ae6ca">INF-09 · SEC-11 · SRE-05</text>
+   <text y="416" font-size="24" fill="#8ae6ca">Segundo equipo autónomo</text>
   </g>
   <g data-show="2" transform="translate(1212 0)">
    <path d="M-303 206H-198M-218 189L-198 206L-218 223" stroke="#d3baff" stroke-width="5" fill="none"/>
@@ -275,20 +327,20 @@
  </g>
  <g data-show="2"><path d="M1212 447V498H216V447M202 465L216 447L230 465" stroke="#cdb8fc" stroke-width="4" fill="none"/>
  <rect x="330" y="468" width="768" height="60" rx="30" fill="#463164"/>
- <text x="714" y="507" text-anchor="middle" fill="white" font-size="27">PPO y PEL revisan el orden con ambos equipos.</text></g>
+ <text x="714" y="507" text-anchor="middle" fill="white" font-size="27">El PEL coordina la entrega. El PPO revisa el valor.</text></g>
 </svg>
 </section>
 <section class="scene paper plans" data-title="Tres planes y cinco planos" data-line="04 · El roadmap compartido" data-steps="2">
 <h2>Tres planes de trabajo, <em>cinco planos técnicos.</em></h2>
 <div class="crossplan">
- <b>Plano</b><b>Producto <small>PPO + PEL + usuarios</small></b><b>Ingeniería <small>PTL + especialistas</small></b><b>Operación <small>PEL + guardia</small></b>
+ <b>Plano</b><b>Producto <small>PPO · Visión y valor</small></b><b>Ingeniería <small>PTL + especialistas</small></b><b>Operación <small>PEL · Coordinación</small></b>
 <strong><svg viewBox="0 0 270 265"><use href="#unit-dev"/></svg>Control · Interfaz</strong><span>Elegir versión</span><span>Diseñar selector</span><span>Resolver accesos</span>
 <strong><svg viewBox="0 0 270 265"><use href="#unit-ci"/></svg>Entrega · CI/CD</strong><span>Volver atrás</span><span>Automatizar reversión</span><span>Restaurar la ruta</span>
 <strong><svg viewBox="0 0 270 265"><use href="#unit-infra"/></svg>Recursos · Infra</strong><span>Recuperar v17</span><span>Guardar versión</span><span>Verificar copias</span>
 <strong><svg viewBox="0 0 270 265"><use href="#unit-sre"/></svg>Observabilidad · SRE</strong><span>Detectar fallos</span><span>Conectar alertas</span><span>Vigilar señales</span>
 <strong><svg viewBox="0 0 270 265"><use href="#unit-sec"/></svg>Seguridad · Sec</strong><span>Limitar accesos</span><span>Validar identidad</span><span>Auditar cambios</span>
 </div>
-<div class="bottom">Las especialidades colaboran en los tres planes.</div>
+<div class="bottom">El PEL coordina los tres planes con las mismas especialidades.</div>
 </section>
 <section class="scene plum handover" data-title="Transferir la guardia" data-line="05 · La operación" data-steps="2">
 
@@ -416,15 +468,88 @@
 </section>
 <section class="scene ink construction step4" data-title="Autoservicio" data-line="06 · Un producto compartido">
   <div class="buildcopy"><small>04 / 05   Control del desarrollador</small>
-   <h2>Cobros publica<br><em>desde Git.</em></h2><p>Una versión activa toda la ruta.</p><div class="consequence">Cobros verifica el resultado.</div>
+   <h2>Cobros usa<br><em>el portal.</em></h2><p>Elige una versión. GitHub Actions ejecuta la entrega.</p><div class="consequence">Cobros verifica el resultado.</div>
 
   </div>
   {{assembly4}}
 </section>
-<section class="scene ink construction step5" data-title="Dos equipos, una plataforma" data-line="Preguntas">
+<section class="scene ink construction step5" data-title="Dos equipos, una plataforma" data-line="06 · Un producto compartido">
   <div class="buildcopy"><small>05 / 05   Plataforma como producto</small>
-   <h2>Dos equipos.<br><em>Un solo core.</em></h2><p>El core mantiene la ruta. Cada equipo decide cuándo publicar.</p><div class="consequence">¿Qué dependencia quitarías primero?</div>
-   <a class="deck-invite" href="https://github.com/0vas/slAIdes" target="_blank" rel="noopener noreferrer"><span>★</span><b>Crea tus propios decks con este repositorio.<br>Regálale una estrella en GitHub.</b><strong>github.com/0vas/slAIdes</strong></a>
+   <h2>Dos equipos.<br><em>Un solo core.</em></h2><p>El core mantiene la ruta. Cada equipo decide cuándo publicar.</p><div class="consequence">¿Quién mantiene todo esto coordinado?</div>
+
   </div>
   {{assembly5}}
+</section>
+<section class="scene ink landscape" data-title="El PEL orquesta el sistema" data-line="Preguntas">
+<h2>Un solo core. <em>Dos equipos autónomos.</em></h2>
+<svg class="panorama" viewBox="0 0 1428 630" role="img" aria-labelledby="map-title map-desc" fill="#fff9ef" font-size="22">
+<title id="map-title">Gobierno y arquitectura de la plataforma de Pagos y Cobros</title>
+<desc id="map-desc">El PEL orquesta el core. PPO y PTL comparten un roadmap con los ingenieros. El portal activa entrega y recursos. Seguridad y observabilidad protegen toda la ruta. Los resultados vuelven al PPO.</desc>
+<defs>
+ <marker id="map-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#dbc6ff"/></marker>
+ <g id="map-person" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cy="-10" r="10"/><path d="M-19 17Q-19 3 0 3T19 17Z"/></g>
+</defs>
+<g font-size="18" font-weight="800" letter-spacing="2" fill="#ffc09c">
+ <text x="0" y="22">01   /   DIRECCIÓN DEL CORE</text><text x="506" y="22">02   /   USUARIOS Y SERVICIO DE PLATAFORMA</text>
+</g>
+<g class="direction" text-anchor="middle">
+ <rect y="42" width="450" height="86" rx="12" fill="#e1d2ff"/>
+ <g fill="#28143d"><text x="225" y="77" font-size="29" font-weight="850">PEL · Orquesta el core</text><text x="225" y="107">Capacidad, prioridades y operación</text></g>
+ <path d="M225 128V146M99 165V146H351V165M199 212H251M99 262V284M351 262V284M225 383V405" stroke="#dbc6ff" stroke-width="3" fill="none"/>
+ <path d="M203 212H247" stroke="#dbc6ff" stroke-width="3" marker-start="url(#map-arrow)" marker-end="url(#map-arrow)"/>
+ <rect y="165" width="198" height="97" rx="11" fill="#12645e"/><rect x="252" y="165" width="198" height="97" rx="11" fill="#8a365a"/>
+ <g font-size="29" font-weight="840"><text x="351" y="204">PPO</text><text x="99" y="204">PTL</text></g>
+ <text x="351" y="239">Define la visión</text><text x="99" y="239">Diseña la solución</text>
+ <rect y="284" width="450" height="99" rx="11" fill="#ffdfbf"/>
+ <g fill="#341932"><text x="225" y="324" font-weight="820" font-size="27">Roadmap compartido</text><text x="225" y="359">Recuperar → Reutilizar → Migrar</text></g>
+ <rect x="1" y="405" width="448" height="116" rx="11" fill="#35284e" stroke="#957cad" stroke-width="2"/>
+ <text x="225" y="442" font-weight="800" font-size="26">Platform Engineers</text>
+ <text x="225" y="477">DevEx · Entrega · Infra · SRE · Sec</text><text x="225" y="505" fill="#dac9f8">Un rol transversal, cinco especialidades</text>
+</g>
+<path class="feedback" d="M585 77H470V210H452" stroke="#dbc6ff" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#map-arrow)" fill="none"/>
+<path d="M450 465H488" stroke="#dbc6ff" stroke-width="4" marker-end="url(#map-arrow)"/>
+<path d="M501 156H490V521H501" fill="none" stroke="#dbc6ff" stroke-width="2"/>
+<g class="consumers" text-anchor="middle" font-weight="700">
+ <g transform="translate(622 69)"><use href="#map-person" x="-12"/><use href="#map-person" x="13" y="3" stroke="#221432"/><text y="48">Pagos y Cobros</text></g>
+ <g transform="translate(824 69)"><use href="#map-person"/><path d="M17 -6H24L28 -16L33 0L37 -6H45" fill="none" stroke="#7de3bf" stroke-width="3"/><text y="48">SRE</text></g>
+ <g transform="translate(990 69)"><use href="#map-person"/><path d="M16 -14L28 -19L40 -14Q40 0 28 5Q16 0 16 -14Z" fill="#ffd269"/><text y="48">Seguridad</text></g>
+ <g transform="translate(1156 69)"><use href="#map-person"/><path d="M20 0V-8M28 0V-16M36 0V-24" stroke="#ffa789" stroke-width="5"/><text y="48">FinOps</text></g>
+ <g transform="translate(1331 69)"><use href="#map-person"/><path d="M-16 -6V-11A16 16 0 0 1 16 -11V-1H7" stroke="#a2dcff" stroke-width="4" fill="none"/><text y="48">Soporte</text></g>
+ <path d="M622 124V150" stroke="#dbc6ff" stroke-width="3" marker-end="url(#map-arrow)" fill="none"/>
+ <path d="M824 124V150" stroke="#dbc6ff" stroke-width="3" marker-end="url(#map-arrow)" fill="none"/>
+ <path d="M990 124V150" stroke="#dbc6ff" stroke-width="3" marker-end="url(#map-arrow)" fill="none"/>
+ <path d="M1156 124V150" stroke="#dbc6ff" stroke-width="3" marker-end="url(#map-arrow)" fill="none"/>
+ <path d="M1331 124V150" stroke="#dbc6ff" stroke-width="3" marker-end="url(#map-arrow)" fill="none"/>
+</g>
+<g class="service-stack">
+ <rect x="506" y="155" width="922" height="87" rx="11" fill="#503483"/>
+ <use href="#unit-dev" transform="translate(522 158) scale(.27)"/>
+ <text x="619" y="191" font-size="27" font-weight="800">Control · Portal interno (IDP) y API</text>
+ <text x="619" y="222">Catálogo de servicios · Plantillas · Despliegue y reversión</text>
+ <path d="M718 243V267" stroke="#dbc6ff" stroke-width="4" marker-end="url(#map-arrow)" fill="none"/>
+ <path d="M940 322H990" stroke="#dbc6ff" stroke-width="4" marker-end="url(#map-arrow)" fill="none"/>
+ <rect x="506" y="270" width="433" height="109" rx="11" fill="#663343"/>
+ <use href="#unit-ci" transform="translate(518 284) scale(.28)"/>
+ <text x="617" y="305" font-size="25" font-weight="800" fill="#ffc2a4">Integración y entrega</text>
+ <text x="617" y="336">GitHub Actions · Registro</text><text x="617" y="363">Prueba y publica versiones</text>
+ <rect x="995" y="270" width="433" height="109" rx="11" fill="#253e64"/>
+ <use href="#unit-infra" transform="translate(1007 284) scale(.28)"/>
+ <text x="1106" y="305" font-size="25" font-weight="800" fill="#a9deff">Recursos · Infra</text>
+ <text x="1106" y="336">AKS · Datos · Red</text><text x="1106" y="363">Ejecuta cada servicio</text>
+</g>
+<g class="cross-plane">
+ <rect x="506" y="395" width="922" height="59" rx="10" fill="#153f42"/>
+ <use href="#unit-sre" transform="translate(529 396) scale(.19)"/>
+ <text x="608" y="432" font-size="24" font-weight="800" fill="#8ae8c9">Observabilidad · SRE</text><text x="907" y="432">Métricas, logs y trazas de la solicitud al cobro</text>
+</g>
+<g class="cross-plane">
+ <rect x="506" y="462" width="922" height="59" rx="10" fill="#49312c"/>
+ <use href="#unit-sec" transform="translate(529 463) scale(.19)"/>
+ <text x="608" y="499" font-size="24" font-weight="800" fill="#ffdb84">Seguridad · Sec</text><text x="907" y="499">Zero Trust · Identidad, permisos y auditoría</text>
+</g>
+<path d="M0 547H1428" stroke="#80668a" stroke-width="2"/>
+<text y="593" font-weight="820" font-size="27" fill="#ffc09c">Si falla la v18</text>
+<text x="210" y="593" font-size="26">Pagos vuelve a la v17 sin esperar a tres áreas. Cobros usa la misma ruta.</text>
+</svg>
+<a class="deck-invite" href="https://github.com/0vas/slAIdes" target="_blank" rel="noopener noreferrer"><span>★</span><b>Crea tus propios decks con este repositorio. Regálale una estrella en GitHub.</b><strong>github.com/0vas/slAIdes</strong></a>
 </section>

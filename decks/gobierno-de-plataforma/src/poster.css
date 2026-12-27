@@ -25,17 +25,31 @@ a{color:inherit;text-decoration:none}
 small{display:block;color:var(--accent)}
 .bottom{position:absolute;bottom:103px;left:86px;max-width:1410px;font-size:30px;font-weight:610}
 .scene .notes{display:none}
-.photo{position:absolute;right:0;top:0;bottom:0;width:46%;background:#b397ff;z-index:-1;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:center 34%;animation:portrait 1s var(--ease)}
-.photo:after{content:'';position:absolute;inset:0;background:linear-gradient(#18093199,transparent 23%,transparent 77%,#170d35bb)}
-@keyframes portrait{from{transform:scale(1.1)}}
-.bio header span,.bio footer span:last-child{color:white}
-.bioText{padding-top:40px;width:735px}
-.bio h2{font-size:96px;line-height:1;margin:28px 0 19px}
-.bio strong{color:var(--violet);font-size:33px}
-.bio p{margin:27px 0;font-size:28px}
-.bio a{display:flex;align-items:center;gap:22px;font-size:23px;font-weight:740}
-.bio a img{width:144px;background:white;padding:5px}
+.bio .speaker-story{width:915px;padding-top:15px}
+.bio .identity{display:flex;gap:33px;align-items:center;margin:33px 0 54px}
+.bio .identity img{width:198px;height:237px;object-fit:cover;object-position:center 34%;border-radius:20px 20px 52px 20px}
+.bio h2{font-size:88px;line-height:.99;text-wrap:balance}
+.bio .identity p{margin-top:21px;font-size:34px}
+.bio .identity b{color:var(--lav)}
+.bio .experience{display:grid;grid-template-columns:1fr 1fr;gap:41px}
+.bio .experience>div{border-top:1px solid #826e8c;padding-top:23px}
+.bio .experience :is(a,p){display:block;color:#d5cde1;margin-top:26px;font-size:23px;line-height:1.4}
+.bio .experience b{display:block;color:var(--paper);font-size:27px;margin-bottom:4px}
+.bio .experience a:hover b,.bio .experience a:focus-visible b{color:var(--gold)}
+.bio .connect{position:absolute;inset:0 0 0 auto;width:510px;background:linear-gradient(155deg,#ffc49c,#ff9478);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.bio .connect strong{font-size:53px;line-height:1.02;font-weight:870}
+.bio .connect img{width:348px;height:348px;background:white;border-radius:16px;padding:30px;margin:36px 0 22px}
+.bio .connect b{font-size:30px}
+.bio .connect span{margin-top:8px;font:650 21px ui-monospace,monospace}
+.bio header span,.bio footer span:last-child{color:var(--ink)}
+.bio header,.bio footer{pointer-events:none}
+.bio footer span:first-child{visibility:hidden}
+.bio .speaker-web{position:absolute;bottom:35px;color:var(--gold);font-size:25px;text-decoration:underline;text-underline-offset:6px}
+.bio.current .identity img,.bio.current .experience>div,.bio.current .connect>*{animation:headline .52s var(--ease) backwards}
+.bio.current .experience>div{animation-delay:.12s}
+.bio.current .experience>div+div{animation-delay:.22s}
+.bio.current .connect>*{animation-delay:.3s}
+.bio .connect:focus-visible{outline:5px solid var(--ink);outline-offset:-12px}
 .piloto,.lights i{transition:transform .64s var(--ease),background .4s,opacity .44s}
 .shelf{display:flex;gap:48px;margin-top:93px}
 .shelf a{width:50%;display:flex;align-items:center;gap:36px}
@@ -327,3 +341,25 @@ dialog::backdrop{background:#0b062bd9}
 .pager{transition:transform .65s var(--ease)}
 .s1 .pager{transform:translate(429px,247px)}
 .s2 .pager{transform:translate(920px,247px)}
+
+.silos .waitmap{display:block;margin-top:28px}
+.parcel{transition:transform .64s var(--ease)}
+.s1 .parcel{transform:translateX(878px)}
+.s2 .parcel{transform:translateX(1304px)}
+.landscape{padding-top:96px}
+.landscape h2{font-size:55px}
+.panorama{display:block;width:100%;margin-top:14px}
+.landscape .deck-invite{display:flex;gap:20px;align-items:center;justify-content:center;width:100%;font-size:23px;border:0;margin:-6px 0 0;padding:0}
+.landscape .deck-invite span{font-size:35px}
+.current .panorama :is(.direction,.consumers,.service-stack,.cross-plane){animation:reveal-owner .48s var(--ease) backwards}
+.current .panorama .consumers{animation-delay:.1s}
+.current .panorama .service-stack{animation-delay:.2s}
+.current .panorama .cross-plane{animation-delay:.32s}
+@keyframes reveal-owner{from{opacity:0}}
+.backlogs .ticket{display:flex;align-items:center;font-size:27px}
+.backlogs.s0 .ticket.lower{opacity:.46}
+.backlogs.s0 .ticket.sec.lower{opacity:1;outline:4px solid white;outline-offset:6px}
+.backlogs.s1 .ticket[data-result=adopt]{opacity:.35}
+.backlogs.s2 .target.first b{color:#8ae6ca}
+.priorities>small{margin-top:36px;font-size:22px}
+.priorities .schema-story{margin-top:52px}
