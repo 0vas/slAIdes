@@ -5,15 +5,14 @@
 This repository builds, validates, versions, and publishes presentation decks as
 code. It is designed for an agent role called `slides-builder`, whose job is to
 turn prompts into polished decks with a local brief, shared speaker data,
-consistent style, reusable components, organized assets, validation, release
+original art direction, organized assets, validation, release
 packaging, and GitHub Pages deployment.
 
 ## Current State
 
 - Authoring supports Slidev (Markdown with Vue components) and standalone HTML.
 - Run `make list` for the current deck inventory.
-- Default visual language: light enterprise-tech, subtle grid, gradients,
-  product-like surfaces, and intentional motion.
+- New presentations have original artwork, typography and motion specific to each topic.
 - Home page: `scripts/gallery.mjs` renders a linked catalog from frontmatter or
   `deck.json`. The optional 3D shelf uses local assets from `shelf/`.
   The default Library tab (`#catalogo`) contains only decks. The Guide tab
@@ -167,9 +166,7 @@ The shared visual system includes:
 - `TypingTitle` for selected title reveals;
 - palettes documented in `docs/style-catalog.md`.
 
-`palette-crystal` is the default for `decks/_template`,
-`decks/component-showcase`, and new decks without explicit visual direction.
-Dark palettes are deliberate alternatives, not defaults.
+The shared visual system is maintained for existing decks. New work starts from scratch.
 
 ## Current Shared Components
 

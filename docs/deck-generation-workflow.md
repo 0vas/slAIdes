@@ -14,8 +14,7 @@ complete, validated deck without relying on chat memory.
 - Use purposeful local images or media when the talk direction is editorial,
   teaching, keynote, strategy, storytelling, or human-centered, unless the
   brief explicitly bans images.
-- Follow `AGENTS.md`, `docs/slide-guidelines.md`,
-  `docs/component-catalog.md`, and `docs/style-catalog.md`.
+- Follow `AGENTS.md` and `docs/slide-guidelines.md`.
 - Use repo-shipped skills from `.agents/skills/` when available.
 
 ## Adopted Pattern
@@ -54,19 +53,16 @@ normal deck creation. A local `deck.brief.md` is enough for this use case.
    questions resolved before execution.
 
 5. **Plan**
-   Define narrative, approximate slide count, background mode, palette,
-   components, visual rhythm, image/media plan, asset strategy, validation
-   surface, and assumptions that will govern execution. Map the story to
-   existing component catalog modules before deciding that custom layouts are
-   needed.
+   Storyboard the argument, compositions, art direction, assets and changes
+   on advance. Document pacing, duration, assumptions and verification.
 
 6. **Tasks**
-   Break the plan into concrete tasks: scaffold, content, components, media,
+   Break the plan into concrete tasks: narrative, original artwork, media,
    metadata, styles, validation, and documentation.
 
 7. **Implement**
-   Copy or adapt `decks/_template`, reuse existing components, and create local
-   components only when the catalog does not cover the need. Once this starts,
+   Start in an empty folder without reusable components. Render the cover,
+   hardest explanation and ending before expanding. Once this starts,
    continue from the plan without asking new preference questions unless a
    newly discovered blocker could not reasonably have been identified during
    triage/plan.
@@ -104,7 +100,7 @@ normal deck creation. A local `deck.brief.md` is enough for this use case.
 | Deliverables | No | Default to static HTML and local build. |
 | Slug | No | Infer URL-friendly slug from title. |
 | Background mode | Yes | Ask for light, dark, or black/keynote; infer light only if the user allows style decisions. |
-| Palette | Yes | Choose from `docs/style-catalog.md` based on background mode. |
+| Art direction | Yes | Choose a visual premise, typography and color logic for this talk. |
 
 Ask at most three concise grouped questions when critical fields are missing.
 All known questions must be asked during triage/questions/plan before
@@ -115,9 +111,9 @@ execution starts.
 A generated deck satisfies this workflow when:
 
 - it has `deck.brief.md` with requirements and assumptions;
-- it starts from `decks/_template`;
+- it starts from a blank deck with local styling and artwork;
 - deck media lives in `public/media/`;
-- it reuses the catalog before creating new components;
+- it contains no reusable visual components or copied layouts;
 - it uses varied slide compositions, suitable media/diagrams, and purposeful
   staging or motion instead of long static text runs;
 - its narrative plan and slide count are credible for the requested duration;

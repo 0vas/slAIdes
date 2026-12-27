@@ -56,7 +56,7 @@ Infer these unless the user explicitly makes them important:
 - Slug.
 - Palette.
 - Slide count.
-- Component choices.
+- Original visual premise and scene compositions.
 - Asset sourcing policy.
 - Delivery format when the repo default is acceptable.
 - Placeholder handling for missing logos, QR codes, screenshots, or photos.

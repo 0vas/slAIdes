@@ -5,12 +5,12 @@ function create(es, en) {
 
 ${es}
 
-Guarda deck.brief.md antes de adaptar decks/_template. Usa recursos locales, el perfil del repositorio y un cierre que invite a crear decks con github.com/0vas/slAIdes y darle una estrella. Valida con slide-visual-qa y entrégame la vista previa local sin publicar.`,
+Guarda el plan en deck.brief.md. Diseña desde cero, sin componentes reutilizables. Ilustra la decisión central y muestra con movimiento qué cambia. Usa recursos locales, el perfil del repositorio y un cierre que invite a crear decks con github.com/0vas/slAIdes y darle una estrella. Valida con slide-visual-qa y entrégame la vista previa local sin publicar.`,
     en: `Act as slides-builder. Read AGENTS.md and use slide-spec-triage and slide-deck-generator from .agents/skills/. If critical details are missing, ask up to three questions before creating files.
 
 ${en}
 
-Save deck.brief.md before adapting decks/_template. Use local assets and the repository speaker profile. Close by inviting people to make decks with github.com/0vas/slAIdes and star it. Run slide-visual-qa and share the local preview without publishing.`,
+Save the plan in deck.brief.md. Design from scratch without reusable components. Illustrate the central decision and use motion to show what changes. Use local assets and the repository speaker profile. Close by inviting people to make decks with github.com/0vas/slAIdes and star it. Run slide-visual-qa and share the local preview without publishing.`,
   }
 }
 
@@ -18,12 +18,12 @@ export const agentPrompts = {
   prepare: {
     es: `Actúa como slides-builder. Lee AGENTS.md, docs/new-deck-agent-guide.md y los archivos SKILL.md de .agents/skills/.
 
-Comprueba si puedes leer la plantilla, el catálogo de componentes y el perfil del ponente. Verifica que estén disponibles Node.js, npm, Make y las dependencias del proyecto.
+Comprueba si puedes leer las pautas de diseño, el formato del brief y el perfil del ponente. Verifica que estén disponibles Node.js, npm, Make y las dependencias del proyecto.
 
 Dime qué falta y cómo lo resolverías. Por ahora no modifiques archivos ni publiques nada.`,
     en: `Act as slides-builder. Read AGENTS.md, docs/new-deck-agent-guide.md and the SKILL.md files under .agents/skills/.
 
-Check access to the template, component catalog and speaker profile. Check that Node.js, npm, Make and the project dependencies are available.
+Check access to the design guidelines, brief format and speaker profile. Check that Node.js, npm, Make and the project dependencies are available.
 
 Tell me what is missing and how you would fix it. Do not edit files or publish anything yet.`,
   },

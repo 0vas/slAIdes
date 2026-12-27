@@ -117,7 +117,8 @@ test('the bilingual fork guide is reachable from the library and covers publicat
   assert.equal(guide.match(/class="fork-scene"/g)?.length, 4)
   assert.match(guide, /GitHub Actions/)
   assert.match(guide, /Deploy Slides/)
-  assert.match(guide, /cp -R decks\/_template decks\/mi-deck/)
+  assert.match(guide, /mkdir -p decks\/mi-deck/)
+  assert.doesNotMatch(guide, /decks\/_template/)
   assert.match(guide, /make check DECK=mi-deck/)
 })
 
@@ -138,6 +139,8 @@ test('the AI walkthrough ships editable bilingual prompts that follow the reposi
       for (const term of ['AGENTS.md', 'slide-spec-triage', 'slide-deck-generator', 'deck.brief.md', 'slide-visual-qa', 'github.com/0vas/slAIdes']) {
         assert.ok(prompt.includes(term), key + ' needs ' + term)
       }
+      assert.doesNotMatch(prompt, /decks\/_template/)
+      assert.match(prompt, lang === 'es' ? /sin componentes reutilizables/ : /without reusable components/)
       assert.match(prompt, lang === 'es' ? /estrella/ : /star/)
     }
     for (const term of ['make check DECK=', 'npm run check:closing --', '1440×900']) {

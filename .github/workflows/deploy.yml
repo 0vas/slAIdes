@@ -14,6 +14,7 @@ on:
           - component-showcase
           - devex-metricas-era-ia
           - github-enterprise-platform
+          - gobierno-de-plataforma
           - intro-devops-es
           - knowledge-management-docs-as-code
           - innersource-summit-2026

@@ -9,7 +9,7 @@ this repo.
 
 - Build presentations as code, using Slidev, Markdown, Vue, HTML, and CSS.
 - Act as `slides-builder`: turn a user prompt into a clean, validated deck by
-  asking for missing critical context, writing a brief, choosing components,
+  asking for missing critical context, writing a brief, directing the visuals,
   organizing local assets, and proving the result.
 - Prioritize usable decks over landing pages or generic documentation.
 - Make each deck publishable as static HTML and exportable through the standard
@@ -32,12 +32,12 @@ this repo.
 
 ## Required Workflow
 
-1. Inspect the existing deck and shared theme before editing.
+1. Inspect the existing deck, its assets and its runtime before editing.
 2. Define acceptance criteria before implementation. Treat TDD broadly:
    tests first for code behavior, criteria/checks first for decks, docs,
    visuals, workflows, and deployment changes. For decks, include visual
-   ambition as a quality gate: composition variety, meaningful use of existing
-   components, suitable assets/diagrams, and restrained motion.
+   ambition as a quality gate. Require original illustration, varied composition
+   and motion that explains how the subject changes.
 3. Complete the question window during triage/plan. Ask every known
    clarification question before execution starts, grouped into at most three
    concise questions when user input is required. Once implementation begins,
@@ -47,9 +47,9 @@ this repo.
 4. Identify the validation surface before editing: unit/integration tests,
    build checks, screenshots, link checks, workflow syntax checks, or manual
    inspection evidence.
-5. Use the existing structure and components when possible. For new or major
-   deck work, inspect the component catalog during planning and intentionally
-   map the story to reusable modules before creating custom layouts.
+5. For every new deck or redesign, follow the Original Art Direction section.
+   Storyboard the talk and render three representative scenes before expanding.
+   Preserve existing decks during unrelated maintenance.
 6. Make scoped changes only; avoid unrelated refactors.
 7. After meaningful changes, run `make check DECK=<slug>`.
 8. For new decks or substantial visual changes, inspect every slide and visible
@@ -78,7 +78,7 @@ needed, or an external policy/tool boundary genuinely requires approval.
   regression safety, maintainability, visual/readability expectations when
   relevant, and exact validation commands or inspections.
 - For deck work, the checklist must cover aesthetics and dynamism, not only
-  absence of defects: varied slide compositions, purposeful component reuse,
+  absence of defects: varied compositions, original visual storytelling,
   effective media/diagrams, and motion that supports the talk track.
 - Prefer existing tests and repo commands over new tooling. Add a new test only
   when it protects meaningful behavior or a reusable contract.
@@ -88,9 +88,8 @@ needed, or an external policy/tool boundary genuinely requires approval.
   visual inspection are acceptable test surfaces.
 - Do not mark work complete merely because files changed. Completion requires
   passing the selected checks or explicitly reporting the unverified gap.
-- Do not treat a deck as ready when it merely builds and avoids overlap. New or
-  substantially changed decks should feel intentionally composed and should not
-  leave obvious catalog modules unused where they would improve comprehension.
+- Reject a generic first draft even if it builds. Cover the titles on the
+  contact sheet. The visuals should still identify this talk and its argument.
 
 ## Commands
 
@@ -156,9 +155,8 @@ kill a running dev server when the requested deck cannot be resolved.
   `github-enterprise-platform`.
 - Each new deck should keep `decks/<slug>/deck.brief.md` with its prompt,
   requirements, assumptions, asset plan, validation plan, and handoff notes.
-- New decks should start from `decks/_template`.
-- Shared behavior belongs in `shared/`; deck-specific visuals belong in the
-  deck folder.
+- Start with an empty deck folder. Use Slidev or standalone HTML with
+  `index.html` and `deck.json`. Keep all art and styling local to this deck.
 - Deck-specific images, videos, GIFs, screenshots, community graphics, event
   art, and mascots belong in `decks/<slug>/public/media/`. Reference them as
   `media/<file>` in Markdown/props, or with `import.meta.env.BASE_URL` from
@@ -174,14 +172,8 @@ kill a running dev server when the requested deck cannot be resolved.
 - For editorial, teaching, keynote, strategy, storytelling, or human-centered
   decks, include purposeful local image-bearing slides unless the brief
   explicitly bans images.
-- Before creating a component, inspect `docs/component-catalog.md`.
-- Put generic, data-driven components in `shared/components/` when they can be
-  reused across decks through props or slots.
-- Expose shared components to Slidev Markdown through local wrappers in
-  `decks/<slug>/components/`, because Slidev auto-imports deck-local
-  components.
-- Deck-local components may be copied and generalized into a new deck when they
-  are still too domain-specific for `shared/components/`.
+- Shared visual code, the showcase and the template are legacy maintenance
+  resources. Leave them intact when creating new work.
 - Do not add external rendering dependencies unless the deck cannot meet its
   goal without them.
 - Do not rely on remote images, scripts, or fonts for core rendering.
@@ -211,23 +203,16 @@ kill a running dev server when the requested deck cannot be resolved.
 - If any critical field is missing or contradictory, ask all known
   clarification questions before scaffolding or implementation starts. Ask at
   most three concise grouped questions. Infer only non-critical fields such as
-  slug, palette, slide count, and component choices, then document those
+  slug, palette, slide count, and composition, then document those
   assumptions in the brief.
-- Start from `decks/_template`.
-- Choose a palette from `docs/style-catalog.md` and apply it with a
-  `palette-*` class in both `class` and `defaults.class`.
-- Record whether the deck is `light`, `dark`, or `black/keynote` in
-  `deck.brief.md`. Use `palette-crystal` for inferred light decks; use dark or
-  near-black modes only when requested or clearly justified.
-- Reuse `data/speaker/person.js` and create a deck-level `data/speaker.js` only
-  for talk-specific overrides.
+- Record the chosen visual direction and its rationale in the brief.
+- Read speaker data from `data/speaker/person.js` or the source JSON in a
+  standalone build. Compose a unique profile for the talk.
 - Include title/cover, data-driven speaker profile, and final close/Q&A slides
   in every deck.
 - Store deck-specific images, videos, GIFs, screenshots, and event graphics
   under `decks/<slug>/public/media/`.
-- Use the component catalog before inventing new visuals.
-- If a new component becomes reusable, document it in
-  `docs/component-catalog.md`.
+For explicit maintenance of the legacy catalog only:
 - When the component catalog changes, update `decks/component-showcase/`.
 - `decks/component-showcase/` must demonstrate agnostic shared components and
   reusable sourcing/style patterns. Do not include product-specific local
@@ -272,29 +257,23 @@ kill a running dev server when the requested deck cannot be resolved.
 - Keep release packaging separate from GitHub Pages deployment.
 - Follow `docs/release-workflow.md` and ADR 0002 for details.
 
-## Visual Standard
+## Original Art Direction
 
-- Use a light enterprise-tech visual language by default, with strong contrast,
-  subtle grid, and polished product-like surfaces.
-- Reserve dark palettes for talks that explicitly need a nocturnal, keynote, or
-  high-contrast mood; never make new templates or showcase decks dark by
-  default.
-- Prefer a real slide experience: dense enough for a talk, minimal enough to be
-  readable from a projector.
-- Use gradient typography and gradient borders as signature styling.
-- Use palette variables from `shared/styles/palettes.css`; do not fork the theme
-  for one-off color changes.
-- On dark slides, supporting copy and speaker-role text must remain high
-  contrast. Use white or near-white for readable prose; reserve gray for labels,
-  timestamps, or metadata that can safely be secondary.
-- Use a subtle grid and restrained radial gradients for depth.
-- Cards and panels should use `border-radius: 8px` unless a component has a
-  specific reason to differ.
-- Avoid one-color themes; combine blue, green, cyan, purple, amber, and rose as
-  semantic accents.
-- Never let decorative gradients, overlays, or glows reduce text contrast.
-- Avoid nested card-in-card layouts unless the nested element represents a real
-  product surface, modal, or repeated item.
+- Design each presentation from scratch, including the first draft. Never use
+  reusable visual components, wrappers, shared themes, UI kits, `decks/_template`
+  or copied scenes from another talk. Keep the build, accessibility features,
+  speaker data, source checks and repository invitation.
+- Study `decks/abstraccion-o-friccion-f13` or `decks/devex-metricas-era-ia`
+  in motion. Record one observation about staging or timing. Find a different
+  visual premise specific to this subject.
+- Storyboard each claim, the illustration that makes it visible, what changes
+  on advance and the final readable frame. Prove the cover, hardest explanatory
+  scene and closing together. Refine type, contrast, pacing and focal hierarchy
+  before finishing the remaining scenes.
+- Direct attention with scale, spacing, imagery and purposeful movement.
+  Change the composition with the argument. Avoid repeated card grids, generic
+  icon rows and decorative animation. Review reduced motion and static output.
+- Follow [the visual review](docs/slide-guidelines.md#original-art-direction).
 
 ## Typography
 
@@ -346,22 +325,9 @@ kill a running dev server when the requested deck cannot be resolved.
   or permissions are not available.
 - Mockups should feel like product surfaces, but should avoid copying sensitive
   or private UI.
-- New or substantially changed decks must intentionally use the available
-  visual catalog where it clarifies the story: media frames, mockups, diagrams,
-  timelines, swimlanes, matrices, charts, or staged reveals should not be
-  skipped in favor of same-looking text slides.
-- Use grid-based top bars when badges sit next to long titles, so text cannot
-  collide.
-- Use Vue components for diagrams, flows, dashboards, topology maps, radars,
-  maturity curves, and platform surfaces.
-- Prefer the shared catalog for common visual primitives: browser mockups,
-  metrics, comparison tables, decision matrices, hierarchy trees, icon grids,
-  timelines, swimlanes, pyramids, Venn diagrams, callout stacks, quotes,
-  architecture layers, media frames, and 3D stages.
-- Use `BrowserMockup` for generic product surfaces; keep `GitHubMockup` for
-  GitHub-specific screens.
-- Use `Shape3DStage` for 3D slides and validate that its canvas renders nonblank
-  in Playwright screenshots.
+- Draw the actual system and show a change in it. For example, follow one
+  request through a queue, then remove a dependency and show what changes.
+  Verify that labels stay clear of moving objects and canvases render offline.
 - Screenshots are acceptable only when the user provides them or asks for them,
   and when they are readable at presentation size.
 - Do not use blurry, cropped, stock-like, or purely atmospheric visuals when the
@@ -411,8 +377,7 @@ kill a running dev server when the requested deck cannot be resolved.
   they must import `person` from `data/speaker/person.js` and override only
   talk-specific fields such as `talkRole`, deck-specific roles, or deck-specific
   tags.
-- Prefer a `data/<name>.js` file plus a reusable Vue component when a deck has
-  additional data beyond the root `person` object.
+- Keep additional data separate from its deck-specific visual treatment.
 - Include profile metadata organically:
   - name,
   - email when the owner wants it public,
@@ -428,8 +393,6 @@ kill a running dev server when the requested deck cannot be resolved.
 - Avoid repeated identity blocks on speaker and closing slides. If a handle,
   talk title, QR label, or role is already clear from context, hide it instead
   of repeating it.
-- `SpeakerProfile` can hide the top metadata block and QR label with props when
-  a deck needs a cleaner profile slide.
 - QR codes must be real image assets, not AI-generated fake QR codes.
 - Until the QR image is provided, use a clear visual placeholder and document
   the expected file path.
@@ -492,7 +455,7 @@ topic.
 ## Documentation Rules
 
 - Update `docs/slide-guidelines.md` when a reusable design rule changes.
-- Update `README.md` and `docs/component-catalog.md` in the same commit that
+- For shared catalog maintenance, update `README.md` and `docs/component-catalog.md` in the commit that
   creates, deletes, renames, promotes, or meaningfully changes a visual
   component.
 - Update `decks/component-showcase/` in the same commit when the visible

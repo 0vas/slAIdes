@@ -1,0 +1,30 @@
+import {organization} from './organization.mjs'
+import {assembly, assemblyArt} from './assembly.mjs'
+import { readFileSync, writeFileSync } from 'node:fs'
+const file = path => new URL(path,import.meta.url)
+const read = path => readFileSync(file(path),'utf8')
+const data = (path,type) => 'data:'+type+';base64,'+readFileSync(file(path)).toString('base64')
+const who = JSON.parse(read('../../../data/speaker/speaker.json'))
+const esc = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const media = '../public/media/'
+const notes = JSON.parse(read('notes.json'))
+const scenes = read('scenes.html').trim().split(/(?=<section class="scene)/)
+if (notes.length !== scenes.length) throw Error('Each scene needs a speaker note')
+const art = read('blueprint.svg')+assemblyArt
+const values = {
+  ...Object.fromEntries(['before','transfer','core','contacts'].map(stage=>[stage,organization(stage)])),
+  ...Object.fromEntries([1,2,3,4,5].map(i=>['assembly'+i, assembly(i)])),
+  inter:data('../../../shelf/fonts/inter.woff2','font/woff2'),
+  anton:data('../../../shelf/fonts/anton.woff2','font/woff2'),
+  portrait:data(media+'oscar.jpg','image/jpeg'), tt:data(media+'tt.webp','image/webp'), pe:data(media+'pe.jpg','image/jpeg'),
+  qr:data('../../../data/speaker/linkedin-qr.svg','image/svg+xml'),
+  name:esc(who.name), role:esc(who.headline+' en '+who.organization),
+  handle:esc(who.profiles.find(p=>p.label==='GitHub').value), linkedin:esc(who.linkedin.url),
+}
+const content=scenes.map((s,i)=>s.replace('</section>', '<aside class="notes">'+esc(notes[i])+'</aside></section>')).join('\n')
+const licenses=['anton','inter'].map(font=>read('../../../shelf/fonts/'+font+'-LICENSE.txt')).join('\n')
+const html='<!doctype html><!--'+licenses+'--><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Una plataforma, bloque a bloque</title><style>'+read('poster.css')+'</style></head><body>'+art+'<main>'+content+'</main>'+read('controls.html')+'<script>'+read('show.js')+'</script></body></html>'
+writeFileSync(file('../index.html'),html.replace(/{{(\w+)}}/g,(_,key)=>{
+  if (!(key in values)) throw Error(key)
+  return values[key].replace(/[ \t]+$/gm, "")
+}))

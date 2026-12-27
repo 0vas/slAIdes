@@ -6,10 +6,7 @@ These guidelines are the shared design and content baseline for future
 ## Core Principles
 
 - Build real presentation decks, not landing pages.
-- Default to a light enterprise-tech visual language with strong contrast,
-  subtle grid, polished surfaces, and restrained color accents.
-- Use dark or black/keynote palettes only when the talk explicitly needs that
-  mood.
+- Build a distinct art direction from the topic, audience and venue.
 - Keep one main idea per slide and support it with a purposeful visual.
 - Scale deck depth to the requested duration. As a baseline, use about 24-32
   slides for 30 minutes and 36-45 slides for 60 minutes, unless the brief
@@ -25,7 +22,6 @@ These guidelines are the shared design and content baseline for future
   explicitly bans images.
 - Avoid one-note palettes. Combine accents semantically.
 - Do not use decorative overlays that reduce text contrast.
-- Keep cards at 8px radius unless a component has a specific reason.
 - Avoid card-inside-card layouts unless the nested element is a real product
   surface, modal, or repeated item.
 
@@ -35,14 +31,41 @@ These guidelines are the shared design and content baseline for future
 - Each new deck must have `decks/<slug>/deck.brief.md`.
 - Every deck must include a title/cover slide, a data-driven speaker profile
   slide, and a final close/Q&A slide.
-- Deck CSS lives in `decks/<slug>/styles/index.css` and imports the shared
-  theme.
+- Keep artwork, type choices and CSS local to the deck.
 - Deck media lives in `decks/<slug>/public/media/`.
 - Stable speaker data lives in `data/speaker/`.
-- Reusable components belong in `shared/components/`.
-- Deck-specific components belong in `decks/<slug>/components/`.
-- Before creating a new slide pattern, check `docs/component-catalog.md` and
-  reuse an existing module when it can carry the idea cleanly.
+
+## Original art direction
+
+1. Watch F13 or DevEx in motion. Identify how a reveal changes what the
+   audience understands. Use that level of craft and invent your own imagery.
+2. Begin with a blank deck. Exclude reusable visual components, template
+   layouts, shared styles, imported UI kits and scenes copied from other talks.
+   Shared facts, profile assets, navigation infrastructure and tooling remain available.
+3. Sketch the cover, the hardest explanation and the ending. Give each a
+   distinct silhouette. Specify the type hierarchy, materials, color meanings
+   and the role of negative space. Carry a visual idea through the argument.
+4. Make one meaningful transformation visible. For example, a single average
+   can split into two cohorts so a decision changes. Label illustrative data.
+5. Review the first draft as a sequence at thumbnail size and play each build
+   at 1440×900. If you could change the title and present it on an unrelated
+   subject, redraw it. Watch the middle of each transition for collisions.
+   Step backwards, disable motion, and inspect the static conclusion. Record
+   the evidence and any unresolved issues in the brief.
+
+## Organizational change
+
+Follow the same user and task before and after a reorganization. Show which
+dependencies disappear, who assumes operational responsibility and what happens
+when the task fails. Distinguish a reporting line from a service interaction
+and a technical layer from a team. Test stated hierarchy and peer alignment in
+the rendered diagram. Keep unaffected teams in the same position across
+transition frames. Give reporting lines and service requests different strokes
+and label both. Label local operating decisions separately from sources.
+
+Preserve the requested audience outcome. When teaching a transition, close
+by asking the audience to apply the model to their own work. Introduce a
+funding request or a fixed timeline only when the brief calls for one.
 
 ## Repository invitation
 
@@ -75,8 +98,7 @@ English
 
 Keep the link secondary to the takeaway, with visible keyboard focus and
 enough contrast. Keep it visible from the first frame through the last reveal.
-In Slidev, use the shared theme’s inline link or the template’s larger
-layout. Reserve space for the link alongside QR codes, navigation and source
+Style the link for this talk. Reserve space alongside QR codes, navigation and source
 dates. Check each available color theme and verify QR images remain uncropped. In standalone HTML, style
 the link locally and place it in the last `section.slide`, `section.scene`,
 `section[data-title]` or element with `data-slide`. Ensure navigation handlers
@@ -131,20 +153,12 @@ exports. Confirm the link works without advancing the deck.
 - For PPTX handoff, model steps as separate slides or exported click states.
 - See `docs/pptx-export-limits.md`.
 
-## ECharts
+## Charts
 
-- Use ECharts for magnitude, comparison, weighted flows, and state transitions.
-- Prefer entry animations that run once, finish, and leave a static readable
-  state.
-- Use `sequence` for real before/after or current/target transitions.
-- Avoid loops in readable charts, especially gauges.
-- Use `sequenceTrigger="enter"` when the chart should animate on slide entry.
-- Use `sequenceTrigger="click"` or `both` only when the talk track needs an
-  internal reveal before moving to the next slide.
-- Do not rely on `sequenceTrigger="click"` for exported PPTX; it only applies
-  to the web runtime.
-- Keep chart labels short and move explanation to `caption` or `insights`.
-- Validate ECharts visually in the browser.
+- Draw the comparison for this audience. Name the units and distinguish
+  actual results from targets or hypothetical examples.
+- Animate a change once and keep the final values visible. Include enough
+  context in the final frame to understand the finding in print.
 
 ## Mermaid
 
@@ -160,8 +174,7 @@ exports. Confirm the link works without advancing the deck.
 - Prefer HTML/CSS/Vue mockups over static screenshots when real access is not
   available.
 - Mockups should feel like product surfaces without copying private UI.
-- Use `BrowserMockup` for brand-neutral product surfaces.
-- Keep `GitHubMockup` inside GitHub-specific decks.
+- Draw only the controls that matter to this story, using local artwork.
 - Use local media for essential rendering.
 - Download SVG icons and editorial images into the deck media folder.
 - Record source and license notes for external assets.
@@ -183,16 +196,9 @@ exports. Confirm the link works without advancing the deck.
 
 ## Palettes
 
-- Choose a palette from `docs/style-catalog.md` before designing slides.
-- Apply palettes through `class` and `defaults.class`.
-- If a slide declares a custom class, keep the palette class too.
-- Use custom slide backgrounds when they clarify tone, context, or structure.
-- Prefer reusable background patterns such as waves, image wash, mesh gradient,
-  and blueprint grid before inventing a one-off treatment.
-- Background images must be local files with opacity or overlay controls that
-  preserve foreground contrast.
-- Update `shared/styles/palettes.css`, `StylePalette`, README, style catalog,
-  and showcase when palettes change.
+Choose colors for the venue and the ideas they represent. Keep text legible
+over every frame. Reinforce color with labels, position or shape. Maintain
+historic palette classes only in existing decks that depend on them.
 
 ## Navigation
 
@@ -226,9 +232,7 @@ exports. Confirm the link works without advancing the deck.
 - For reusable components, inspect light and dark contexts when relevant.
 - Check dark chips/code pills specifically; dark blue or muted text on navy or
   black panels is a contrast failure.
-- Check visual rhythm on new or major decks: repeated layouts, missed component
-  opportunities, missing diagrams/media, and lifeless text-heavy sequences are
-  quality defects even when there is no clipping.
+- Reject interchangeable slides, unexplained motion and generic illustrations.
 - Verify essential components do not depend on the internet.
 - Move the mouse away before screenshots to avoid accidental hover states.
 

@@ -39,6 +39,11 @@ export const deckCopy = {
     label: 'GitHub Enterprise',
     description: 'How GitHub grows from a developer tool into an enterprise platform.',
   },
+  'gobierno-de-plataforma': {
+    language: 'es',
+    title: 'One Platform, Block by Block',
+    description: 'How separate teams form a core platform team and share five capabilities across two products.',
+  },
   'innersource-summit-2026': {
     language: 'en',
     descriptionES:

@@ -34,8 +34,8 @@ The header links to the repository owner's GitHub profile. Each build reads the 
 </p>
 
 <p align="center">
-  <a href="https://slaides.0vas.com/component-showcase/">Explore the components</a> &nbsp; · &nbsp;
-  <a href="docs/style-catalog.md">Choose a palette</a> &nbsp; · &nbsp;
+  <a href="docs/slide-guidelines.md">Explore art direction</a> &nbsp; · &nbsp;
+  <a href="docs/deck-brief-template.md">Plan a talk</a> &nbsp; · &nbsp;
   <a href="https://github.com/0vas/slAIdes/fork">Fork this library</a>
 </p>
 
@@ -68,7 +68,7 @@ Here’s a shorter prompt you can adapt.
 
 > Build a 20-minute talk in Spanish for intermediate DevOps engineers. Help them choose their first workflow to automate. Compare two real tasks, diagram the current process and close with a decision checklist. Use a practical tone, a light theme and local assets. Build the deck and inspect every slide and reveal.
 
-The agent saves a [brief](docs/deck-brief-template.md) in the deck folder, selects components and checks the result. See a [completed brief](decks/platform-engineering-that-teams-actually-adopt/deck.brief.md) alongside its [finished presentation](https://slaides.0vas.com/platform-engineering-that-teams-actually-adopt/).
+The agent saves a [brief](docs/deck-brief-template.md), designs original artwork and tests the reveal sequence. Watch [F13](https://slaides.0vas.com/abstraccion-o-friccion-f13/) and [DevEx](https://slaides.0vas.com/devex-metricas-era-ia/) for examples of visual storytelling.
 
 <details>
 <summary><strong>What to include in your prompt</strong></summary>
@@ -84,10 +84,11 @@ The agent saves a [brief](docs/deck-brief-template.md) in the deck folder, selec
 
 ### Start from source
 
-**Slidev** · Copy [the template](decks/_template/), edit the title and description in `slides.md`, then [customize the speaker profile](data/speaker/) and QR code.
+**Slidev** · Begin with a blank deck, write the brief and [customize the speaker profile](data/speaker/).
 
 ```bash
-cp -R decks/_template decks/my-talk
+mkdir -p decks/my-talk
+echo '# My talk' > decks/my-talk/slides.md
 cp docs/deck-brief-template.md decks/my-talk/deck.brief.md
 make dev DECK=my-talk PORT=4100
 ```
@@ -96,37 +97,9 @@ make dev DECK=my-talk PORT=4100
 
 ## Design your slides
 
-Choose from [32 reusable components](docs/component-catalog.md) and [eight palettes](docs/style-catalog.md). Select a preview to open the live example.
+Give every talk its own visual identity. Sketch the opening, the hardest concept and the closing decision. Draw the subject in action and let the audience see what changes as they advance.
 
-<p align="center">
-  <a href="https://slaides.0vas.com/component-showcase/#/16"><img width="32%" src="docs/readme/sankey.jpg" alt="Show how work flows with a Sankey chart"></a>
-  <a href="https://slaides.0vas.com/component-showcase/#/36"><img width="32%" src="docs/readme/browser.jpg" alt="Walk through a product with BrowserMockup"></a>
-  <a href="https://slaides.0vas.com/component-showcase/#/50"><img width="32%" src="docs/readme/stage.jpg" alt="Explore a 3D model with Shape3DStage"></a>
-</p>
-
-| When you want to… | Try |
-| --- | --- |
-| Explain where work goes | [Sankey chart](https://slaides.0vas.com/component-showcase/#/16) or [swimlanes](https://slaides.0vas.com/component-showcase/#/44) |
-| Compare trade-offs | [Comparison table](https://slaides.0vas.com/component-showcase/#/38) or [decision matrix](https://slaides.0vas.com/component-showcase/#/39) |
-| Walk through a product | [Browser mockup](https://slaides.0vas.com/component-showcase/#/36) or [media frame](https://slaides.0vas.com/component-showcase/#/35) |
-| Explain a system | [Architecture layers](https://slaides.0vas.com/component-showcase/#/49) or [3D stage](https://slaides.0vas.com/component-showcase/#/50) |
-
-<details>
-<summary><strong>Apply a palette and add local assets</strong></summary>
-
-Start with `palette-crystal` for a light room. Apply the palette to the cover and the default slides, then repeat it on slides with a custom class.
-
-```yaml
-class: my-talk palette-crystal
-defaults:
-  class: my-talk palette-crystal
-```
-
-Keep images and video in `decks/my-talk/public/media/`. Reference them as `media/file` in Markdown or use `import.meta.env.BASE_URL` in Vue. Record source and license information in the brief.
-
-Import [shared components](shared/components/) through a local wrapper in `decks/my-talk/components/`. Keep talk-specific visuals there too.
-
-</details>
+Start from scratch without reusable components or copied layouts. Keep illustrations, local media and CSS in the deck folder. Share the speaker data and build tools. See the [visual checklist](docs/slide-guidelines.md#original-art-direction).
 
 ### Before you present
 
@@ -196,7 +169,7 @@ make pptx DECK=intro-devops-es
 | I want to… | Start here |
 | --- | --- |
 | Plan a talk | [Agent guide](docs/new-deck-agent-guide.md) · [Brief template](docs/deck-brief-template.md) · [Workflow](docs/deck-generation-workflow.md) |
-| Refine a slide | [Components](docs/component-catalog.md) · [Palettes](docs/style-catalog.md) · [Visual guidelines](docs/slide-guidelines.md) |
+| Refine a slide | [Art direction and visual QA](docs/slide-guidelines.md) |
 | Maintain the project | [Project state](docs/project-state.md) · [Status checks](https://github.com/0vas/slAIdes/actions/workflows/status-check.yml) · [Release guide](docs/release-workflow.md) |
 
 <details>

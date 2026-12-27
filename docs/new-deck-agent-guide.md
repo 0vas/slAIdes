@@ -7,7 +7,7 @@ perform it by reading this repository, editing files, and running validation.
 ## Objective
 
 Create polished decks from the first iteration: modular structure, shared
-speaker data, consistent style, reusable components, local assets, intentional
+speaker data, unique art direction, original illustration, local assets, intentional
 motion, and GitHub Pages deployment readiness.
 
 ## How Users Should Interact With Slides-builder
@@ -23,8 +23,6 @@ questions before scaffolding or implementation starts.
 ```text
 AGENTS.md
 docs/project-state.md
-docs/component-catalog.md
-docs/style-catalog.md
 docs/slide-guidelines.md
 docs/deck-generation-workflow.md
 docs/deck-brief-template.md
@@ -32,17 +30,8 @@ docs/adr/0001-spec-kit-lightweight-deck-generation.md
 README.md
 ```
 
-If the new deck resembles an existing one, also inspect:
-
-```text
-decks/_template/slides.md
-decks/component-showcase/slides.md
-decks/github-enterprise-platform/slides.md
-decks/github-enterprise-platform/components/
-shared/components/
-shared/styles/theme.css
-shared/styles/palettes.css
-```
+Watch F13 or DevEx for timing and storytelling. Record what the movement explains.
+Design new artwork for this topic. Follow [Original art direction](slide-guidelines.md#original-art-direction).
 
 ## Required Intake
 
@@ -82,22 +71,19 @@ Non-critical fields that may be inferred and documented:
    `docs/deck-brief-template.md`.
 7. Record requirements, assumptions, narrative plan, asset plan, and validation
    plan in the brief.
-8. Copy or adapt `decks/_template/`.
-9. Replace lorem ipsum with real deck narrative.
-10. Create or adjust `decks/<slug>/styles/index.css` importing the shared theme.
-11. Choose a palette from `docs/style-catalog.md` and apply it in `class` and
-   `defaults.class`.
+8. Start with a blank folder and choose Slidev or standalone HTML.
+9. Storyboard each claim, illustration, change and final frame.
+10. Create local typography, palette and artwork without reusable components.
+11. Test the cover, hardest explanation and ending together.
 12. Include the required structural slides: title/cover, data-driven speaker
     profile, and final close/Q&A. Use the [closing example](slide-guidelines.md#repository-invitation)
     in the talk’s language to invite people to create their own decks with
     the repo and give it a GitHub star.
 13. Create `decks/<slug>/data/speaker.js` for talk-specific speaker roles or
     tags, importing `person` from `data/speaker/person.js`.
-14. Reuse `shared/components/` before creating new components.
-15. Create wrappers for shared components used from Markdown.
-16. Choose visuals from the catalog: mockup, metric, table, matrix, hierarchy,
-    graph, sequence, timeline, swimlane, media, quote, layers, 3D, Mermaid, or
-    ECharts.
+14. Compose each scene around the audience’s next question.
+15. Animate changes in the subject and test backward navigation.
+16. Review the full sequence at thumbnail size. Redraw interchangeable slides.
 17. For editorial, keynote, teaching, storytelling, strategy, or
     human-centered decks, include purposeful image-bearing slides unless the
     brief explicitly bans images.
@@ -107,7 +93,7 @@ Non-critical fields that may be inferred and documented:
     source image for each distinct slide role unless the brief intentionally
     calls for a repeated motif. Download everything into
     `decks/<slug>/public/media/` and record source/license notes.
-19. Use `TypingTitle` only on covers or key section breaks.
+19. Verify reduced motion and the final print state.
 20. Aim for 24-32 slides for a 30-minute talk unless the brief says otherwise.
 21. Run `make check DECK=<slug>` and `npm run check:closing -- <slug>`.
 22. Inspect screenshots of every slide and visible click/state at 1440x900.
@@ -119,13 +105,12 @@ Non-critical fields that may be inferred and documented:
     clipped or overlapping content.
 24. Update `deck.brief.md` with final handoff notes.
 25. Add the stable deck slug to the **Deploy Slides** workflow dropdown.
-26. Update README and catalogs when reusable components, styles, or workflows
-    change.
+26. Record review evidence and the local preview in the brief.
 
-## ECharts Criteria
+## Charts
 
-Prefer `EChart` when a slide needs precise visual comparison, weighted
-relationships, numeric scale, or transitions that tell the change.
+Choose a visual encoding that makes the decision apparent. Draw it for the
+talk and label the units, baseline, sample size and data source.
 
 Recommended patterns:
 
@@ -141,12 +126,9 @@ Recommended patterns:
 Rules:
 
 - Declare animation only when it adds narrative value.
-- Use `sequence` for real state transitions.
-- Default to `sequenceTrigger="enter"` so animation starts on slide entry and
-  ends in a static readable state.
-- Avoid loops in content charts, especially gauges.
-- Keep labels short and put long context in `caption` or `insights`.
-- Validate in browser because ECharts renders at runtime.
+- Stage the comparison only if the change affects interpretation.
+- End on a readable conclusion. Inspect the static export and reduced motion.
+- Keep labels short. Put context beside the figure and detail in notes.
 - Do not promise native PowerPoint animations from ECharts. PPTX export is a
   static snapshot deliverable.
 
@@ -193,12 +175,9 @@ Suggested assets:
 Suggested slug:
 <slug>
 
-Suggested palette:
-<palette-crystal | palette-aurora | palette-lab | palette-sunset | palette-mono | palette-carbon | palette-citrus | palette-orchid>
-
-Use the repository architecture, reuse catalog components, keep the default
-enterprise-tech style light unless the brief says otherwise, create
-deck.brief.md, and leave the deck ready for make check.
+Create an original visual identity from scratch without reusable components.
+Save deck.brief.md, illustrate the main decision, and verify every reveal.
+Run make check and check:closing before sharing a local preview.
 ```
 
 ## Definition Of Done
@@ -213,7 +192,7 @@ A new deck is ready when:
   slides;
 - both requests and the repository address are visible on arrival at the
   final slide and the link works;
-- it uses catalog components or documented patterns;
+- its illustrations and transitions explain this specific subject;
 - it has no clipped text at 1440x900;
 - essential rendering works offline;
 - transitions and animations are consistent;
@@ -225,8 +204,7 @@ A new deck is ready when:
 
 - Creating a landing page instead of a usable presentation.
 - Duplicating personal data in Markdown.
-- Creating components without reviewing the catalog.
-- Forgetting `component-showcase` when the catalog changes.
+- Copying a layout or importing a visual component from another deck.
 - Using blurry or illegible screenshots.
 - Committing generated builds.
 - Hiding native navigation to solve contrast.

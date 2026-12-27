@@ -31,23 +31,22 @@ identified earlier.
 | Deliverables | <HTML, PDF, PPTX, GitHub Pages, release package> |
 | Desired slug | <optional> |
 | Background mode | <light, dark, black/keynote> |
-| Palette | <palette-* class> |
+| Visual premise | <what makes this specific to the subject> |
 
 ## Visual Direction
 
 | Item | Decision |
 | --- | --- |
 | Background mode | <light, dark, black/keynote> |
-| Palette | <palette-* class> |
+| Palette | <colors and their meanings> |
 | Palette rationale | <why it fits the audience, tone, and topic> |
 | Motion level | <low, medium, high> |
 | Media style | <screenshots, generated images, diagrams, ECharts, Mermaid, 3D> |
 | Image-bearing slides | <which slides should use local images/media, or "none: explicitly banned"> |
 | Visual rhythm | <mix of title, section, diagram, chart, mockup/media, comparison, text> |
 
-If the user does not provide a visual direction and allows the agent to infer,
-use `palette-crystal` and `light` mode. Use `black/keynote` only when the user
-requests it or the presentation context clearly justifies it.
+Describe the staging observed in F13 or DevEx. Explain how this deck creates
+its own identity through lettering, illustration, spacing and motion.
 
 ## Assumptions
 
@@ -100,7 +99,7 @@ Acceptance:
 
 ### Visual Quality
 
-The deck shall use the repository visual system, record palette/background mode,
+The deck shall use original artwork and local styling, record its color choices,
 remain readable at 1440x900, and use enough visual variety to support the talk.
 
 Acceptance:
@@ -110,7 +109,7 @@ Acceptance:
 - When they are inspected at 1440x900
 - Then there is no clipped text or unreadable essential content
 - And the deck does not rely on long runs of same-looking text slides when
-  catalog components, diagrams, media, or staged reveals would clarify the idea
+  an illustration, diagram or staged reveal would clarify the idea
 - And image-bearing slides render local, source-noted assets when the visual
   direction calls for images and does not explicitly ban them
 
@@ -138,14 +137,14 @@ Acceptance:
 | --- | --- | --- | --- |
 | <asset> | <search/source> | `decks/<slug>/public/media/...` | <license/notes> |
 
-## Component Plan
+## Storyboard
 
-| Need | Component or Pattern | Location |
-| --- | --- | --- |
-| <need> | <component> | <shared or local> |
+| Scene and claim | Original illustration | Change on advance | Static conclusion |
+| --- | --- | --- | --- |
+| <decision> | <subject and composition> | <what changes and why> | <what remains visible> |
 
-The component plan should name existing catalog modules first. Create a local
-component only when the catalog does not already support the slide's job.
+Render the opening, hardest explanation and closing first. Start from a blank
+deck without reusable visual components. Document the revisions after playback.
 
 ## Validation Plan
 
@@ -157,7 +156,7 @@ component only when the catalog does not already support the slide's job.
   isolated visual edits
 - Cover, speaker, section break, dense, media/mockup/chart, closing, Q&A, and
   navigation states explicitly checked
-- Visual rhythm checked: repeated layouts, underused existing components,
+- Visual rhythm checked: originality, composition, reduced motion, static output,
   missing media/diagrams, and motion/reveal choices reviewed against the brief
 - Image-bearing slides checked for local rendering, semantic fit, source notes,
   and contrast-preserving crops/overlays

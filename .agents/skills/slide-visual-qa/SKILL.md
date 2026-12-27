@@ -8,7 +8,7 @@ description: Validate and fix visual quality problems in slide decks. Use when a
 ## Workflow
 
 1. Define visual acceptance criteria before changing files. Include target viewports, contrast, overflow, component agnosticism, media rendering, image-bearing slide expectations, dynamic diagram rendering, navigation, build/export expectations, and whether the deck has enough visual rhythm for the audience and topic.
-2. Inspect the deck and shared theme. Read local visual guidelines, component catalogs, and palette docs when present.
+2. Read the brief and visual guidelines. Check the deck source for copied scenes, shared themes or reusable visual components in new work.
 3. Run the repo's build/check command for the deck before or immediately after the first change to expose syntax failures.
 4. Start the local deck server when the deck requires a browser runtime.
 5. Capture screenshots at 1440x900. For new decks or substantial visual changes, capture and inspect every slide and visible click/state. For small isolated edits, capture every changed slide plus adjacent/risky slides. Include slides using dynamic renderers such as Mermaid, charts, videos, iframes, or 3D/canvas. When overlap is visible in Slidev overview thumbnails, capture and inspect the overview too.
@@ -16,8 +16,8 @@ description: Validate and fix visual quality problems in slide decks. Use when a
    by checking that files exist on disk. For deck-owned `public/media` assets,
    confirm the rendered `img`, `video`, or CSS URL resolves with the deck's
    `BASE_URL` and returns a real asset rather than the Slidev HTML fallback.
-7. Inspect screenshots for text clipping, overlap, low contrast, blank assets, broken icons, layout jumps, unreadable dark panels on light backgrounds, section numbers or decorative marks that look like rendering errors, and accidental product-specific examples in generic showcases. Also scan for flatness: repeated same-layout slides, unused catalog components that would clarify the content, missing images/diagrams where the brief or editorial direction calls for them, zero image-bearing slides in decks that should use images, or motion/reveal opportunities that would improve comprehension.
-8. Fix issues in scoped passes. Prefer component/theme fixes when the defect is reusable; prefer deck-local fixes when the defect is talk-specific.
+7. Check overlaps, contrast, missing assets, broken icons, hierarchy and text at rest and during transitions. Compare the storyboard with the rendered sequence, reduced motion and print.
+8. Correct visual issues inside the deck and replay affected sequences.
 9. Re-run the build/check and repeat screenshots for changed or risky slides.
 10. Report the final acceptance checklist, commands run, screenshot scope, remaining warnings, and residual risk.
 
@@ -49,9 +49,7 @@ when repairing a missing or incomplete invitation.
 - Section markers, badges, and labels must remain outside the main text flow
   and must not cover or compete with titles.
 - Known benign build warnings may be reported, but they do not replace visual validation.
-- A visually correct slide can still fail QA when a new or major deck feels
-  static, repetitive, or text-heavy despite having suitable reusable modules in
-  the repository.
+- Reject interchangeable scenes, repetitive grids and reveals that add no information. Verify that the main illustration explains the decision even at reduced motion.
 - A new editorial, teaching, keynote, strategy, or storytelling deck can fail
   QA when it has no image-bearing slides and the brief did not explicitly ban
   images.
