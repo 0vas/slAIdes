@@ -22,8 +22,8 @@ creation, scaffolding, or implementation begins.
 4. Ask at most three concise grouped questions. Combine related gaps.
 5. Treat this as the question window. Ask all known clarification questions
    here; do not defer optional preference questions into implementation.
-6. Apply mandatory deck structure: title/cover slide, data-driven speaker
-   profile slide, and final closing/Q&A slide. Reserve space on that last
+6. Default to cover, [speaker slide 02](../../../docs/slide-guidelines.md#speaker-slides)
+   and final closing/Q&A. Reserve space on that last
    slide for an invitation to create decks with this repo and give it a GitHub
    star. Inherit this requirement from AGENTS.md even when the prompt is silent.
    Record it in the brief in the talk’s language without a new intake question.
@@ -63,7 +63,7 @@ Infer these unless the user explicitly makes them important:
 
 Record inferred values as assumptions in the deck brief.
 
-Speaker/profile slide usage is not optional. If the prompt omits speaker
+Honor explicit profile exclusions or moves. If the prompt omits speaker
 details, use the shared `data/speaker/person.js` defaults and record any
 deck-specific role/tag assumptions in the brief.
 
@@ -125,7 +125,10 @@ When triage passes, pass these decisions into `slide-deck-generator`:
 - Critical fields and assumptions.
 - Missing non-critical assets and placeholder plan.
 - Visual background mode and inferred palette.
-- Required structural slides: title, speaker profile, final close/Q&A with
+- [Storytelling](../../../docs/slide-guidelines.md#storytelling) plan with the
+  opening problem, audience decision, case to follow, visible change and
+  evidence of the outcome. Infer a suitable example and label assumptions.
+- Cover, slide 02 with a relevant connection to the case, final close/Q&A with
   both invitations and the visible repository URL.
 - Validation surface, including build command and required screenshots.
 - Any user-stated constraints that must appear in `deck.brief.md`.

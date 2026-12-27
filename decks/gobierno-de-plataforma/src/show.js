@@ -20,10 +20,43 @@ for (const [i,s] of slides.entries()){
   }
   s.append(head,foot)
 }
+const bio=document.querySelector('.bio')
+const talks=[...bio.querySelectorAll('.event')]
+let talk=0,talkTimer,paused=false
+function showTalk(delta){
+  talk=(talk+delta+talks.length)%talks.length
+  talks.forEach((card,i)=>{
+    const offset=(i-talk+talks.length)%talks.length
+    card.classList.toggle('active',offset===0)
+    card.classList.toggle('upcoming',offset===1)
+    card.classList.toggle('departing',offset===talks.length-1)
+    card.setAttribute('aria-hidden',String(offset!==0))
+  })
+}
+function syncTalks(){
+  clearInterval(talkTimer)
+  if(slides[at]===bio && !paused && !document.hidden && !modal.open &&
+      !document.body.classList.contains('reduced') && talks.length>1){
+    talkTimer=setInterval(()=>showTalk(1),2800)
+  }
+}
+function holdTalks(value){
+  paused=value
+  $('holdTalks').textContent=paused?'▶':'Ⅱ'
+  $('holdTalks').setAttribute('aria-label',paused?'Reanudar carrusel':'Pausar carrusel')
+  syncTalks()
+}
+$('prevTalk').onclick=()=>{holdTalks(true);showTalk(-1)}
+$('nextTalk').onclick=()=>{holdTalks(true);showTalk(1)}
+$('holdTalks').onclick=()=>holdTalks(!paused)
+document.addEventListener('visibilitychange',syncTalks)
+modal.addEventListener('close',syncTalks)
+showTalk(0)
 function scale(){document.documentElement.style.setProperty('--zoom',Math.min(innerWidth/1600,innerHeight/900))}
 function motion(off){
   if(off)endFlights()
   document.body.classList.toggle('reduced',off)
+  syncTalks()
   $('motion').setAttribute('aria-pressed',String(off))
   $('motion').textContent=off?'Animar':'Sin movimiento'
 }
@@ -75,6 +108,7 @@ function go(index,phase=0){
   step=Math.max(0,Math.min(phase,Number(s.dataset.steps||0)))
   s.classList.remove('s0','s1','s2')
   s.classList.add('current','s'+step)
+  syncTalks()
   connect(previous,s)
   const text=pad(at+1)+' / '+slides.length
   $('counter').textContent=text+'  ▦'
@@ -100,6 +134,7 @@ function panel(notes){
     body.append(button)
   })
   modal.showModal()
+  syncTalks()
 }
 function replay(){
   slides[at].classList.remove('current')
@@ -141,7 +176,7 @@ addEventListener('keydown',e=>{
 const stage=document.querySelector('main')
 stage.addEventListener('pointerdown',e=>{start=e.clientX})
 stage.addEventListener('pointerup',e=>{
-  if(e.target.closest('a')||e.button!==0||start==null)return
+  if(e.target.closest('a,button')||e.button!==0||start==null)return
   const dx=e.clientX-start
   start=null
   if(Math.abs(dx)>48)advance(dx<0?1:-1)
@@ -153,6 +188,7 @@ motion(reduce.matches)
 reduce.addEventListener('change',e=>motion(e.matches))
 fromHash()
 addEventListener('beforeprint',()=>{
+  clearInterval(talkTimer)
   endFlights()
   for(const s of slides){
     s.classList.remove('s0','s1','s2')

@@ -72,15 +72,16 @@ Non-critical fields that may be inferred and documented:
 7. Record requirements, assumptions, narrative plan, asset plan, and validation
    plan in the brief.
 8. Start with a blank folder and choose Slidev or standalone HTML.
-9. Storyboard each claim, illustration, change and final frame.
+9. Follow the [storytelling review](slide-guidelines.md#storytelling).
+   Trace one concrete case from the opening problem to the closing result.
 10. Create local typography, palette and artwork without reusable components.
-11. Test the cover, hardest explanation and ending together.
-12. Include the required structural slides: title/cover, data-driven speaker
-    profile, and final close/Q&A. Use the [closing example](slide-guidelines.md#repository-invitation)
+11. Test the cover, [profile on slide 02](slide-guidelines.md#speaker-slides),
+    hardest explanation and ending together. Record the revisions in the brief.
+12. Default to cover, data-driven profile on 02 and final close/Q&A. Use the [closing example](slide-guidelines.md#repository-invitation)
     in the talk’s language to invite people to create their own decks with
     the repo and give it a GitHub star.
-13. Create `decks/<slug>/data/speaker.js` for talk-specific speaker roles or
-    tags, importing `person` from `data/speaker/person.js`.
+13. Use the shared speaker data. For Slidev, import `person` in a local
+    speaker file only when needed. Standalone builds read the source JSON.
 14. Compose each scene around the audience’s next question.
 15. Animate changes in the subject and test backward navigation.
 16. Review the full sequence at thumbnail size. Redraw interchangeable slides.
@@ -176,7 +177,9 @@ Suggested slug:
 <slug>
 
 Create an original visual identity from scratch without reusable components.
-Save deck.brief.md, illustrate the main decision, and verify every reveal.
+Save deck.brief.md and follow one concrete case from problem to outcome.
+Review the cover, slide 02, hardest illustration and closing together.
+Use the speaker references for slide 02 and verify every reveal.
 Run make check and check:closing before sharing a local preview.
 ```
 
@@ -188,8 +191,7 @@ A new deck is ready when:
 - it has `deck.brief.md` with requirements, assumptions, and validation;
 - it runs with `make dev DECK=<slug>`;
 - it passes `make check DECK=<slug>`;
-- it includes title/cover, data-driven speaker profile, and final close/Q&A
-  slides;
+- the cover, profile on 02 and closing follow the brief and any explicit overrides;
 - both requests and the repository address are visible on arrival at the
   final slide and the link works;
 - its illustrations and transitions explain this specific subject;

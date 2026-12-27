@@ -1,28 +1,41 @@
 <section class="scene ink front" data-title="Una plataforma, bloque a bloque" data-line="01 · La espera" data-steps="0"><small>Team Topologies × Platform Engineering</small><h1>Una plataforma,<br><em>bloque a bloque.</em></h1><p>De equipos separados a una plataforma como producto.</p><svg class="model" viewBox="0 0 800 805"><path d="M50 468L405 283L760 468L405 660Z" fill="none" stroke="#937684" stroke-width="2" stroke-dasharray="7 9"/><g class="part pos0"><use href="#unit-dev" transform="translate(235 0) scale(1.23)"/></g><g class="part pos1"><use href="#unit-ci" transform="translate(59 149) scale(1.23)"/></g><g class="part pos2"><use href="#unit-infra" transform="translate(414 149) scale(1.23)"/></g><g class="part pos3"><use href="#unit-sec" transform="translate(59 332) scale(1.23)"/></g><g class="part pos4"><use href="#unit-sre" transform="translate(414 332) scale(1.23)"/></g><g class="payload"><use href="#change" transform="translate(288 325) scale(1.16)"/></g></svg>
 </section>
-<section class="scene ink bio" data-title="{{name}}" data-line="01 · Apertura">
+<section class="scene ink bio" data-title="{{name}}" data-line="01 · La espera">
   <div class="speaker-story">
     <small>Producto y operación</small>
     <div class="identity">
       <img src="{{portrait}}" alt="{{name}}">
-      <div><h2>{{speakerTitle}}<em>.</em></h2><p><b>{{headline}}</b> · {{company}}</p></div>
+      <div><h2>{{speakerTitle}}<em>.</em></h2><p><b>{{headline}}</b> · {{company}}</p><small>{{tagline}}</small></div>
     </div>
     <div class="experience">
-      <div>
-        <small>Trayectoria</small>
-        <p><b>Credicorp</b>Ex Platform Product Lead</p>
-        <p><b>Platform Engineering Perú</b>Cofundador</p>
-      </div>
-      <div>
-        <small>Otras charlas</small>
-        <a href="https://slaides.0vas.com/abstraccion-o-friccion-f13/" target="_blank" rel="noopener"><b>Abstracción o fricción ↗</b>Diseño de plataformas</a>
-        <a href="https://slaides.0vas.com/devex-metricas-era-ia/" target="_blank" rel="noopener"><b>DevEx en la era de la IA ↗</b>Métricas de entrega</a>
+      <div><small>Formación</small>{{education}}</div>
+      <div role="region" aria-roledescription="carrusel" aria-label="Charlas y comunidad">
+        <div class="talk-heading"><small>Charlas y comunidad</small>
+          <div class="talk-controls">
+            <button id="prevTalk" aria-label="Charla anterior">‹</button>
+            <button id="holdTalks" aria-label="Pausar carrusel">Ⅱ</button>
+            <button id="nextTalk" aria-label="Charla siguiente">›</button>
+          </div>
+        </div>
+        <div class="talk-window">{{talks}}</div>
+        <p>{{community}}</p>
       </div>
     </div>
   </div>
   <a class="speaker-web" href="https://0vas.com/" target="_blank" rel="noopener">0vas.com ↗</a>
   <a class="connect" href="{{linkedin}}" target="_blank" rel="noopener">
-    <strong>Sigamos<br>conversando.</strong>
+    <strong>Sigamos<br><em>conversando.</em></strong>
+    <svg class="contact-base" viewBox="0 0 540 295" aria-hidden="true">
+      <path d="M5 152L270 14L535 152L270 290Z" fill="none" stroke="#ab879e" stroke-width="2" stroke-dasharray="6 8"/>
+      <path d="M32 128L270 7L508 128V170L270 291L32 170Z" fill="#130e21" opacity=".6"/>
+      <path d="M32 119L270 1L508 119V161L270 279L32 161Z" fill="#72589d"/>
+      <path d="M270 237L508 119V161L270 279Z" fill="#47306e"/>
+      <path d="M32 119L270 1L508 119L270 237Z" fill="#baa0fa" stroke="#e5d9ff" stroke-width="2"/>
+      <path d="M66 119L270 19L474 119L270 219Z" fill="#a88ee6"/>
+      <path d="M90 108H450L356 158H178Z" fill="#483062" opacity=".53"/>
+      <path d="M50 136L138 180M394 188L490 140" stroke="#f3e4ff" stroke-width="9" stroke-dasharray="6 5"/>
+      <g class="parcel-in"><use href="#change" transform="translate(199 78) scale(.72)"/></g>
+    </svg>
     <img src="{{qr}}" alt="QR para conectar con {{name}} en LinkedIn">
     <b>LinkedIn ↗</b><span>{{linkedinHandle}}</span>
   </a>

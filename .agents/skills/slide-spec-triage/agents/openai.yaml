@@ -1,4 +1,4 @@
 interface:
   display_name: "Slide Spec Triage"
   short_description: "Validate a slide-deck request before generation."
-  default_prompt: "Use $slide-spec-triage to check the brief, include the required repository invitation and ask only about missing critical details."
+  default_prompt: "Use $slide-spec-triage to identify the audience decision and case, plan slide 02 and the repository invitation, and ask only about missing critical details."

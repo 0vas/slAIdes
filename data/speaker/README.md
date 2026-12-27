@@ -8,6 +8,7 @@ Current canonical files:
 ```text
 data/speaker/person.js
 data/speaker/speaker.json
+data/speaker/background.es.json
 data/speaker/linkedin-qr.svg
 ```
 
@@ -27,3 +28,5 @@ overrides such as `talkRole`, selected profiles, tags, or roles. Avoid repeating
 stable identity data in Markdown. If a profile or closing slide feels crowded,
 prefer hiding redundant labels/metadata instead of duplicating handles or QR
 descriptions.
+
+`background.es.json` records Oscar’s education and talks from the DevEx profile for new decks. Keep labels, event names and topics in presentation order. Each deck owns its rendering and carousel behavior.

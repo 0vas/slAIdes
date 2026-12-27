@@ -21,6 +21,29 @@ description: Validate and fix visual quality problems in slide decks. Use when a
 9. Re-run the build/check and repeat screenshots for changed or risky slides.
 10. Report the final acceptance checklist, commands run, screenshot scope, remaining warnings, and residual risk.
 
+## Sequence and speaker review
+
+- Use the [storytelling review](../../../docs/slide-guidelines.md#storytelling).
+  Walk the contact sheet as the intended audience. Identify the initial
+  constraint, what changed and the final benefit. Hide headlines on the
+  key diagrams and explain the result from the illustration. If two scenes
+  make the same point, merge them or show a different consequence.
+- Review 01 → 02 → 03 against the [speaker references](../../../docs/slide-guidelines.md#speaker-slides)
+  unless the brief records an exception. Check the name break, current role,
+  compact portrait, contrast and QR margin. Test links with the keyboard.
+  Compare 02 with its neighbors. Reject a pasted reference theme, including
+  borrowed branding, fonts, headers or panel colors. Check the original
+  illustration leaves the QR square and unobstructed.
+  Watch the talks carousel advance and wrap. Test the longest card,
+  pause, keyboard controls, hidden slide, reduced motion and print.
+  Fail a static link list when multiple talks are available.
+  Decode the rendered QR and compare with the source URL, including the
+  exported PDF when available. Report missing or unverified assets.
+- For a complex transition, inspect the start, midpoint, final state and
+  reverse path. Test the static outcome with motion disabled. Check that
+  the closing synthesis resolves the original problem without narration.
+  Record evidence and fixes in the brief.
+
 ## Final Slide Check
 
 For new decks and closing revisions, review the last audience-facing slide

@@ -48,7 +48,7 @@ this repo.
    build checks, screenshots, link checks, workflow syntax checks, or manual
    inspection evidence.
 5. For every new deck or redesign, follow the Original Art Direction section.
-   Storyboard the talk and render three representative scenes before expanding.
+   Storyboard the talk and review four scenes before expanding. See Original Art Direction.
    Preserve existing decks during unrelated maintenance.
 6. Make scoped changes only; avoid unrelated refactors.
 7. After meaningful changes, run `make check DECK=<slug>`.
@@ -208,8 +208,8 @@ kill a running dev server when the requested deck cannot be resolved.
 - Record the chosen visual direction and its rationale in the brief.
 - Read speaker data from `data/speaker/person.js` or the source JSON in a
   standalone build. Compose a unique profile for the talk.
-- Include title/cover, data-driven speaker profile, and final close/Q&A slides
-  in every deck.
+- Default to 01 cover, 02 data-driven speaker profile and a final close/Q&A.
+  Respect explicit user overrides and record them in the brief.
 - Store deck-specific images, videos, GIFs, screenshots, and event graphics
   under `decks/<slug>/public/media/`.
 For explicit maintenance of the legacy catalog only:
@@ -267,13 +267,19 @@ For explicit maintenance of the legacy catalog only:
   in motion. Record one observation about staging or timing. Find a different
   visual premise specific to this subject.
 - Storyboard each claim, the illustration that makes it visible, what changes
-  on advance and the final readable frame. Prove the cover, hardest explanatory
-  scene and closing together. Refine type, contrast, pacing and focal hierarchy
+  on advance and the final readable frame. Render the cover, slide 02,
+  hardest explanation and close together. Refine type, contrast, pacing and focal hierarchy
   before finishing the remaining scenes.
 - Direct attention with scale, spacing, imagery and purposeful movement.
   Change the composition with the argument. Avoid repeated card grids, generic
   icon rows and decorative animation. Review reduced motion and static output.
 - Follow [the visual review](docs/slide-guidelines.md#original-art-direction).
+- Apply the [storytelling review](docs/slide-guidelines.md#storytelling).
+  Start from the audience’s decision. Follow one concrete case through an
+  obstacle, a visible change and an observable result. Explain why each
+  scene follows the previous one. Use [the governance deck](decks/gobierno-de-plataforma/storytelling.md) as a benchmark
+  for continuity, original illustration and executive synthesis. Invent a
+  visual language appropriate to the new subject.
 
 ## Typography
 
@@ -366,8 +372,17 @@ For explicit maintenance of the legacy catalog only:
 
 ## Speaker Profile Slides
 
-- Speaker/profile slides are required in every deck and must be data-driven,
-  not hardcoded only in Markdown.
+- Slide 02 is the data-driven speaker profile in new decks. Follow the
+  [speaker references and checks](docs/slide-guidelines.md#speaker-slides)
+  from DevEx, SSDLC, IA en DevOps y la plataforma and F13. Borrow their
+  information hierarchy and behavior only. Slide 02 must inherit the
+  current deck’s type, palette, header, footer and illustration language. Keep the compact
+  portrait, prominent name, education column, vertical talks carousel,
+  community line and contrasting LinkedIn panel. Watch DevEx slide 02 in
+  motion. Verify autoplay, pause, wraparound and static output. Design the artwork, typography and motion locally for each talk.
+- If the user explicitly excludes or moves the profile, record the override
+  and adjust the preview and test plan. Preserve published numbering during
+  unrelated maintenance.
 - Root personal data is canonical in `data/speaker/speaker.json`, with
   `data/speaker/person.js` as the Vite-facing wrapper. These files are for
   stable owner metadata shared by all decks: name, email, role/headline,
@@ -378,7 +393,7 @@ For explicit maintenance of the legacy catalog only:
   talk-specific fields such as `talkRole`, deck-specific roles, or deck-specific
   tags.
 - Keep additional data separate from its deck-specific visual treatment.
-- Include profile metadata organically:
+- Select relevant profile metadata. Keep optional details out when they compete with the speaker or QR.
   - name,
   - email when the owner wants it public,
   - role/headline,

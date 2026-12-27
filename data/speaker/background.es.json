@@ -1,0 +1,63 @@
+{
+  "education": [
+    {
+      "school": "UNI",
+      "detail": "Ingeniería de Sistemas · Primer puesto"
+    },
+    {
+      "school": "MIT Professional Education",
+      "detail": "Programa de IA agéntica"
+    },
+    {
+      "school": "Hanyang Cyber University",
+      "detail": "Ingeniería de IA · En curso"
+    }
+  ],
+  "talks": [
+    {
+      "label": "2026 / PONENCIA",
+      "event": "DevOpsDays Buenos Aires",
+      "topic": "Construyendo un framework de Platform Engineering: de silos DevSecOps a X-as-a-Service"
+    },
+    {
+      "label": "2025 / PONENCIA",
+      "event": "Agile Summit",
+      "topic": "Más allá de DevOps: InnerSource como catalizador de la agilidad"
+    },
+    {
+      "label": "2025 / PONENCIA",
+      "event": "DevOpsDays Lima",
+      "topic": "Las Mentiras de las Métricas: Midiendo sin Caer en Trampas"
+    },
+    {
+      "label": "2026 / PONENCIA",
+      "event": "DevOpsDays Medellín",
+      "topic": "Números Bonitos, Madurez Falsa"
+    },
+    {
+      "label": "2025 / PONENCIA",
+      "event": "InnerSource Summit",
+      "topic": "Building Bridges: Scaling InnerSource"
+    },
+    {
+      "label": "2025 / PONENCIA",
+      "event": "DevOpsDays Santiago",
+      "topic": "La Evolución del Open Source en la Cultura Empresarial"
+    },
+    {
+      "label": "2024 / PONENCIA",
+      "event": "DevSecOps Fest",
+      "topic": "Gestionando el conocimiento con Documentation as Code"
+    },
+    {
+      "label": "2024 / PONENCIA",
+      "event": "DevOpsDays Medellín",
+      "topic": "Adopción de GenAI para revolucionar el desarrollo de software"
+    },
+    {
+      "label": "2024 / ENTREVISTA",
+      "event": "GitHub · YouTube",
+      "topic": "Impulsando la productividad del desarrollador con GitHub Copilot"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
 interface:
   display_name: "Slide Visual QA"
   short_description: "Inspect and fix slide visual quality"
-  default_prompt: "Use $slide-visual-qa to review readability, rendering and navigation, then verify the closing invitation and repository link."
+  default_prompt: "Use $slide-visual-qa to review the story, illustration sequence, slide 02 profile and QR, motion, static output and final repository invitation."

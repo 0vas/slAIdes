@@ -24,7 +24,8 @@ Before changing files:
    preferences.
 
 Create each new presentation from scratch without reusable components or
-templates. Storyboard original illustrations and motion. Run the
+templates. Follow the storytelling and speaker rules in AGENTS.md. Review
+the cover, profile on slide 02, hardest illustration and closing together. Run the
 deck check and inspect every slide/click-state for new decks or major visual
 changes at 1440x900 before handoff. Apply the Repository Invitation section
 of `AGENTS.md` when planning, writing and verifying the last slide.

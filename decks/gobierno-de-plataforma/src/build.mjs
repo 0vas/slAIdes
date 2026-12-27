@@ -6,12 +6,18 @@ const read = path => readFileSync(file(path),'utf8')
 const data = (path,type) => 'data:'+type+';base64,'+readFileSync(file(path)).toString('base64')
 const who = JSON.parse(read('../../../data/speaker/speaker.json'))
 const esc = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const {education,talks}=JSON.parse(read('../../../data/speaker/background.es.json'))
 const media = '../public/media/'
 const notes = JSON.parse(read('notes.json'))
 const scenes = read('scenes.html').trim().split(/(?=<section class="scene)/)
 if (notes.length !== scenes.length) throw Error('Each scene needs a speaker note')
 const art = read('blueprint.svg')+assemblyArt
 const values = {
+  education:education.map(({school,detail})=>`<p><b>${esc(school)}</b>${esc(detail)}</p>`).join(''),
+  talks:talks.map(({label,event,topic})=>`<article class="event"><small>${esc(label)}</small><b>${esc(event)}</b><p>${esc(topic)}</p></article>`).join(''),
+  tagline:esc(who.roles[0]),
+  community:esc(who.roles.slice(1,3).join(' · ').replace('Investigador colaborador en ','')),
+
   ...Object.fromEntries(['before','transfer','core','contacts'].map(stage=>[stage,organization(stage)])),
   ...Object.fromEntries([1,2,3,4,5].map(i=>['assembly'+i, assembly(i)])),
   inter:data('../../../shelf/fonts/inter.woff2','font/woff2'),

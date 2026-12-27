@@ -38,7 +38,11 @@ Use this compact form in working notes:
 
 - Behavior: what must change for the user.
 - Regression: what must remain unchanged.
-- Quality: readability, maintainability, accessibility, performance, or visual expectations. For decks, include aesthetic/dynamic expectations such as varied layouts, catalog component reuse, purposeful local images or diagrams, and motion that clarifies the talk track.
+- Quality: readability, maintainability, accessibility, performance, or visual expectations. For decks, include aesthetic/dynamic expectations such as an original illustration that explains a decision, a coherent sequence, and motion that clarifies the talk track.
+- For new decks, define a concrete failure before drawing. Examples include
+  a connector crossing a label, a QR that resolves to another profile or
+  an export missing the result. Check geometry, destinations or final
+  states where practical. Use visual review for narrative and composition.
 - Validation: exact tests, commands, screenshots, or inspections that will prove it.
 
 ## Guardrails

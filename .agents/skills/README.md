@@ -13,7 +13,9 @@ Each project skill must include:
   with `$skill-name`.
 
 Run `npm run check:agent` after adding or changing skills; it validates this
-minimum structure for every repo-shipped skill.
+minimum structure for every repo-shipped skill and checks that the brief,
+guides and relevant skills link to the storytelling and speaker criteria.
+Use visual review to judge the actual presentation.
 
 ## Skills
 
@@ -21,8 +23,8 @@ minimum structure for every repo-shipped skill.
   identify missing critical intake, and ask concise clarification questions.
 - `slide-continuous-learning`: turn defects found during deck work into durable
   repo rules in the right spec, skill, template, or validator.
-- `slide-deck-generator`: create or substantially modify Slidev-style decks
-  from prompts using briefs, reusable components, local assets, and validation.
+- `slide-deck-generator`: create or revise Slidev and HTML decks using a
+  storyboard, original local artwork, a data-driven slide 02 and visual review.
 - `slide-visual-qa`: validate slide decks visually with builds, screenshots,
   contrast checks, and dynamic renderer checks.
 - `tdd-implementation`: apply criteria-first/TDD discipline to code, docs,

@@ -53,8 +53,9 @@ normal deck creation. A local `deck.brief.md` is enough for this use case.
    questions resolved before execution.
 
 5. **Plan**
-   Storyboard the argument, compositions, art direction, assets and changes
-   on advance. Document pacing, duration, assumptions and verification.
+   Use the [storytelling review](slide-guidelines.md#storytelling) to trace
+   the audience’s decision through one illustrated case. Write the question
+   that connects each pair of scenes. Document pacing, duration, assumptions and verification.
 
 6. **Tasks**
    Break the plan into concrete tasks: narrative, original artwork, media,
@@ -62,7 +63,8 @@ normal deck creation. A local `deck.brief.md` is enough for this use case.
 
 7. **Implement**
    Start in an empty folder without reusable components. Render the cover,
-   hardest explanation and ending before expanding. Once this starts,
+   [speaker slide 02](slide-guidelines.md#speaker-slides), hardest explanation
+   and ending before expanding. Check them together at presentation size. Once this starts,
    continue from the plan without asking new preference questions unless a
    newly discovered blocker could not reasonably have been identified during
    triage/plan.
@@ -96,7 +98,7 @@ normal deck creation. A local `deck.brief.md` is enough for this use case.
 | Constraints | Yes | Ask about internet, sources, brand, event, projector, language, and format. |
 | Assets available | No | Infer `none` if not mentioned and record the assumption. |
 | Suggested asset policy | No | Default to SVG Repo and Pexels/similar when useful. |
-| Speaker/profile | No | Always include a data-driven speaker slide; default to `data/speaker/person.js` when no talk-specific speaker data is supplied. |
+| Speaker/profile | No | Default to slide 02 with canonical speaker data. Honor an explicit user override. |
 | Deliverables | No | Default to static HTML and local build. |
 | Slug | No | Infer URL-friendly slug from title. |
 | Background mode | Yes | Ask for light, dark, or black/keynote; infer light only if the user allows style decisions. |
@@ -120,7 +122,7 @@ A generated deck satisfies this workflow when:
 - it includes purposeful local image-bearing slides when the visual direction
   calls for them and does not explicitly ban images;
 - it includes enough frontmatter for the home page;
-- it includes title/cover, speaker profile, and final close/Q&A slides;
+- the cover, speaker slide 02 and close match the brief and any explicit overrides;
 - the final slide invites people to build their own decks with the linked
   repository and give it a star on GitHub;
 - it passes `make check DECK=<slug>`;

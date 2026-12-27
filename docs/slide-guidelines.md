@@ -29,8 +29,8 @@ These guidelines are the shared design and content baseline for future
 
 - Use `slides.md` for Slidev or `index.html` and `deck.json` for standalone HTML.
 - Each new deck must have `decks/<slug>/deck.brief.md`.
-- Every deck must include a title/cover slide, a data-driven speaker profile
-  slide, and a final close/Q&A slide.
+- Default to 01 cover, 02 data-driven speaker profile and a final close/Q&A.
+  Record explicit exceptions in the brief.
 - Keep artwork, type choices and CSS local to the deck.
 - Deck media lives in `decks/<slug>/public/media/`.
 - Stable speaker data lives in `data/speaker/`.
@@ -42,7 +42,7 @@ These guidelines are the shared design and content baseline for future
 2. Begin with a blank deck. Exclude reusable visual components, template
    layouts, shared styles, imported UI kits and scenes copied from other talks.
    Shared facts, profile assets, navigation infrastructure and tooling remain available.
-3. Sketch the cover, the hardest explanation and the ending. Give each a
+3. Sketch the cover, slide 02, the hardest explanation and the ending. Give each a
    distinct silhouette. Specify the type hierarchy, materials, color meanings
    and the role of negative space. Carry a visual idea through the argument.
 4. Make one meaningful transformation visible. For example, a single average
@@ -52,6 +52,42 @@ These guidelines are the shared design and content baseline for future
    subject, redraw it. Watch the middle of each transition for collisions.
    Step backwards, disable motion, and inspect the static conclusion. Record
    the evidence and any unresolved issues in the brief.
+
+## Storytelling
+
+Before drawing, finish this sentence in the brief. “After seeing ___, this
+audience can decide ___ because ___.” Identify who is affected and what
+they cannot do today. Let the first substantive scene make that cost visible.
+
+1. **Follow one case.** Keep a person, task, object or metric recognizable
+   across the talk. Introduce a concept when it explains an obstacle. Show
+   the intervention, what could still fail, and how someone would tell it
+   worked. Mark simulated data, cited ideas and local proposals distinctly.
+2. **Earn the next slide.** Write the audience question, claim, image,
+   change on advance, final frame and next question for each scene. Read
+   the sequence aloud. Merge repetitions and cut orphan scenes. Put
+   qualifications and delivery detail in notes. Keep evidence, units,
+   decisions and consequences visible.
+3. **Draw the change.** Give the subject a distinctive shape, scale and
+   consistent visual meaning. Hold the unchanged parts still. Move or
+   reveal the dependency that explains the result. Alternate a wide view
+   with a close-up where a decision happens. One test is to cover the
+   headline and ask what changed and why. Redraw a generic icon strip,
+   paragraph grid or decorative reveal that cannot answer.
+4. **Resolve the opening question.** Return to the original case and show
+   what the audience can now do. For an executive system talk, connect
+   users, decision owners, work and outcome in a single readable map.
+   Distinguish hierarchy, service flow and feedback. Use the same visual
+   vocabulary as earlier scenes. Keep the repository invitation secondary.
+
+In [Una plataforma, bloque a bloque](../decks/gobierno-de-plataforma/storytelling.md),
+the wait for change 042 raises the question. The moving specialists reveal
+who takes responsibility. The rollback tests whether the service works.
+The final map explains how a second team benefits. For a different subject,
+a support request might move from three inboxes to one accountable owner.
+Show a misrouted request and its correction before comparing time to resolution.
+Choose a case that fits the audience. The five planes and blocks belong to
+the original platform talk.
 
 ## Organizational change
 
@@ -210,8 +246,57 @@ historic palette classes only in existing decks that depend on them.
 
 ## Speaker Slides
 
-- Speaker and closing slides are required in every deck; speaker slides must be
-  data-driven.
+Use the second slide to explain why this speaker can speak to the opening
+problem. Compare the local previews before composing it. Each link opens a
+visual reference. Keep the identity current even when a reference is older.
+
+| Reference | What to study |
+| --- | --- |
+| [DevEx](../previews/devex-metricas-era-ia/2.jpg) | Compact portrait, bold name, short education and community highlights |
+| [SSDLC](../previews/ssdlc-seguridad-end-to-end/2.jpg) | High contrast between the biography and the contact panel |
+| [Platform Engineering con IA](../previews/asesoria-ia-devops-plataforma/2.jpg) | Light editorial canvas, restrained accents and reading order |
+| [F13](../previews/abstraccion-o-friccion-f13/2.jpg) | Dark canvas, clear name break and strong QR hierarchy |
+
+- Reserve roughly two thirds for a small, sharp local portrait beside the
+  speaker’s name in large type, then the current role and organization.
+  Below the role, include a short tagline. Use two columns beneath the
+  portrait. Show education with institution and program on the left.
+  Place a vertical talks carousel above a fixed community line on the
+  right. Leave space for the personal website. Localize all headings.
+  For Oscar use `data/speaker/background.es.json` alongside the canonical
+  speaker record. Keep facts current. Use only verified details for guests.
+- Watch DevEx slide 02 in motion. Show one complete card with year, format,
+  event and topic, with the next card peeking through a fade. Advance
+  vertically about every 2.8 seconds and loop from last to first. Pause
+  off slide, on hidden tabs and during print. Offer keyboard-accessible
+  pause, previous and next controls independent of deck navigation.
+  Under reduced motion keep manual browsing without autoplay. Print one
+  complete card, without controls or overlap. For a single talk, keep it
+  static. Omit a missing history rather than inventing entries.
+  Write a sentence in the notes bridging this experience to slide 03.
+- Give the contact area roughly one third of the composition. Use the
+  current deck’s visual premise to frame a contrasting QR surface. A
+  colored sidebar is optional. For example, [the governance profile](../previews/gobierno-de-plataforma/2.jpg)
+  places the code on an isometric block beside the package seen in 01
+  and 03. Develop a different treatment for a different talk. Localize the
+  invitation, link the panel to the speaker’s LinkedIn and display the
+  handle and a large, square QR with a clear white margin. Use the actual
+  speaker asset. If missing, name the missing asset in the brief and use
+  a labeled placeholder. Never fabricate a code, affiliation or portrait.
+  For another presenter, use their verified data and contact destination.
+  Never substitute the repository owner’s QR for a guest’s.
+- Use the deck’s own lettering, materials and palette. Build locally from
+  the speaker data. Keep the QR stationary while identity and supporting
+  details enter in reading order. Show the complete profile on arrival
+  without a click and keep it readable in reduced motion and static output.
+- Check 01 → 02 → 03 together at 1440×900. Hide the speaker name and QR.
+  The profile should still belong to the same talk through its type,
+  colors, composition, navigation and original illustration. Redraw it
+  if the reference deck is more recognizable than the current one. Check the longest name line,
+  portrait crop, links by keyboard and footer clearance. Decode the QR from
+  a rendered frame and from PDF when exported. Compare both destinations
+  with the current profile URL. Report any unverified scan. Refresh the
+  slide 02 preview when the deck ships gallery previews.
 - Stable speaker data lives in `data/speaker/speaker.json`.
 - Decks should override only talk-specific fields.
 - Shared speaker assets live in `data/speaker/`.

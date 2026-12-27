@@ -50,3 +50,5 @@ Conservar el movimiento de especialistas en 8 y el organigrama de 9. El PEL orqu
 El mapa ejecutivo de cierre combina las tres referencias visuales aportadas por el usuario. A la izquierda se sigue la dirección del core y a la derecha el recorrido desde los usuarios hasta los recursos. El caso de reversión conecta ambas lecturas. Los roles de consumo y las herramientas son ilustrativos.
 
 En este modelo, Platform Engineer es el rol transversal del core. Solo cambia el plano de especialidad. Mostrar una responsabilidad compartida de diseño, construcción y operación, con una sola prueba de éxito para el usuario. Retomar el rol en el mapa ejecutivo.
+
+La lámina 02 adopta de DevEx la jerarquía y el carrusel. Mantiene la cabecera, tipografía, retícula y paleta ciruela y coral de la portada. El QR descansa en un bloque isométrico con el cambio 042 que protagoniza la siguiente escena. Formación y nueve charlas provienen de `data/speaker/background.es.json`. Comprobar el ciclo vertical de 2,8 s, la pausa, la navegación manual, el movimiento reducido, el QR y la impresión de una sola tarjeta.

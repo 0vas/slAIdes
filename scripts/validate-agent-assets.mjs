@@ -112,6 +112,30 @@ if (!entrypoint.includes('slides-builder')) {
   fail('AGENTS.md must define the slides-builder role')
 }
 
+// Agents enter through different tools. Each path must reach the same review
+// criteria. Check actual relative destinations and anchors, not editorial copy.
+const guidelines = join(root, 'docs/slide-guidelines.md')
+const sections = new Set([...readRequired(guidelines).matchAll(/^## (.+)$/gm)]
+  .map(([, title]) => title.trim().toLowerCase().replace(/ +/g, '-')))
+for (const path of [
+  'AGENTS.md',
+  'docs/deck-brief-template.md',
+  'docs/new-deck-agent-guide.md',
+  'docs/deck-generation-workflow.md',
+  ...['slide-spec-triage', 'slide-deck-generator', 'slide-visual-qa']
+    .map(name => `.agents/skills/${name}/SKILL.md`),
+]) {
+  const file = join(root, path)
+  const links = [...readRequired(file).matchAll(/\]\(([^)#\s]+)#([^)\s]+)\)/g)]
+    .filter(([, target]) => resolve(dirname(file), target) === guidelines)
+    .map(([, , anchor]) => anchor)
+  for (const anchor of ['storytelling', 'speaker-slides']) {
+    if (!sections.has(anchor) || !links.includes(anchor)) {
+      fail(`${path} must link to docs/slide-guidelines.md#${anchor}`)
+    }
+  }
+}
+
 const legacyAgentReference = /(?:^|[^.\w/-])agent\.md(?:$|[^\w/-])/m
 for (const [path, content] of [
   [agentPath, agent],

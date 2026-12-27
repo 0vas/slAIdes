@@ -224,3 +224,36 @@ test('the shared outcome clears the role caption at presentation size',async()=>
     assert.ok(diagram.y+diagram.height+8<caption.y)
   } finally {await browser.close()}
 })
+
+test('speaker carousel loops locally, pauses and respects motion and print',async()=>{
+  const {chromium}=await import('playwright-chromium')
+  const browser=await chromium.launch()
+  try{
+    const p=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'})
+    await p.clock.install()
+    await p.goto(new URL('../index.html#2',import.meta.url).href)
+    const current=()=>p.locator('.bio .event.active b').allTextContents()
+    const events=await p.locator('.bio .event b').allTextContents()
+    assert.ok(events.length>=3)
+    const first=await current()
+    await p.clock.fastForward(3000)
+    assert.deepEqual(await current(),[events[1]])
+    await p.locator('#holdTalks').click()
+    await p.clock.fastForward(6000)
+    assert.deepEqual(await current(),[events[1]])
+    await p.keyboard.press('m')
+    for(let i=2;i<=events.length;i++){
+      await p.locator('#nextTalk').click()
+      assert.deepEqual(await current(),[events[i%events.length]])
+    }
+    await p.locator('#prevTalk').click()
+    await p.clock.fastForward(5000)
+    assert.deepEqual(await current(),[events.at(-1)])
+    assert.equal(await p.locator('.current.bio').count(),1)
+    await p.emulateMedia({media:'print'})
+    assert.equal(await p.locator('.event:visible').count(),1)
+    await p.emulateMedia({media:'screen'})
+    await p.keyboard.press('ArrowRight')
+    assert.equal(await p.locator('.current.silos').count(),1)
+  }finally{await browser.close()}
+})

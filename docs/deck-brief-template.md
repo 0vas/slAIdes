@@ -27,7 +27,7 @@ identified earlier.
 | Constraints | <required> |
 | Available assets | <none or list> |
 | Suggested assets policy | <SVG Repo, Pexels, Unsplash, no external sourcing, etc.> |
-| Speaker profile | <use shared speaker data? yes/no/variant> |
+| Speaker profile | 02 · canonical speaker data, or explicit user override |
 | Deliverables | <HTML, PDF, PPTX, GitHub Pages, release package> |
 | Desired slug | <optional> |
 | Background mode | <light, dark, black/keynote> |
@@ -90,7 +90,7 @@ Acceptance:
 
 - Given the rendered deck
 - When it is reviewed
-- Then it includes a title/cover slide, a data-driven speaker profile slide,
+- Then it includes a title/cover slide, a data-driven profile on slide 02 unless explicitly excluded or moved,
   and a final close/Q&A slide
 - On arrival, that final slide invites the audience in the talk’s language
   to create their own decks with the repository and give it a GitHub star.
@@ -139,14 +139,27 @@ Acceptance:
 
 ## Storyboard
 
-| Scene and claim | Original illustration | Change on advance | Static conclusion |
-| --- | --- | --- | --- |
-| <decision> | <subject and composition> | <what changes and why> | <what remains visible> |
+Apply the [storytelling review](slide-guidelines.md#storytelling).
 
-Render the opening, hardest explanation and closing first. Start from a blank
+- Audience decision and opening cost — <who faces what, and why now>
+- Recurring case — <obstacle → change → failure or trade-off → visible result>
+- Evidence — <source, illustrative assumptions and proposed decisions>
+- [Slide 02](slide-guidelines.md#speaker-slides) — <portrait, current role,
+  education, talks carousel, community, QR source, visual motif shared with 01 and bridge to 03>
+
+| Scene and question | Claim | Original illustration | Change on advance | Static conclusion | Next question |
+| --- | --- | --- | --- | --- | --- |
+| <audience need> | <one point> | <what stays recognizable> | <what changes and why> | <visible evidence> | <transition> |
+
+Render the cover, slide 02, hardest explanation and closing first. Start from a blank
 deck without reusable visual components. Document the revisions after playback.
 
 ## Validation Plan
+
+- Record the four preview paths, what the illustrations explain with titles
+  covered and what changed after review.
+- Check slide 02 contact link, QR scan, reduced motion and static export.
+- Confirm the closing resolves the opening problem with visible evidence.
 
 - `make check DECK=<slug>`
 - `npm run check:closing -- <slug>` and keyboard activation of the final link
