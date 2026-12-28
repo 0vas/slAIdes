@@ -44,4 +44,9 @@
  <path d="M8 141L135 73L262 141L135 209Z" fill="none" stroke="#ffffff" stroke-opacity=".65" stroke-width="2"/>
  <path d="M154 215L246 166" stroke="#ffd46d" stroke-width="6" stroke-dasharray="5 4"/>
  <text transform="translate(27 182) skewY(28)" fill="white" style="font:800 23px Inter">05</text>
- <g transform="matrix(1 .45 0 1 67 0)"><path d="M30 95V50A35 35 0 0 1 100 50V95" fill="none" stroke="#513441" stroke-width="21"/><rect x="12" y="60" width="132" height="89" rx="12" fill="#ac6433"/><rect y="67" width="133" height="89" rx="12" fill="#ffdc78"/><path d="M64 110v26" stroke="#352138" stroke-width="12"/><circle cx="64" cy="106" r="14" fill="#352138"/></g></g></defs></svg>
+ <g transform="matrix(1 .45 0 1 67 0)"><path d="M30 95V50A35 35 0 0 1 100 50V95" fill="none" stroke="#513441" stroke-width="21"/><rect x="12" y="60" width="132" height="89" rx="12" fill="#ac6433"/><rect y="67" width="133" height="89" rx="12" fill="#ffdc78"/><path d="M64 110v26" stroke="#352138" stroke-width="12"/><circle cx="64" cy="106" r="14" fill="#352138"/></g></g><g id="unit-qa" stroke-linejoin="round">
+<path fill="#ffc44f" d="M14 165l120-68 121 68-120 70z"/>
+<path fill="#a46627" d="M14 165l121 70 120-70v29l-120 70-121-70z"/>
+<path fill="#fff3c0" stroke="#e5a339" stroke-width="9" d="M69 12l129 60v124L69 136z"/>
+<path fill="none" stroke="#402345" stroke-width="18" d="M96 85l35 43 42-42"/>
+</g></defs></svg>

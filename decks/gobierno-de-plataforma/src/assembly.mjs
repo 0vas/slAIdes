@@ -4,7 +4,7 @@ const parts = [
   ['sec', 2, 0.5, 0, 8, '#ffcf60', 'Seguridad', 'SEC'],
   ['sre', 2, 1, 0, 8, '#6ae3bc', 'Observabilidad', 'SRE'],
   ['ci', 3, 2, 0, 8, '#ff956b', 'Integración y entrega', 'CI/CD'],
-  ['dev', 4, 3, 0, 8, '#b69aff', 'Control del desarrollador', 'IDE + GIT'],
+  ['dev', 4, 3, 0, 8, '#b69aff', 'Control del desarrollador', 'CLI + API'],
   ['pagos', 5, 4, 0, 4, '#f5ede6', 'Pagos', ''],
   ['cobros', 5, 4, 4, 4, '#ffa4c7', 'Cobros', '']
 ]

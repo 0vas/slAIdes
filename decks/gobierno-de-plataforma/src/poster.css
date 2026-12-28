@@ -125,7 +125,7 @@ dialog::backdrop{background:#0b062bd9}
 #exit{float:right;font-size:22px}
 .index{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .index button{white-space:normal;text-align:left}
-.script{line-height:1.6}
+.script{line-height:1.55;white-space:pre-line}
 .sr{position:fixed;clip-path:inset(100%);width:1px;height:1px}
 .reduced *{animation:none!important;transition:none!important}
 @page{size:1600px 900px;margin:0}
@@ -154,14 +154,14 @@ dialog::backdrop{background:#0b062bd9}
 .portrait{animation:person .64s var(--ease)}@keyframes person{from{transform:translateY(150px);opacity:0}}
 .finish h2{margin-top:8px;font-size:91px}.finish p{font-size:30px}.finish .deck-invite{margin-top:35px}
 .front footer span:last-child{color:#14172d}
-.silos h2,.release h2,.dual h2,.lanes h2,.planes h2{font-size:63px}
+.silos h2,.release h2,.lanes h2,.planes h2{font-size:63px}
 .silos svg,.selfserve svg{width:100%;font:700 30px Inter}
 .silos svg{margin-top:-28px}.silos p,.selfserve p{max-width:1270px}
 .issue,.package{transition:transform .64s var(--ease)}
 .s1 .issue{transform:translate(435px,-170px)}.s2 .issue{transform:translate(978px,-170px)}
 .s1 .package{transform:translateX(442px)}.s2 .package{transform:translateX(991px)}
 .mindset h2{font-size:71px;margin:14px 0 50px}.mindset svg{width:665px;position:absolute;right:45px;top:115px;font:850 41px Inter}.mindset.s1 .ask{display:none}
-.dual svg{width:100%}.customer,.technical{position:absolute;top:330px;max-width:416px;text-align:center;background:#c1d0ff;padding:18px}.technical{right:80px}.dual>div b{font:76px Anton;color:#2234ab}.dual>p{font-size:29px}
+.customer,.technical{position:absolute;top:330px;max-width:416px;text-align:center;background:#c1d0ff;padding:18px}.technical{right:80px}
 .capabilities h2{font-size:61px}.swap{margin-top:80px}
 .swap div{display:grid;grid-template-columns:31% 18% auto;align-items:center;border-bottom:2px solid #14172d;height:128px;font-size:48px}
 .swap b,.swap span{color:#2943cf;transition:opacity .52s,transform .62s}.swap span{font-size:82px}
@@ -202,7 +202,7 @@ dialog::backdrop{background:#0b062bd9}
 .selfserve svg{position:absolute;width:602px;right:60px;top:137px;z-index:-1}
 .drop{transform:translateY(-70px)}.s1 .drop{transform:translateY(14px)}.s2 .drop{transform:translateY(95px)}
 .delivery{margin-top:101px;width:725px}.delivery b{display:block;font-size:54px;margin:18px 0 28px}.delivery div{padding:14px 0;border-top:2px solid #89667b}.delivery strong{float:right;color:#98e4c7}
-.customer,.technical{background:#f1dae6}.dual>div b,.horizons b,.swap b,.swap span,.road strong{color:#762047}
+.customer,.technical{background:#f1dae6}.horizons b,.swap b,.swap span,.road strong{color:#762047}
 .road p{border-color:#762047}.roadmap .bottom{font-size:27px}
 .release svg{top:263px}.release.s2 .rollback{transform:translateX(-334px)}.console{box-shadow:13px 13px #9b2d55}
 .mandate h2,.plans h2{font-size:72px}.mandate svg{position:absolute;top:247px;width:1430px}
@@ -352,7 +352,7 @@ dialog::backdrop{background:#0b062bd9}
 .plans .bottom{bottom:86px}
 .lanes .bottom{bottom:82px}
 
-.topology .orgkey span::before,.leadership .orgkey span:last-child::before{content:"";display:inline-block;width:66px;vertical-align:middle;margin-right:14px;border-top:4px dashed #ffb488}
+.topology .orgkey span::before{content:"";display:inline-block;width:66px;vertical-align:middle;margin-right:14px;border-top:4px dashed #ffb488}
 .topology .orgkey span:first-child::before{border-top:4px solid #dbc7f9}
 .relay{display:block;width:100%;margin-top:27px}
 .pager{transition:transform .65s var(--ease)}
@@ -380,3 +380,56 @@ dialog::backdrop{background:#0b062bd9}
 .backlogs.s2 .target.first b{color:#8ae6ca}
 .priorities>small{margin-top:36px;font-size:22px}
 .priorities .schema-story{margin-top:52px}
+
+/* A merchant, the first link and the product decisions behind it. */
+.venture .drawing{display:block;width:100%;margin-top:31px}
+.venture .bottom{bottom:78px;font-size:28px}
+.decision h2{font:850 81px/1.05 Inter!important; margin:50px 0 34px;text-wrap:initial}
+.decision p{font-size:34px;line-height:1.4}
+.last-art{position:absolute;width:605px;right:49px;top:110px}
+.current .last-art{animation:fit .64s var(--ease) backwards}
+.decision .deck-invite{position:absolute;bottom:78px;width:1428px;display:flex;gap:19px;font-size:23px;margin:0;padding:17px 0 0}
+.decision .deck-invite span{font-size:37px}
+.selfserve .bottom span{display:none}
+.selfserve.s0 .bottom span:first-child,.selfserve.s1 .bottom span:nth-child(2),.selfserve.s2 .bottom span:nth-child(3){display:block;animation:headline .46s var(--ease)}
+.step4 .buildcopy{top:150px}
+.step4 p+p{margin-top:24px}
+.step4 .assembly [data-brick]{animation:none;transition:opacity .47s,translate .56s var(--ease)}
+.step4.s0 [data-brick]:not([data-brick=infra]),.step4.s1 :is([data-brick=ci],[data-brick=dev]){opacity:0;translate:0 -78px}
+.step4.s1 [data-brick=sre],.step4.s2 [data-brick=dev]{transition-delay:.14s}
+.capacity.s1 .drawing>rect:not(:first-child),.capacity.s2 .drawing>rect:not(:first-child){opacity:0}
+/* Reveal the connections when another team enters the picture. */
+@keyframes traceLink{from{stroke-dashoffset:1100}to{stroke-dashoffset:0}}
+.network.current .drawing>path,.network.s1 [data-show="1"] path,.network.s2 [data-show="2"] path,
+.shortcut.s1 [data-show="1"]>path,.shortcut.s2 [data-show="2"]>path{
+ stroke-dasharray:1100;animation:traceLink .65s var(--ease) both
+}
+@media print{.network .drawing path,.shortcut .drawing path{stroke-dashoffset:0}}
+
+.leadership.s1 .ptl .prompt,.leadership.s2 .prompt{display:none}
+.leadership [data-contact]{translate:none}
+@media print{.leadership .prompt{display:none}}
+
+/* Executive typography and book summary */
+.scene h2,.scene h1{font-weight:650;letter-spacing:0}
+.scene header,.scene footer{font-family:Inter}
+.scene header span,.scene footer,.scene small{font:600 18px/1.35 Inter;letter-spacing:.6px}
+.scene header b{font-size:20px;font-weight:670}
+.scene header b:before{width:24px;height:3px;background:var(--accent);transform:none}
+.scene footer{font-size:16px}
+.scene .bottom{font-weight:510}
+.front h1{font:650 92px/1.06 Inter;margin:40px 0 38px}
+.front p{font:440 33px/1.42 Inter;max-width:680px;color:var(--paper)}
+.front>small{margin-top:115px}
+.front svg.model{width:695px;right:58px;top:119px}
+.bio h2,.bio .connect strong{font-weight:670}
+.books .shelf{margin-top:99px;gap:60px}
+.books .shelf a{border-top:1px solid #b8c2ca;padding-top:52px;align-items:flex-start}
+.books .shelf img{width:192px;transform:none;animation-name:headline}
+.books .shelf b{font:650 36px/1.12 Inter;margin:16px 0 22px}
+.books .shelf p{font:440 27px/1.36 Inter;color:var(--ink)}
+.books .shelf strong{display:block;margin-top:24px;font-size:21px;font-weight:600;color:var(--violet)}
+.books .bottom{border-top:1px solid #b8c2ca;width:1428px;padding-top:26px;font-size:32px}
+.decision h2,.construction .buildcopy h2{font-weight:650!important}
+.decision p{font-size:31px}
+.orgchart rect,.landscape rect{rx:6px}

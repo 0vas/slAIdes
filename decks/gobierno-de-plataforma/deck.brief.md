@@ -1,54 +1,44 @@
-# Una plataforma, bloque a bloque
+# La IDP es el producto de IT
 
-Borrador para gerencia de Tecnología y Producto en español, 30 minutos estimados. El objetivo es que gerencia pueda explicar la transición desde áreas separadas hacia un core que opera un producto interno. Caso ficticio del cambio 042 en Pagos, métricas simuladas. PPO y PTL son pares bajo PEL. El PPO define la visión del producto tecnológico. El PTL diseña cómo materializarla y el PEL orquesta el conjunto. La función dual PPO + PTL es opcional. La facilitación deja de ser una dependencia operativa en este modelo.
+Charla ejecutiva en español para quien lidera ingeniería en una empresa. 30 minutos, 26 escenas. Pregunta de salida: ¿qué responsabilidad compartimos para que el siguiente equipo lance su primer servicio sin depender del primero? Conservar la cercanía y evitar presuponer burocracia. Ejemplo ficticio de Pagos (API) y Cobros (enlace de pago 042). El perfil 02, su carrusel, las fuentes y la URL permanecen. Cierre con invitación a crear decks y apoyar el repositorio.
 
-## Guion y prueba de aceptación
+## Dirección
 
-[Relato y decisiones por escena](storytelling.md)
+El bloque 042 identifica la primera entrega de Cobros. El enlace de pago pasa de la pantalla de un comercio al mapa de decisiones del líder. Ciruela y coral con ilustraciones en lavanda, menta y azul. Mantener las relaciones que no cambian en su posición al avanzar, como en las revelaciones de DevEx. Revisar portada, perfil, reparto de capacidad y síntesis antes de expandir. No confundir la cercanía con un fallo ni vender una reorganización por adelantado.
 
-- Apertura y tensión. El cambio 042 atraviesa dos colas. Contrastar el mismo cambio con la publicación por autoservicio.
-- Organización. Reunir especialistas por capacidad, dibujar la estructura real y simular una negociación con dos equipos de producto.
-- Arquitectura y operación. Cruzar los cinco planos con una tarea, contrastar herramienta y práctica, probar una denegación y una reversión.
-- Cierre. Las láminas 29–33 ensamblan cinco bloques con espigas. El modelo distingue la infraestructura común de la responsabilidad de cada producto.
-- Ilustración editorial original en tinta, papel, granate y coral. Los cinco bloques isométricos acompañan al cambio 042. Cada uno conserva su número, color y función. De F13 se toma el contraste de escala y de DevEx el seguimiento de un objeto en movimiento. Sin componentes de otros decks.
-- Verificar primero apertura, jerarquía y cierre. Ejecutar story.test.mjs, make check y check:closing. Revisar cada estado a 1440×900, geometría de la jerarquía, navegación, versión sin movimiento, PDF y enlace final.
+## Criterios
+
+- Conectar la carga cognitiva, los cuatro tipos de equipo, los modos de interacción y la plataforma mínima con el descubrimiento de producto, la visión y los compromisos de adopción.
+- Mostrar qué hacer ahora, qué aplazar y con qué evidencia invertir más. Distinguir los principios de los autores de nuestra distribución de responsabilidades.
+- Probar con una segunda entrega, medición de uso y recuperación. Distinguir el resultado de producto, la implementación y la evidencia operativa de los cinco planos técnicos. Mantener el rol común de Platform Engineer.
+- HTML local, guion integrado en notas, guion de ensayo y exportación PDF. Verificar con story.test.mjs, make check, check:closing, capturas a 1440×900 de todos los estados, retroceso, movimiento reducido, carrusel, QR, PDF y enlace final.
+
 ## Fuentes y activos
-- Matthew Skelton y Manuel Pais, Team Topologies (IT Revolution, 2019). https://teamtopologies.com/book y https://teamtopologies.com/key-concepts
-- Camille Fournier e Ian Nowland, Platform Engineering: A Guide for Technical, Product, and People Leaders (O’Reilly, 2024). Capítulos 2, 4, 5, 9 y 10. https://www.oreilly.com/library/view/platform-engineering/9781098153632/
+- Matthew Skelton y Manuel Pais, Team Topologies (IT Revolution, 2019). Capítulos 3, 5 y 7. https://teamtopologies.com/book y https://teamtopologies.com/key-concepts
+- Camille Fournier e Ian Nowland, Platform Engineering: A Guide for Technical, Product, and People Leaders (O’Reilly, 2024). Capítulos 5 y 10. https://www.oreilly.com/library/view/platform-engineering/9781098153632/
 - Portadas locales para identificar ambas obras. Derechos de sus respectivos titulares, uso bibliográfico, sin relicenciar. Orígenes detallados en public/media/sources.md. Diagramas originales y tipografía local.
 
 - Mapa adaptado del diagrama AKS Internal Developer Platform compartido por el usuario. https://github.com/Azure-Samples/aks-platform-engineering
 - Acceso y trazas https://csrc.nist.gov/pubs/sp/800/207/final y https://opentelemetry.io/docs/concepts/signals/traces/
 - La jerarquía, el rol dual y el retiro de la intermediación son decisiones del modelo solicitado. Las obras se sintetizan por separado.
 
-## Entrega local
+## Revisión
 
-34 escenas y 77 estados a 1440×900, notas de exposición y PDF con los estados resueltos. El orden del mapa es espacial. La secuencia de publicación es un ejemplo de uso del servicio. Sec y SRE operan durante toda la ruta. La secuencia final se genera desde src/assembly.mjs y el organigrama final desde src/organization.mjs.
+Se revisaron la portada, el perfil, el pedido en el teléfono, la asignación de capacidad y el cierre en conjunto. El QR sigue asociado al bloque 042. Se sustituyó la espera inicial por la primera conversación entre dos equipos y se retiraron las dependencias de jefaturas del ejemplo. Los 26 fotogramas finales y sus avances suman 65 estados. La estimación de 27 min 05 s incluye pausas, con una secuencia breve de ensamblaje al final. Guion de ensayo en las notas y secuencia en storytelling.md.
 
-Editar src/ y regenerar con `node decks/gobierno-de-plataforma/src/build.mjs`. Pruebas en `node --test decks/gobierno-de-plataforma/src/story.test.mjs`, `make check DECK=gobierno-de-plataforma` y `npm run check:closing -- gobierno-de-plataforma`. Flechas para recorrer, N para notas, I para índice y M para movimiento reducido. Perfil y QR del repositorio, cierre en español con enlace a GitHub.
+La revisión desde el rol de líder ordena las decisiones de visión, viabilidad y capacidad antes del roadmap y del lanzamiento. Los roles se distribuyen entre personas actuales. El ejemplo de entregas asistidas es simulado y sirve para elegir el siguiente cambio. El portal sigue siendo opcional.
 
-## Criterio de comprensión
+## Revisión narrativa con Vue
+Una pregunta por escena. Primero se identifica la tarea común y se prueba la receta. Después se reserva capacidad y se delimita el dominio. La estrategia precede a la asignación de responsabilidades. Una sola ilustración conecta las dos peticiones con la visión, la decisión técnica y el compromiso del PEL. El rol dual se lee en esa misma figura. Mantener la posición de los dos equipos, la jerarquía, el perfil y la salida sin conexión. Probar avance, retroceso, impresión, referencias de capítulo y correspondencia entre notas y láminas.
 
-Un gerente debe poder dibujar el antes y el después, explicar qué carga se retira, distinguir colaboración de autoservicio y asignar el mantenimiento de la ruta y de cada aplicación. Dos diagramas conectan las lecturas con el caso. La transferencia de guardia incluye una salida segura. El último montaje demuestra cómo un segundo equipo aprovecha el trabajo del primero. Separar las ideas de los autores de la jerarquía local. Sin petición de financiación ni calendario impuesto.
+## Decisión de liderazgo
+El líder distingue quién decide el futuro del producto, quién implementa la solución y quién organiza el trabajo y la revisión del proceso. Conservar las siglas PEL y PPO para los roles llamados PL y PO. La consultoría, la asesoría y la auditoría son responsabilidades del modelo local. El caso parte de un permiso ausente y termina con una recuperación independiente y verificable. Comprobar las tres fases en pantalla y el resultado en impresión.
 
-## Transición visible
+## Mirada del responsable de infraestructura
 
-Las escenas 7–10 mantienen las posiciones de Pagos y Cobros. Mostrar las seis dependencias, abrir una línea bajo el PEL, transferir a los especialistas que mantienen la ruta y conservar los servicios restantes en origen. Distinguir reporte jerárquico, trabajo compartido y uso cotidiano. Mostrar qué recibe y devuelve cada rol. Verificar el avance y el retroceso, el organigrama final y la lectura estática.
+Quien lidera DevOps, Portal, SRE y QA debe poder asignar una responsabilidad común, mantener guardias y decidir qué iniciativa aplazar. Comprobar cuatro especialidades y ocho interacciones en el mapa inicial, su paso al core, el ensayo de QA, la gestión de incidentes y el límite entre plataforma y dominio. Mantener el perfil y probar todos los estados, las notas y la impresión.
 
-## Construcción del roadmap
+## Edición ejecutiva
+Conservar la paleta original y la tipografía ejecutiva. Conservar la portada identificable, el movimiento y las portadas reales de los libros. Usar el diagrama para explicar una idea de lectura y las notas para distinguir tesis, aplicación y decisión de la empresa. Revisar cuatro escenas, las 26 láminas con sus avances y el guion completo en PDF.
 
-Seguir seis tareas de Infra, Sec y SRE hasta dos resultados para usuarios. Mostrar el desacuerdo entre equipos, la prioridad propuesta por el PPO, las dependencias que descubre el PTL y la decisión de capacidad del PEL. Mantener el backlog técnico vinculado al resultado y las prioridades de negocio en cada dominio. Cruzar producto, ingeniería y operación con los cinco planos sin crear cinco equipos. Probar la reversibilidad de las tarjetas y la lectura estática.
-
-## Revisión visual integral
-
-Seguir el cambio 042 desde las colas de Pagos hasta su reversión y la adopción por Cobros. Trasladar las explicaciones a notas, sustituir la primera matriz por una sección ilustrada y mantener una sola matriz de responsabilidades. Verificar los fotogramas a 1440 × 900, los estados reversibles, la navegación y el PDF.
-
-## Revisión de liderazgo y visión
-
-Conservar el movimiento de especialistas en 8 y el organigrama de 9. El PEL orquesta el sistema y responde por el resultado conjunto. El PPO define la visión del producto tecnológico a partir de la estrategia de empresa y del uso observado. El PTL convierte la visión en opciones viables y explica restricciones. Mostrar una decisión técnica que cambia el orden del roadmap. Dibujar portal interno en control y GitHub Actions en entrega. Probar primero espera, liderazgo y mapa final. Mantener los cinco bloques antes de la vista de conjunto. Distinguir cada analogía propia de las ideas de los autores y del modelo organizativo propuesto.
-
-El mapa ejecutivo de cierre combina las tres referencias visuales aportadas por el usuario. A la izquierda se sigue la dirección del core y a la derecha el recorrido desde los usuarios hasta los recursos. El caso de reversión conecta ambas lecturas. Los roles de consumo y las herramientas son ilustrativos.
-
-En este modelo, Platform Engineer es el rol transversal del core. Solo cambia el plano de especialidad. Mostrar una responsabilidad compartida de diseño, construcción y operación, con una sola prueba de éxito para el usuario. Retomar el rol en el mapa ejecutivo.
-
-La lámina 02 adopta de DevEx la jerarquía y el carrusel. Mantiene la cabecera, tipografía, retícula y paleta ciruela y coral de la portada. El QR descansa en un bloque isométrico con el cambio 042 que protagoniza la siguiente escena. Formación y nueve charlas provienen de `data/speaker/background.es.json`. Comprobar el ciclo vertical de 2,8 s, la pausa, la navegación manual, el movimiento reducido, el QR y la impresión de una sola tarjeta.
+El producto que dirige IT es la IDP (Internal Developer Platform). El enlace de cobro sirve como analogía. Medir autonomía de los equipos de ingeniería y distinguir la plataforma de sus interfaces.

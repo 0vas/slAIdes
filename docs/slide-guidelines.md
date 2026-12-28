@@ -80,8 +80,14 @@ they cannot do today. Let the first substantive scene make that cost visible.
    Distinguish hierarchy, service flow and feedback. Use the same visual
    vocabulary as earlier scenes. Keep the repository invitation secondary.
 
-In [Una plataforma, bloque a bloque](../decks/gobierno-de-plataforma/storytelling.md),
-the wait for change 042 raises the question. The moving specialists reveal
+Read the transitions in order. If two scenes answer the same management
+question, try one progressive diagram. Keep the people and reporting lines
+fixed while their decisions appear. Revisit the structure only when it
+explains a new consequence. Label proposed roles separately from concepts
+attributed to a book.
+
+In [La IDP es el producto de IT](../decks/gobierno-de-plataforma/storytelling.md),
+two teams repeat setup for payment link 042. The moving specialists reveal
 who takes responsibility. The rollback tests whether the service works.
 The final map explains how a second team benefits. For a different subject,
 a support request might move from three inboxes to one accountable owner.

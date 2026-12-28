@@ -5,16 +5,16 @@ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8')
 const scenes=[...html.matchAll(/<section class="scene ([^"]+)"[^>]*>(.*?)<\/section>/gs)]
 const scene=name=>scenes.find(m=>m[1].split(' ').includes(name))?.[2]?.split('<aside')[0] || ''
 test('organizational change follows the same product team',()=>{
- for(const frame of ['silos','selfserve']) assert.match(scene(frame),/Pagos/)
+ for(const frame of ['launch','selfserve']) assert.match(scene(frame),/Pagos/)
  assert.match(scene('selfserve'),/autoservicio/i)
 })
 test('leadership has a hierarchy and supports a dual role',()=>{
  for(const name of ['Platform Product Owner','Platform Tech Lead','Platform Engineering Lead'])assert.ok(scene('leadership').includes(name),name)
- assert.match(scene('dual'),/PPO \+ PTL/)
+ assert.match(scene('leadership'),/PPO \+ PTL/)
 })
 test('one user journey crosses five planes and leads to a shared decision',()=>{
  for(const plane of ['Developer Control Plane','Integration and Delivery Plane','Dev Team Workload / Resource Plane','Monitoring and Logging Plane','Security Plane'])assert.ok(scene('planes').includes(plane),plane)
- for(const role of ['PPO','PEL','PTL','Pagos'])assert.ok(scene('dialogue').includes(role),role)
+ for(const role of ['PPO','PEL','PTL','Pagos'])assert.ok(scene('leadership').includes(role),role)
 })
 
 test('PEL sits above peers, staffing transfers and self-service is reversible',async()=>{
@@ -37,11 +37,11 @@ test('PEL sits above peers, staffing transfers and self-service is reversible',a
     const original=await domains()
     await open('topology')
     assert.deepEqual(await domains(),original)
-    assert.equal(await page.locator('.current .dependency').count(),6)
+    assert.equal(await page.locator('.current .dependency').count(),8)
     await open('moves')
     const staff=page.locator('.moves .specialist')
     const before=await staff.first().boundingBox()
-    assert.equal(await staff.count(),3)
+    assert.equal(await staff.count(),4)
     await page.keyboard.press('ArrowRight')
     await page.keyboard.press('ArrowRight')
     const pool=await page.locator('.moves .pool').boundingBox()
@@ -51,20 +51,14 @@ test('PEL sits above peers, staffing transfers and self-service is reversible',a
     }
     await page.keyboard.press('ArrowLeft')
     assert.deepEqual(await staff.first().boundingBox(),before)
-    await open('dialogue')
+    await open('leadership')
     assert.deepEqual(await domains(),original)
-    for(const role of ["PPO","PTL","PEL"]){
-      assert.ok(await page.locator('.dialogue [data-contact="'+role+'"]').isVisible())
-      if(role!=="PEL")await page.keyboard.press('ArrowRight')
+    for(const [key,visible] of [[null,1],['ArrowRight',2],['ArrowRight',3],['ArrowLeft',2],['ArrowLeft',1]]){
+      if(key) await page.keyboard.press(key)
+      assert.equal(await page.locator('.leadership [data-contact]:visible').count(),visible)
+      assert.equal(await page.locator('.leadership .prompt:visible').count(),3-visible)
+      assert.deepEqual(await page.locator('.current .ptl').boundingBox(),ptl)
     }
-    await open('release')
-    const result=page.locator('.console b')
-    assert.ok(!await result.isVisible())
-    await page.keyboard.press('ArrowRight')
-    await page.keyboard.press('ArrowRight')
-    assert.ok(await result.isVisible())
-    await page.keyboard.press('ArrowLeft')
-    assert.ok(!await result.isVisible())
   }finally{await browser.close()}
 })
 
@@ -133,13 +127,21 @@ test('five blocks follow the deployment, reduced motion skips the transfer',asyn
 
 test('closing assembly adds to the same five planes and separates product ownership',()=>{
   const pieces=[]
-  const steps=[['infra'],['sec','sre'],['ci'],['dev'],['pagos','cobros']]
-  for(const [i,step] of steps.entries()){
-    pieces.push(...step)
-    const frame=scene("step"+(i+1))
-    assert.deepEqual([...frame.matchAll(/data-brick="(\w+)"/g)].map(m=>m[1]),pieces)
-    assert.doesNotMatch(frame,/90 días|80 %|12 casos/)
+  for(const [name,keys] of [['step4',['infra','sec','sre','ci','dev']],['step5',['pagos','cobros']]]){
+    pieces.push(...keys)
+    assert.deepEqual([...scene(name).matchAll(/data-brick="(\w+)"/g)].map(m=>m[1]),pieces)
   }
+})
+
+test('the leader can trace one launch from the opportunity to a test of adoption',()=>{
+  assert.equal(scenes.length,26)
+  assert.match(scenes[1][1],/bio/)
+  assert.match(scene('launch'),/enlace/i)
+  assert.match(scene('minimum'),/Thinnest Viable Platform/)
+  assert.match(scene('measure'),/autonomía/i)
+  assert.match(scene('decision'),/Cobros/)
+  assert.doesNotMatch(html,/72 horas|tres días|jefatura|24 horas/i)
+  assert.match(scene('decision'),/github.com\/0vas\/slAIdes/)
 })
 
 test('the two books explain how interactions and product ownership change',()=>{
@@ -148,14 +150,14 @@ test('the two books explain how interactions and product ownership change',()=>{
   for (const term of ['carga cognitiva','Colaboración','Facilitación','Como servicio'])assert.ok(scene('interactions').includes(term),term)
   for (const term of ['Platform Engineering','usuarios','Pagos','Cobros'])assert.ok(scene('vision').includes(term),term)
   assert.match(scene('leadership'),/modelo propuesto/i)
-  assert.match(scene('roadmap'),/retirar/i)
+  assert.match(scene('backlogs'),/compartido/i)
   assert.match(scene('step5'),/producto/i)
 })
 
 test('one platform roadmap groups work by outcome while preserving each specialty',async()=>{
-  for(const term of ['Pagos','Cobros','PPO','PEL','PTL'])assert.ok(scene('priorities').includes(term),term)
-  for(const term of ['Ahora','Después','Al migrar'])assert.ok(scene('roadmap').includes(term),term)
-  for(const term of ['Producto','Ingeniería','Operación','Infra','Sec','SRE'])assert.ok(scene('plans').includes(term),term)
+  for(const term of ['Pagos','Cobros','PPO','PEL','PTL'])assert.ok(scene('backlogs').includes(term),term)
+  assert.match(scene('backlogs'),/Después/)
+  for(const term of ['QA prepara','Cobros restaura','SRE comprueba','Infra','Sec'])assert.ok(scene('plans').includes(term),term)
   const {chromium}=await import('playwright-chromium')
   const browser=await chromium.launch()
   try{
@@ -180,23 +182,23 @@ test('one platform roadmap groups work by outcome while preserving each specialt
 })
 
 test('vision, technical feasibility and orchestration stay distinct through the final landscape',()=>{
-  assert.match(scene('dialogue'),/PPO.*visión/is)
-  assert.match(scene('dialogue'),/PEL.*orquesta/is)
-  assert.match(scene('priorities'),/PTL.*v17/is)
+  assert.match(scene('leadership'),/PPO.*visión/is)
+  assert.match(scene('leadership'),/PEL.*orquesta/is)
+  assert.match(scene('backlogs'),/PTL.*permiso/is)
   const map=scene('planes')
   const control=map.slice(map.indexOf('data-plane="dev"'),map.indexOf('data-plane="ci"'))
   assert.match(control,/Internal Developer Portal/)
   assert.doesNotMatch(control,/GitHub/)
   assert.match(map.slice(map.indexOf('data-plane="ci"'),map.indexOf('data-plane="infra"')),/GitHub Actions/)
-  assert.match(scenes.at(-1)[1],/landscape/)
+  assert.match(scenes.at(-2)[1],/landscape/)
   const end=scene('landscape')
-  for(const word of ['PEL','PPO','PTL','Pagos','Cobros','Roadmap','Infra','Sec','SRE','slAIdes']) assert.ok(end.includes(word),word)
+  for(const word of ['PEL','PPO','PTL','Pagos','Cobros','Roadmap','Infra','Sec','SRE']) assert.ok(end.includes(word),word)
   assert.equal(end.match(/href="#unit-/g)?.length,5)
 })
 
 test('executive map connects users to the core and both safeguards span the journey',()=>{
   const map=scene('landscape')
-  for(const term of ['FinOps','Soporte','IDP','GitHub Actions','AKS','Zero Trust','trazas','v17','v18']) assert.ok(map.includes(term),term)
+  for(const term of ['FinOps','Soporte','IDP','GitHub Actions','AKS','Zero Trust','trazas','042']) assert.ok(map.includes(term),term)
   assert.equal(map.match(/class="cross-plane"/g)?.length,2)
   assert.match(map,/class="feedback"/)
 })
@@ -254,6 +256,66 @@ test('speaker carousel loops locally, pauses and respects motion and print',asyn
     assert.equal(await p.locator('.event:visible').count(),1)
     await p.emulateMedia({media:'screen'})
     await p.keyboard.press('ArrowRight')
-    assert.equal(await p.locator('.current.silos').count(),1)
+    assert.equal(await p.locator('.current.launch').count(),1)
   }finally{await browser.close()}
+})
+
+test('the company decides what to share, fund and revisit in that order',()=>{
+  const order=['capabilities','moves','vision','leadership','capacity','backlogs','plans','planes','selfserve','measure']
+  const positions=order.map(name=>scenes.findIndex(m=>m[1].split(' ').includes(name)))
+  assert.ok(positions.every((n,i)=>n>=0 && (!i || n>positions[i-1])))
+  assert.match(scene('capabilities'),/mantenimiento/i)
+  assert.match(scene('measure'),/3 de 8.*6 de 8.*README/is)
+  assert.match(scene('landscape'),/comando.*opcional/is)
+})
+
+test('one leadership scene resolves both requests before committing capacity',()=>{
+  const sequence=['capabilities','minimum','moves','mindset','vision','leadership','capacity','lanes','backlogs']
+  const positions=sequence.map(key=>scenes.findIndex(s=>s[1].split(' ').includes(key)))
+  assert.deepEqual(positions,[8,9,10,11,12,13,14,15,16])
+  assert.equal(scenes.filter(s=>/\b(leadership|dual|dialogue)\b/.test(s[1])).length,1)
+  for(const term of ['Pagos','Cobros','PPO + PTL','comando','portal','orquesta'])assert.ok(scene('leadership').includes(term),term)
+  const notes=JSON.parse(readFileSync(new URL('./notes.json',import.meta.url),'utf8'))
+  assert.equal(notes.length,scenes.length)
+  assert.match(notes[13],/modelo propuesto/i)
+  assert.match(notes[7],/TT 5.*7/)
+  assert.match(notes[12],/Platform Engineering · caps. 5.*10/)
+})
+
+test('the product decision leads to a blocked recovery, a shared roadmap and evidence',()=>{
+  assert.match(scene('vision'),/visión del PPO/i)
+  assert.match(scene('leadership'),/implementa/i)
+  for(const duty of ['Consultoría','Asesoría','Auditoría'])assert.ok(scene('capacity').includes(duty))
+  assert.match(scene('backlogs'),/Pagos.*sin permiso/is)
+  assert.match(scene('plans'),/Cobros.*v2.*v1.*traza/is)
+  assert.doesNotMatch(scene('plans'),/crossplan/)
+  assert.match(scene("measure"),/PPO aplaza el portal.*PEL reserva tiempo/)
+})
+
+test('infrastructure can assign the shared work without losing operational coverage',()=>{
+  for(const name of ['topology','moves','lanes','landscape']){
+    for(const skill of ['DevOps','Portal','SRE','QA'])assert.ok(scene(name).includes(skill),name+' '+skill)
+  }
+  assert.match(scene('moves'),/guardia/i)
+  assert.match(scene('plans'),/QA.*Cobros/is)
+  assert.match(scene('step4'),/compatibilidad/i)
+  assert.match(scene('step5'),/Pagos verifica.*no duplique el cobro/i)
+})
+
+test('book synthesis distinguishes source chapters from the local leadership model',()=>{
+  assert.match(scene('books'),/carga cognitiva/i)
+  assert.match(scene('books'),/producto interno/i)
+  const notes=JSON.parse(readFileSync(new URL('./notes.json',import.meta.url),'utf8'))
+  assert.match(notes[5],/Team Topologies.*cap[í.]?[^0-9]*3/i)
+  assert.match(notes[12],/Platform Engineering.*5.*10/)
+  assert.match(notes[13],/modelo propuesto/i)
+  assert.match(notes[25],/Team Topologies.*Platform Engineering/s)
+})
+
+test('IT owns the IDP and the portal is only one access channel',()=>{
+  for(const key of ['front','launch','vision','backlogs','planes','measure','landscape','decision'])
+    assert.match(scene(key),/\bIDP\b/,key)
+  assert.match(scene('launch'),/Taller Luna.*Enlace de pago.*Pagos.*IDP/is)
+  assert.match(scene('front'),/Internal Developer Platform/)
+  assert.doesNotMatch(html,/Portal \(IDP\)/i)
 })

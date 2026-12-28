@@ -68,7 +68,7 @@ function endFlights(){
 }
 function positions(from,to){
   if(document.body.classList.contains('reduced')||Math.abs(to-from)!==1||
-    !slides[Math.min(from,to)].matches('.capabilities,.planes'))return
+    !slides[Math.min(from,to)].matches('.planes'))return
   return new Map(Array.from(slides[from].querySelectorAll('use[href^="#unit-"]'),el=>
     [el.getAttribute('href'),el.getBoundingClientRect()]))
 }

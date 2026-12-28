@@ -21,7 +21,7 @@ const sleeves = {
   'asesoria-ia-devops-plataforma': ['githubactions', 'blue', 'IA en DevOps', 'IA'],
   'component-showcase': ['vuedotjs', 'jade', 'Component Showcase', 'Herramientas'],
   'github-enterprise-platform': ['github', 'ink', 'GitHub Enterprise', 'Herramientas'],
-  'gobierno-de-plataforma': ['platform-blocks', 'violet', 'Una plataforma, bloque a bloque', 'Plataformas'],
+  'gobierno-de-plataforma': ['platform-blocks', 'violet', 'La IDP es el producto de IT', 'Plataformas'],
   'innersource-summit-2026': ['argo', 'ember', 'GitOps in InnerSource', 'DevOps'],
   'intro-devops-es': ['docker', 'blue', 'Introducción a DevOps', 'DevOps'],
   'knowledge-management-docs-as-code': ['markdown', 'cream', 'Docs as Code', 'Documentación'],

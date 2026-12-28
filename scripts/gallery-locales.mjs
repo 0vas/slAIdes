@@ -41,8 +41,8 @@ export const deckCopy = {
   },
   'gobierno-de-plataforma': {
     language: 'es',
-    title: 'One Platform, Block by Block',
-    description: 'How separate teams form a core platform team and share five capabilities across two products.',
+    title: 'The IDP Is IT’s Product',
+    description: 'How IT teams manage an internal developer platform as a product, applying Team Topologies and Platform Engineering.',
   },
   'innersource-summit-2026': {
     language: 'en',
